@@ -355,6 +355,9 @@ class BlueBarcodeSession(models.Model):
             raise UserError(self.env._('位置已停用或编码不唯一,请核对位置条码.'))
         location = locations
         rows = self._rows()
+        # 扫到已有路线的位置只导航; 前端自动高亮的旧明细也会随请求传入.
+        if any(location.id in (r['location_id'], r['destination_id']) for r in rows):
+            return self._navigate_to_location(rows, location, row_key, group_key)
         row = self._relocation_row(rows, location, row_key)
         if row:
             return self._relocate(row, location, group_key)

@@ -291,7 +291,7 @@ class TestBarcodeScanning(BaseCommon):
         self._scan(session, event='barcode_event_000003')
         self.assertEqual(picking.move_line_ids.quantity, 1)
 
-    def _mixed_receipt_routes(self, shared_destination=False):
+    def _mixed_receipt_routes(self, shared_destination=False, nested_destination=False):
         locations = self.env['stock.location']
         supplier = self.warehouse.in_type_id.default_location_src_id
         source_a, source_b = locations.create([
@@ -306,6 +306,8 @@ class TestBarcodeScanning(BaseCommon):
             {'name': 'Route destination Y', 'location_id': self.warehouse.lot_stock_id.id, 'usage': 'internal',
              'barcode': 'SCAN-ROUTE-Y'},
         ])
+        if nested_destination:
+            destination_y.location_id = destination_x
         first = self._picking(source=source_a, destination=destination_y if shared_destination else destination_x)
         second = self._picking(source=source_b, destination=destination_y)
         batch = self.env['stock.picking.batch'].create({'picking_type_id': first.picking_type_id.id,
@@ -329,6 +331,29 @@ class TestBarcodeScanning(BaseCommon):
                    payload={'raw': self.product.barcode, 'group': pages[second.id]})
 
         self.assertFalse(first.move_line_ids.filtered('picked'))
+        self.assertEqual(second.move_line_ids.filtered('picked').quantity, 1)
+
+    def test_existing_child_route_navigates_without_relocating_highlighted_row(self):
+        session, first, second, destination, pages = self._mixed_receipt_routes(nested_destination=True)
+        self._scan(session, payload={'raw': first.location_id.barcode})
+        scan = self._scan(session, event='barcode_event_000002',
+                          payload={'raw': self.product.barcode, 'group': pages[first.id]})
+        line = first.move_line_ids.filtered('picked')
+        self.assertEqual(line.location_dest_id, first.location_dest_id)
+        self.assertEqual(destination.location_id, line.location_dest_id)
+
+        selection = self._scan(session, event='barcode_event_000003', payload={
+            'raw': destination.barcode, 'row_key': scan['event']['key'], 'group': pages[first.id],
+        })
+
+        self.assertEqual(selection['event']['group'], pages[second.id])
+        self.assertNotIn('moved_group', selection['event'])
+        self.assertEqual(line.location_dest_id, first.location_dest_id)
+        self.assertEqual(line.quantity, 1)
+        self.assertNotIn('location_id', session.scan_context)
+        self._scan(session, event='barcode_event_000004',
+                   payload={'raw': self.product.barcode, 'group': pages[second.id]})
+        self.assertEqual(second.move_line_ids.filtered('picked').location_dest_id, destination)
         self.assertEqual(second.move_line_ids.filtered('picked').quantity, 1)
 
     def test_shared_destination_prefers_page_compatible_with_confirmed_source(self):
