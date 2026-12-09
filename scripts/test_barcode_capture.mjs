@@ -57,6 +57,15 @@ test('PDA text injection into the native hidden input emits once and preserves e
     assert.deepEqual(f.scans, ['HDR#SKU;1\nINNER']);
 });
 
+test('terminator-only text injection does not emit an empty barcode', () => {
+    const input = {value: '\r\n\t'};
+    const f = fixture(input);
+    f.capture.inputEvent(f.event('', input));
+    f.idle();
+    assert.deepEqual(f.scans, []);
+    assert.equal(input.value, '');
+});
+
 test('Ctrl+] preserves the GS1 group separator', () => {
     const f = fixture();
     f.type('10LOT'); f.capture.keydown(f.event(']', undefined, {ctrlKey: true})); f.type('3012'); f.idle();

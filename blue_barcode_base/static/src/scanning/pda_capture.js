@@ -44,11 +44,11 @@ export class PdaCapture {
     }
 
     flush(event) {
-        const raw = this.input?.value || this.buffer;
+        const barcode = (this.input?.value || this.buffer).replace(/[\r\n\t]+$/, '');
         this.reset();
-        if (raw && this.isActive()) {
+        if (barcode && this.isActive()) {
             event?.preventDefault();
-            this.emit(raw.replace(/[\r\n\t]+$/, ''));
+            this.emit(barcode);
         }
     }
 
