@@ -41,6 +41,21 @@ class TestWcsCallbacks(HttpCase):
         self.task.invalidate_recordset()
         self.assertEqual(len(self.task.event_ids), 1)
 
+    def test_late_start_keeps_completed_callback_and_timestamp(self):
+        headers = {'Authorization': 'Bearer test-callback-token'}
+        self.assertEqual(self._event(headers).status_code, 200)
+        self.task.invalidate_recordset()
+        self.assertEqual(self.task.state, 'completed')
+        done_date = self.task.done_date
+        self.assertTrue(done_date)
+        for unused in range(2):
+            response = self._event(headers, event_id='start-late', event='start', actual_destination='')
+            self.assertEqual(response.status_code, 200)
+        self.task.invalidate_recordset()
+        self.assertEqual(self.task.state, 'completed')
+        self.assertEqual(self.task.done_date, done_date)
+        self.assertCountEqual(self.task.event_ids.mapped('external_id'), ['end-1', 'start-late'])
+
     def test_device_token_cannot_update_another_device_task(self):
         other = self.env['wcs.equipment'].create({'name': 'Other callback device', 'company_id': self.env.company.id, 'callback_token': 'other-token'})
         response = self.url_open('/blue_wcs/v1/devices/%s/events' % other.id,
@@ -49,7 +64,16 @@ class TestWcsCallbacks(HttpCase):
         self.assertEqual(response.status_code, 404)
         self.assertEqual(self.task.state, 'accepted')
 
-    def test_mismatched_actual_destination_rejected(self):
-        self.assertEqual(self._event({'Authorization': 'Bearer test-callback-token'}, actual_destination='WRONG').status_code, 400)
+    def test_rejected_destination_leaves_no_event_and_can_be_retried(self):
+        headers = {'Authorization': 'Bearer test-callback-token'}
+        self.assertEqual(self._event(headers, actual_destination='WRONG').status_code, 400)
         self.task.invalidate_recordset()
         self.assertEqual(self.task.state, 'accepted')
+        self.assertFalse(self.task.done_date)
+        self.assertFalse(self.task.event_ids)
+
+        self.assertEqual(self._event(headers).status_code, 200)
+        self.task.invalidate_recordset()
+        self.assertEqual(self.task.state, 'completed')
+        self.assertTrue(self.task.done_date)
+        self.assertEqual(self.task.event_ids.mapped('external_id'), ['end-1'])

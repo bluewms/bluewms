@@ -48,6 +48,36 @@ class TestBarcodeScanning(BaseCommon):
         self.assertEqual(session.picking_id.move_line_ids.quantity, 2)
         self.assertEqual(len(session.event_ids), 2)
 
+    def test_delayed_retry_returns_original_event_with_current_view(self):
+        session = self._session()
+        first = self._scan(session)
+        second = self._scan(session, event='barcode_event_000002')
+
+        replay = self._scan(session, revision=0)
+
+        self.assertTrue(replay['replayed'])
+        self.assertEqual(replay['event'], first['event'])
+        self.assertEqual(replay['view']['revision'], second['view']['revision'])
+        self.assertEqual(session.picking_id.move_line_ids.quantity, 2)
+        self.assertEqual(len(session.event_ids), 2)
+
+    def test_out_of_order_new_scan_can_retry_after_refresh_without_double_counting(self):
+        session = self._session()
+        self._scan(session)
+        event = 'barcode_event_000002'
+        current_revision = session.revision
+
+        with self.assertRaises(UserError):
+            self._scan(session, event=event, revision=0)
+
+        self.assertFalse(session.event_status(self.client, event)['found'])
+        self.assertEqual(session.revision, current_revision)
+        self.assertEqual(session.picking_id.move_line_ids.quantity, 1)
+        result = self._scan(session, event=event, revision=current_revision)
+        self.assertFalse(result['replayed'])
+        self.assertEqual(session.picking_id.move_line_ids.quantity, 2)
+        self.assertEqual(len(session.event_ids), 2)
+
     def test_reused_id_with_different_payload_rejected(self):
         session = self._session()
         self._scan(session)
