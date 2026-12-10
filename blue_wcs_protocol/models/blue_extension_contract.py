@@ -18,7 +18,7 @@ class BlueExtensionContract(models.AbstractModel):
         try:
             validate_protocol(code)
         except ProtocolError as error:
-            raise ValidationError(self.env._('设备协议代码无效: %s', str(error))) from error
+            raise ValidationError(self.env._('Invalid device protocol code: %s', str(error))) from error
 
     @api.model
     def _run(self, code, payload, contract='putaway_policy/1'):
@@ -27,4 +27,4 @@ class BlueExtensionContract(models.AbstractModel):
         try:
             return run_protocol(code, payload)
         except ProtocolError as error:
-            raise ValidationError(self.env._('设备协议试算失败: %s', str(error))) from error
+            raise ValidationError(self.env._('Device protocol test failed: %s', str(error))) from error

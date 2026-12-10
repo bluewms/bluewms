@@ -12,8 +12,8 @@ from .policy_guard import POLICY_TOKEN
 class StockMoveLine(models.Model):
     _inherit = 'stock.move.line'
 
-    blue_putaway_release_id = fields.Many2one('blue.config.release', '分配使用版本', readonly=True, copy=False, check_company=True, ondelete='restrict')
-    blue_putaway_reason = fields.Char('上架选择原因', readonly=True, copy=False)
+    blue_putaway_release_id = fields.Many2one('blue.config.release', 'Version used for assignment', readonly=True, copy=False, check_company=True, ondelete='restrict')
+    blue_putaway_reason = fields.Char('Putaway selection reason', readonly=True, copy=False)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -117,7 +117,7 @@ class StockMoveLine(models.Model):
             profile = binding.profile_id
             snapshot = json.loads(release.snapshot)
             if digest(snapshot) != release.content_hash or snapshot['scope'] != profile._scope_snapshot():
-                raise UserError(self.env._('请重新验证并发布按原生规则绑定的增强版本.'))
+                raise UserError(self.env._('Validate and publish the enhancement version linked to the native rule again.'))
             contract = snapshot['contracts']['putaway_policy']
             if contract['version_id'] != release.version_id.id or contract['content_hash'] != release.version_id.content_hash or contract['code'] != release.version_id.code_text:
                 raise UserError(self.env._('The policy release code is inconsistent.'))
@@ -153,7 +153,7 @@ class StockMoveLine(models.Model):
                         score += item['score']
                         reasons.append(item['reason'])
                 results.append({'location_id': location_id, 'score': score, 'system_priority': max(rank for rank, __ in selected),
-                                'reason': ' / '.join(dict.fromkeys(reasons))[:512] or self.env._('原生上架规则'),
+                                'reason': ' / '.join(dict.fromkeys(reasons))[:512] or self.env._('Native putaway rule'),
                                 'binding_ids': chosen_bindings})
         return sorted(results, key=lambda item: (item['system_priority'], item['score'], item['location_id']))
 
@@ -178,7 +178,7 @@ class StockMoveLine(models.Model):
             warehouses = lines.move_id.location_dest_id.warehouse_id | line.picking_id.picking_type_id.warehouse_id
             warehouses |= self.env['stock.location'].browse(list(paths)).warehouse_id
             if not warehouses:
-                raise UserError(self.env._('增强分配需要原生作业或目的库位关联仓库.'))
+                raise UserError(self.env._('Enhanced assignment requires a warehouse linked to the native operation or destination location.'))
             for warehouse in warehouses.sorted('id'):
                 if warehouse.id not in locked_warehouses:
                     warehouse._blue_lock_putaway()
@@ -189,11 +189,11 @@ class StockMoveLine(models.Model):
                 continue
             if package and any(not other.product_id.is_storable for other in lines):
                 if final:
-                    raise UserError(self.env._('整托盘上架需要所有商品启用库存追踪, 才能准确计算托盘占用.'))
+                    raise UserError(self.env._('Full-pallet putaway requires stock tracking for all products to calculate pallet occupancy accurately.'))
                 continue
             if package and not package.package_type_id:
                 if final:
-                    raise UserError(self.env._('请先为托盘选择包装类型, 再执行上架.'))
+                    raise UserError(self.env._('Select a package type for the pallet before putaway.'))
                 continue
             if not final and any(other.product_id.tracking != 'none' and not other._blue_lot_name() for other in lines):
                 continue
@@ -208,7 +208,7 @@ class StockMoveLine(models.Model):
                 payload = service._prepare_putaway_payload(current)
                 result = current._blue_supplementary_results(payload, paths, bindings)
                 if not result:
-                    raise UserError(self.env._('找不到同时满足系统设置和补充条件的库位: %s.', current.product_id.display_name))
+                    raise UserError(self.env._('No location meets both system settings and additional conditions: %s.', current.product_id.display_name))
                 selected = result[0]
                 selected_bindings = self.env['blue.putaway.binding'].browse(selected['binding_ids'])
                 release = selected_bindings.release_id[:1] or active[0].release_id

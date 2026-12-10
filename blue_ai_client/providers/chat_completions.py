@@ -49,7 +49,7 @@ class BlueCloudProvider(ProviderBase):
         try:
             return normalize_url(super().api_url)
         except ValueError as error:
-            raise UserError(self.env._('云端服务地址无效，请使用 HTTPS 地址。')) from error
+            raise UserError(self.env._('Invalid cloud service URL. Use an HTTPS URL.')) from error
 
     def _connection(self):
         return self.env['blue.ai.connection']._for_current_user()
@@ -80,7 +80,7 @@ class BlueCloudProvider(ProviderBase):
     def _post(self, path, body, timeout, stream=False):
         """Do not follow credential-bearing redirects or echo upstream bodies."""
         if not self.provider.active:
-            raise UserError(self.env._('请先在 MuK AI 设置中启用宝蓝云端服务。'))
+            raise UserError(self.env._('Enable BlueWMS Cloud in MuK AI settings first.'))
         try:
             response = self._http_session().post(
                 f'{self.api_url}{path}', headers={**self.headers(), **getattr(self, '_business_headers', {})}, json=body,
@@ -88,23 +88,23 @@ class BlueCloudProvider(ProviderBase):
                 allow_redirects=False,
             )
         except requests.RequestException as error:
-            raise UserError(self.env._('云端连接失败，请检查网络和服务地址。')) from error
+            raise UserError(self.env._('Cloud connection failed. Check the network and service URL.')) from error
         if not 200 <= response.status_code < 300:
             status = response.status_code
             response.close()
-            raise UserError(self.env._('云端请求失败（HTTP %s）。请检查用户 Key 和代理配置。', status))
+            raise UserError(self.env._('Cloud request failed (HTTP %s). Check the user key and proxy configuration.', status))
         return response
 
     def _raise(self, error):
         # Vendor responses can echo credentials and prompt data. Keep them private.
-        raise UserError(self.env._('云端回复无效或连接中断，请检查服务日志。'))
+        raise UserError(self.env._('The cloud response is invalid or the connection was interrupted. Check the service logs.'))
 
     def request(self, inputs, tools_schema=None, text_schema=None, on_delta=None,
                 model=None, enable_web_search=False, enable_code_interpreter=False,
                 cache_key=None, reasoning_effort=None):
         connection = self._connection()
         if not connection.agent_name:
-            raise UserError(self.env._('请在用户连接设置中填写云端 Agent 名称。'))
+            raise UserError(self.env._('Enter the cloud agent name in User Connection settings.'))
         # All HTTP calls of this request, including initialization, share an ID.
         self.provider = self.provider.with_context(
             blue_ai_session_uuid=self.env.context.get('blue_ai_session_uuid') or str(uuid.uuid4())
@@ -117,7 +117,7 @@ class BlueCloudProvider(ProviderBase):
             if identity.get('task_name') != task_name or any(
                     not isinstance(identity.get(key), str) or not identity[key]
                     for key in ('team_id', 'agent_id', 'task_id')):
-                raise UserError(self.env._('业务 Task 身份解析失败,不使用日常任务兜底.'))
+                raise UserError(self.env._('The business task identity could not be resolved. No fallback to the general chat task is allowed.'))
             self._business_headers = {'x-team-id': identity['team_id'], 'x-agent-id': identity['agent_id'],
                                       'x-task-id': identity['task_id']}
             session = self.env['muk_ai.session'].search([
@@ -144,7 +144,7 @@ class BlueCloudProvider(ProviderBase):
         if reasoning_effort:
             body['reasoning_effort'] = reasoning_effort
         if enable_web_search or enable_code_interpreter:
-            raise UserError(self.env._('此连接不提供模型内置搜索或代码执行，请使用已授权的业务工具。'))
+            raise UserError(self.env._('This connection does not provide built-in model search or code execution. Use authorized business tools.'))
         for _attempt in range(6):
             result, form = self._stream_chat(body, on_delta)
             if form is None:
@@ -154,7 +154,7 @@ class BlueCloudProvider(ProviderBase):
                 {'role': 'assistant', 'content': None, 'tool_calls': [form]},
                 {'role': 'tool', 'tool_call_id': form['id'], 'content': json.dumps(answer, ensure_ascii=False)},
             ])
-        raise UserError(self.env._('云端身份初始化未完成，请检查团队、Agent 和任务配置。'))
+        raise UserError(self.env._('Cloud identity initialization is incomplete. Check the team, agent and task configuration.'))
 
     @classmethod
     def _inputs_to_messages(cls, inputs):
@@ -248,11 +248,11 @@ class BlueCloudProvider(ProviderBase):
                 'name': entry['name'], 'arguments': entry['arguments'],
             }}
         if finished == 'content_filter':
-            raise UserError(self.env._('云端模型拒绝了此次请求。'))
+            raise UserError(self.env._('The cloud model rejected this request.'))
         if any(not entry['id'] or not entry['name'] for entry in calls.values()):
             self._raise('invalid tool call')
         if finished == 'length' and self.env.context.get('blue_ai_contract'):
-            raise UserError(self.env._('代码生成回复达到输出上限,本轮未执行截断的工具调用.请提高模型 Max Tokens 后重试;已有草稿保留.'))
+            raise UserError(self.env._('The code generation response reached the output limit. Truncated tool calls were not executed. Increase the model Max Tokens and retry. Existing drafts are retained.'))
         tool_calls = [] if finished == 'length' else [
             self._tool_call(entry['id'], entry['name'], entry['arguments']) for entry in calls.values()
         ]
@@ -293,18 +293,18 @@ class BlueCloudProvider(ProviderBase):
                 matches = [option for option in options
                            if option == targets[qid] or re.sub(r' \([^()]+\)$', '', option) == targets[qid]]
                 if len(matches) != 1:
-                    raise UserError(self.env._('云端初始化选项中找不到唯一匹配的 %s。请核对名称和用户权限。', targets[qid]))
+                    raise UserError(self.env._('No unique match for %s was found in the cloud initialization options. Check the name and user permissions.', targets[qid]))
                 answers[qid] = matches[0]
                 answered.append({**question, 'answer': matches[0]})
             return {'status': 'success', 'success': True, 'result': {
                 'type': 'multi_question_result', 'questions': answered, 'answers': answers,
             }}
         except (ValueError, KeyError, TypeError) as error:
-            raise UserError(self.env._('云端初始化表单格式不兼容，请检查代理版本。')) from error
+            raise UserError(self.env._('The cloud initialization form is incompatible. Check the proxy version.')) from error
 
     def test_connection(self):
         self.provider = self.provider.with_context(blue_ai_test_max_tokens=512)
         payload = self.request([{'role': 'user', 'content': '仅回复：连接正常。'}])
         if not payload['text'] or payload['tool_calls'] or payload['blue_finish_reason'] != 'stop':
-            raise UserError(self.env._('云端测试未收到有效文本回复。'))
+            raise UserError(self.env._('The cloud test received no valid text response.'))
         return True

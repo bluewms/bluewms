@@ -18,25 +18,25 @@ CONNECTION_FIELDS = {'adapter_code', 'company_id', 'ip_post', 'submit_path', 'ap
 class WcsEquipmentCategory(models.Model):
     _inherit = 'wcs.equipment.category'
 
-    adapter_code = fields.Selection(string='接口执行方式', selection_add=[('protocol', '可编辑 HTTP 接口')],
+    adapter_code = fields.Selection(string='Interface execution mode', selection_add=[('protocol', 'Editable HTTP interface')],
                                      ondelete={'protocol': 'set default'}, default='protocol')
     submit_path = fields.Char(default=False)
-    protocol_profile_id = fields.Many2one('blue.config.profile', '接口代码资产', readonly=True,
+    protocol_profile_id = fields.Many2one('blue.config.profile', 'Interface code asset', readonly=True,
                                           copy=False, check_company=True, ondelete='restrict')
-    protocol_auth_mode = fields.Selection([('auto', '根据连接凭据自动选择'), ('none', '不附加认证'), ('bearer', 'Bearer Token'),
-                                           ('headers', '厂商认证请求头')], string='下发认证', default='auto', required=True,
+    protocol_auth_mode = fields.Selection([('auto', 'Select automatically by connection credentials'), ('none', 'No additional authentication'), ('bearer', 'Bearer Token'),
+                                           ('headers', 'Vendor authentication header')], string='Dispatch authentication', default='auto', required=True,
                                            groups='base.group_system')
-    protocol_key_header = fields.Char('App Key 请求头名称', default='X-App-Key', groups='base.group_system')
-    protocol_secret_header = fields.Char('App Secret 请求头名称', default='X-App-Secret', groups='base.group_system')
-    protocol_callback_mode = fields.Selection([('auto', '根据回调凭据自动选择'), ('legacy', '旧版兼容,不附加 Token'), ('bearer', 'Bearer Token')],
-        string='回调接入方式', default='auto', required=True, groups='base.group_system')
-    protocol_task_key = fields.Char('回调任务号字段', default='taskId', required=True, groups='base.group_system')
-    protocol_tusk_compat = fields.Boolean('启用旧 TUSK 回调地址', groups='base.group_system')
-    protocol_parameters = fields.Json('厂商业务参数(非密钥)', default=dict, groups='base.group_system',
-                                      help='仓库编码等固定参数. 真实密钥仍填写 App Key / Secret 等专用字段.')
-    protocol_allow_subposition = fields.Boolean('允许回写包裹子位置', default=True, groups='base.group_system')
-    protocol_allow_destination = fields.Boolean('允许回调确定库存目的库位', groups='base.group_system')
-    protocol_destination_root_id = fields.Many2one('stock.location', '允许目的库区', check_company=True,
+    protocol_key_header = fields.Char('App Key header name', default='X-App-Key', groups='base.group_system')
+    protocol_secret_header = fields.Char('App Secret header name', default='X-App-Secret', groups='base.group_system')
+    protocol_callback_mode = fields.Selection([('auto', 'Select automatically by callback credentials'), ('legacy', 'Legacy compatibility, no additional token'), ('bearer', 'Bearer Token')],
+        string='Callback routing', default='auto', required=True, groups='base.group_system')
+    protocol_task_key = fields.Char('Callback task number field', default='taskId', required=True, groups='base.group_system')
+    protocol_tusk_compat = fields.Boolean('Enable legacy TUSK callback URL', groups='base.group_system')
+    protocol_parameters = fields.Json('Vendor business parameters (not credentials)', default=dict, groups='base.group_system',
+                                      help='Fixed parameters such as the warehouse code. Enter actual credentials in dedicated App Key / Secret fields.')
+    protocol_allow_subposition = fields.Boolean('Allow package sublocation updates', default=True, groups='base.group_system')
+    protocol_allow_destination = fields.Boolean('Allow callbacks to determine stock destination', groups='base.group_system')
+    protocol_destination_root_id = fields.Many2one('stock.location', 'Allowed destination zones', check_company=True,
                                                     groups='base.group_system')
     protocol_code = fields.Text(related='protocol_profile_id.draft_code', readonly=False, related_sudo=False)
     protocol_tests = fields.Text(related='protocol_profile_id.draft_tests', readonly=False, related_sudo=False)
@@ -55,7 +55,7 @@ class WcsEquipmentCategory(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         if any('protocol_profile_id' in vals for vals in vals_list):
-            raise AccessError(self.env._('接口代码资产由类别自动关联,不能指定其他资产.'))
+            raise AccessError(self.env._('The interface code asset is linked automatically by category. Another asset cannot be specified.'))
         categories = super().create(vals_list)
         categories._protocol_ensure_profiles()
         return categories
@@ -63,13 +63,13 @@ class WcsEquipmentCategory(models.Model):
     def write(self, vals):
         self.check_access('write')
         if 'protocol_profile_id' in vals and self.env.context.get('blue_protocol_token') is not PROTOCOL_TOKEN:
-            raise AccessError(self.env._('接口代码资产不能直接更换.'))
+            raise AccessError(self.env._('The interface code asset cannot be replaced directly.'))
         if CONNECTION_FIELDS.intersection(vals):
             tasks = self.env['wcs.request'].sudo().search([
                 ('protocol_category_id', 'in', self.ids), ('state', 'not in', ['completed', 'cancelled'])], limit=1)
             # Fixed category/task lookup only; do not reveal task or connection data.
             if tasks:
-                raise UserError(self.env._('类别存在未结束设备任务,请先完成或核对后再修改连接及回写范围.'))
+                raise UserError(self.env._('Complete or review pending device tasks in this category before changing the connection or update scope.'))
         result = super().write(vals)
         if 'adapter_code' in vals:
             self._protocol_ensure_profiles()
@@ -78,7 +78,7 @@ class WcsEquipmentCategory(models.Model):
     def _protocol_ensure_profiles(self):
         for category in self.filtered(lambda item: item.adapter_code == 'protocol' and not item.protocol_profile_id):
             profile = self.env['blue.config.profile'].with_context(blue_protocol_token=PROTOCOL_TOKEN).create({
-                'name': self.env._('%s - 设备接口', category.name), 'company_id': category.company_id.id,
+                'name': self.env._('%s - Device interface', category.name), 'company_id': category.company_id.id,
                 'template_id': self.env.ref('blue_wcs_protocol.blue_scene_template_device_protocol').id,
                 'device_category_id': category.id})
             category.with_context(blue_protocol_token=PROTOCOL_TOKEN).write({'protocol_profile_id': profile.id})
@@ -87,7 +87,7 @@ class WcsEquipmentCategory(models.Model):
         self.check_access('unlink')
         profiles = self.protocol_profile_id
         if profiles.version_ids:
-            raise UserError(self.env._('设备类别已有协议版本,请保留历史记录.'))
+            raise UserError(self.env._('This device category has protocol versions. Retain its history.'))
         self.with_context(blue_protocol_token=PROTOCOL_TOKEN).write({'protocol_profile_id': False})
         profiles.unlink()
         return super().unlink()
@@ -123,30 +123,30 @@ class WcsEquipmentCategory(models.Model):
             try:
                 bounded(config.protocol_parameters or {})
             except ProtocolError as error:
-                raise ValidationError(self.env._('厂商业务参数必须是有界 JSON 对象.')) from error
+                raise ValidationError(self.env._('Vendor business parameters must be a bounded JSON object.')) from error
             if type(config.protocol_parameters or {}) is not dict:
-                raise ValidationError(self.env._('厂商业务参数必须是 JSON 对象.'))
+                raise ValidationError(self.env._('Vendor business parameters must be a JSON object.'))
             if any(re.search(r'(secret|password|token|credential|api.?key)', key, re.I) for key in (config.protocol_parameters or {})):
-                raise ValidationError(self.env._('认证信息请使用专用密钥字段,不能放入发送给 AI 的业务参数.'))
+                raise ValidationError(self.env._('Use dedicated credential fields for authentication. Do not include credentials in business parameters sent to AI.'))
             if config.ip_post:
                 url = urlsplit(config.ip_post)
                 if url.scheme not in ('http', 'https') or not url.hostname or url.username or url.password or url.query or url.fragment:
-                    raise ValidationError(self.env._('请输入不含凭据和查询参数的 HTTP(S) 设备地址.'))
+                    raise ValidationError(self.env._('Enter an HTTP(S) device address without credentials or query parameters.'))
             if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,63}', config.protocol_task_key or ''):
-                raise ValidationError(self.env._('回调任务号字段必须是单个 JSON 字段名称.'))
+                raise ValidationError(self.env._('The callback task number field must be a single JSON field name.'))
             for header in (config.protocol_key_header, config.protocol_secret_header):
                 if header and (not re.fullmatch(r'[A-Za-z][A-Za-z0-9-]{0,63}', header)
                                or header.lower() in ('host', 'content-length', 'connection', 'transfer-encoding')):
-                    raise ValidationError(self.env._('厂商认证请求头名称无效.'))
+                    raise ValidationError(self.env._('Invalid vendor authentication header name.'))
             if config.protocol_destination_root_id and config.protocol_destination_root_id.company_id != category.company_id:
-                raise ValidationError(self.env._('目的库区必须属于当前公司.'))
+                raise ValidationError(self.env._('The destination zone must belong to the current company.'))
 
     def _protocol_check_configuration(self):
         self.ensure_one()
         self.check_access('read')
         config = self.sudo()  # Only fixed connection fields, never returned to the AI.
         if config.adapter_code != 'protocol' or not config.ip_post or not config.submit_path:
-            raise UserError(self.env._('请人工填写 HTTP(S) 设备地址及任务接口路径.'))
+            raise UserError(self.env._('Enter the HTTP(S) device address and task endpoint path manually.'))
 
     def _protocol_release(self):
         self.ensure_one()
@@ -154,14 +154,14 @@ class WcsEquipmentCategory(models.Model):
         profile = self.protocol_profile_id
         release = profile.active_release_id
         if not profile.active or not release or not self._protocol_release_scope_matches(json.loads(release.snapshot)['scope']):
-            raise UserError(self.env._('请先验证并发布与当前类别设置一致的设备协议.'))
+            raise UserError(self.env._('Validate and publish a device protocol matching the current category settings first.'))
         return release
 
     def _protocol_action(self, method):
         self.ensure_one()
         self.protocol_profile_id._check_manager()
         if self.adapter_code != 'protocol':
-            raise UserError(self.env._('请选择可编辑 HTTP 接口.'))
+            raise UserError(self.env._('Select an editable HTTP interface.'))
         # Callers select a fixed action below; never accept a method name from RPC.
         actions = {'validate': self.protocol_profile_id.action_validate,
                    'publish': self.protocol_profile_id.action_publish,

@@ -17,9 +17,9 @@ class BlueBarcodeService(models.AbstractModel):
         profile.ensure_one()
         release = profile.active_release_id
         if not profile.active or not release:
-            raise UserError(self.env._('已绑定的条码策略尚未发布或已停用.'))
+            raise UserError(self.env._('The linked barcode policy is unpublished or inactive.'))
         if profile.company_id != self.env.company or release.version_id.contract != 'barcode_policy/1':
-            raise UserError(self.env._('条码正式版本公司或合同不符.'))
+            raise UserError(self.env._('The published barcode version company or contract does not match.'))
         return {'release_id': release.id, 'contract': release.version_id.contract,
                 'code': release.version_id.code_text, 'hash': release.content_hash}
 

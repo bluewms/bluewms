@@ -8,7 +8,7 @@
         <field name="arch" type="xml">
             <filter name="inactive" position="after">
                 <searchpanel>
-                    <field name="categ_id" icon="fa-filter" string="类别" enable_counters="1"/>
+                    <field name="categ_id" icon="fa-filter" string="Categories" enable_counters="1"/>
                 </searchpanel>
             </filter>
         </field>

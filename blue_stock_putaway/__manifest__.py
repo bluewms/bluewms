@@ -1,7 +1,7 @@
 {
-    'name': 'BlueWMS 可编辑上架策略',
-    'summary': '保留原生规则、整托盘容量、跨产品批次号补充限制与版本回滚',
-    'version': '20.0.1.4.0',
+    'name': 'BlueWMS Editable Putaway Policies',
+    'summary': 'Preserves native rules, full-pallet capacity, cross-product lot restrictions and version rollback',
+    'version': '20.0.1.4.1',
     'author': '宁波宝蓝物流科技有限公司',
     'website': 'https://www.bluewms.com',
     'license': 'AGPL-3',

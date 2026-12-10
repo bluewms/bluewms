@@ -7,7 +7,7 @@
         <field name="inherit_id" ref="stock.stock_package_view_form" />
         <field name="arch" type="xml">
             <xpath expr="//button[@name='unpack']" position="after">
-                <button name="action_batch_copy" string="批量复制" type="object"/>
+                <button name="action_batch_copy" string="Duplicate in bulk" type="object"/>
             </xpath>
             <xpath expr="//field[@name='pack_date']" position="after">
                 <field name="package_use"/>

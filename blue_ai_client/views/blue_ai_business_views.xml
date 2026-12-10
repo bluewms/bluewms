@@ -1,44 +1,44 @@
 <odoo>
-    <menuitem id="blue_ai_business_menu" name="宝蓝业务知识" parent="muk_ai.menu_ai_root" sequence="15"/>
+    <menuitem id="blue_ai_business_menu" name="BlueWMS business knowledge" parent="muk_ai.menu_ai_root" sequence="15"/>
     <record id="blue_ai_chat_putaway_policy" model="ir.actions.server">
-        <field name="name">上架策略</field>
+        <field name="name">Putaway policies</field>
         <field name="model_id" ref="muk_ai.model_muk_ai_session"/>
         <field name="state">code</field>
         <field name="code">action = model.action_blue_business_chat('putaway_policy')</field>
     </record>
-    <menuitem id="blue_ai_menu_putaway_policy" name="上架策略" parent="blue_ai_business_menu"
+    <menuitem id="blue_ai_menu_putaway_policy" name="Putaway policies" parent="blue_ai_business_menu"
               action="blue_ai_chat_putaway_policy" sequence="1"/>
     <record id="blue_ai_chat_erp_mapping" model="ir.actions.server">
-        <field name="name">ERP接口</field>
+        <field name="name">ERP interfaces</field>
         <field name="model_id" ref="muk_ai.model_muk_ai_session"/>
         <field name="state">code</field>
         <field name="code">action = model.action_blue_business_chat('erp_mapping')</field>
     </record>
-    <menuitem id="blue_ai_menu_erp_mapping" name="ERP接口" parent="blue_ai_business_menu"
+    <menuitem id="blue_ai_menu_erp_mapping" name="ERP interfaces" parent="blue_ai_business_menu"
               action="blue_ai_chat_erp_mapping" sequence="2"/>
     <record id="blue_ai_chat_wcs_creation" model="ir.actions.server">
-        <field name="name">WCS生成策略</field>
+        <field name="name">WCS creation policies</field>
         <field name="model_id" ref="muk_ai.model_muk_ai_session"/>
         <field name="state">code</field>
         <field name="code">action = model.action_blue_business_chat('wcs_creation')</field>
     </record>
-    <menuitem id="blue_ai_menu_wcs_creation" name="WCS生成策略" parent="blue_ai_business_menu"
+    <menuitem id="blue_ai_menu_wcs_creation" name="WCS creation policies" parent="blue_ai_business_menu"
               action="blue_ai_chat_wcs_creation" sequence="3"/>
     <record id="blue_ai_chat_device_protocol" model="ir.actions.server">
-        <field name="name">设备连接接口</field>
+        <field name="name">Device interfaces</field>
         <field name="model_id" ref="muk_ai.model_muk_ai_session"/>
         <field name="state">code</field>
         <field name="code">action = model.action_blue_business_chat('device_protocol')</field>
     </record>
-    <menuitem id="blue_ai_menu_device_protocol" name="设备连接接口" parent="blue_ai_business_menu"
+    <menuitem id="blue_ai_menu_device_protocol" name="Device interfaces" parent="blue_ai_business_menu"
               action="blue_ai_chat_device_protocol" sequence="4"/>
     <record id="blue_ai_chat_barcode_policy" model="ir.actions.server">
-        <field name="name">条码扫描策略</field>
+        <field name="name">Barcode policies</field>
         <field name="model_id" ref="muk_ai.model_muk_ai_session"/>
         <field name="state">code</field>
         <field name="code">action = model.action_blue_business_chat('barcode_policy')</field>
     </record>
-    <menuitem id="blue_ai_menu_barcode_policy" name="条码扫描策略" parent="blue_ai_business_menu"
+    <menuitem id="blue_ai_menu_barcode_policy" name="Barcode policies" parent="blue_ai_business_menu"
               action="blue_ai_chat_barcode_policy" sequence="5"/>
     <record id="blue_ai_session_business_form" model="ir.ui.view">
         <field name="name">muk_ai.session.form.blue.business</field>

@@ -10,12 +10,12 @@ from odoo import api, fields, models
 class StockLocation(models.Model):
     _inherit = 'stock.location'
 
-    block_stock_entrance = fields.Boolean('禁止入库', help='阻止向此位置及下级位置增加库存；允许将现有库存移出。')
-    allow_negative_stock = fields.Boolean('允许负库存', help='允许此位置的库存产品出现负库存。')
-    is_locking = fields.Boolean(help='冻结此位置及下级位置的库存进出和新增预留；可以释放已有预留或取消作业。')
+    block_stock_entrance = fields.Boolean('Block inbound stock', help='Block stock increases at this location and its children. Existing stock can be moved out.')
+    allow_negative_stock = fields.Boolean('Allow negative stock', help='Allow negative stock for storable products at this location.')
+    is_locking = fields.Boolean(help='Freeze stock movements and new reservations at this location and its children. Existing reservations can be released and operations can be cancelled.')
 
     blue_policy_blocked = fields.Boolean(
-        '受库位规则限制', compute='_compute_blue_policy_blocked', store=True, recursive=True,
+        'Restricted by location rules', compute='_compute_blue_policy_blocked', store=True, recursive=True,
     )
 
     @api.depends('is_locking', 'block_stock_entrance', 'location_id.blue_policy_blocked')

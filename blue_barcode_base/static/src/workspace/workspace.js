@@ -1,3 +1,4 @@
+import { _t } from '@web/core/l10n/translation';
 import {
     Component, onMounted, onWillStart, onWillUnmount, proxy, signal, useProps,
 } from '@odoo/owl';
@@ -27,6 +28,35 @@ const operationCodes = new Map([
 ]);
 
 export class BarcodeWorkspace extends Component {
+    labels = {
+        "Cancel batch (retain original operations)": _t("Cancel batch (retain original operations)"),
+        "Cancel transfer": _t("Cancel transfer"),
+        "Choose from locations": _t("Choose from locations"),
+        "Choose from products": _t("Choose from products"),
+        "Completed": _t("Completed"),
+        "Counted": _t("Counted"),
+        "Counted / Book stock": _t("Counted / Book stock"),
+        "Document / batch scanning": _t("Document / batch scanning"),
+        "Enter quantities for an inventory count": _t("Enter quantities for an inventory count"),
+        "Information and stock distribution": _t("Information and stock distribution"),
+        "Locations and stock details": _t("Locations and stock details"),
+        "Lot scan required": _t("Lot scan required"),
+        "No source package": _t("No source package"),
+        "Not counted": _t("Not counted"),
+        "Not packed": _t("Not packed"),
+        "Not set": _t("Not set"),
+        "Operation cancelled": _t("Operation cancelled"),
+        "Operation completed": _t("Operation completed"),
+        "Pending": _t("Pending"),
+        "Posted": _t("Posted"),
+        "Scan a location barcode": _t("Scan a location barcode"),
+        "Scan a product barcode": _t("Scan a product barcode"),
+        "Scanned / Required": _t("Scanned / Required"),
+        "Serial number scan required": _t("Serial number scan required"),
+        "This session is closed": _t("This session is closed"),
+        "Waiting for scan": _t("Waiting for scan"),
+    };
+
     static template = 'blue_barcode_base.Workspace';
     static components = { QuantityEditor };
     props = useProps({ ...standardActionServiceProps });
@@ -53,7 +83,7 @@ export class BarcodeWorkspace extends Component {
             this.client = sessionStorage.getItem(`${this.storageKey}_client`) || this.client;
             sessionStorage.setItem(`${this.storageKey}_client`, this.client);
         } catch (error) {
-            this.state.storageError = '终端无法保存恢复信息，扫码已暂停。请恢复浏览器存储后重试。';
+            this.state.storageError = _t("The terminal cannot save recovery data. Scanning is paused. Restore browser storage and retry.");
         }
         this.queue = [];
         this.history = [];
@@ -83,7 +113,7 @@ export class BarcodeWorkspace extends Component {
                 try {
                     saved = sessionStorage.getItem(this.storageKey);
                 } catch (error) {
-                    this.state.storageError = '终端无法读取恢复信息，扫码已暂停。';
+                    this.state.storageError = _t("The terminal cannot read recovery data. Scanning is paused.");
                 }
                 if (saved) {
                     let data;
@@ -99,20 +129,20 @@ export class BarcodeWorkspace extends Component {
                         ]);
                         if (view.state === 'closed' && !view.outcome?.ended && !data.pending && !this.queue.length) {
                             sessionStorage.removeItem(this.storageKey);
-                            this.state.message = '上次扫描会话已关闭，请重新选择作业。';
+                            this.state.message = _t("The previous scan session is closed. Select an operation again.");
                         } else {
                             this.acceptView(view);
                             if (data.pending) {
-                                this.state.error = '有上次尚未确认的扫描，请按原事件重试核对结果。';
+                                this.state.error = _t("A previous scan is unconfirmed. Retry the original event to review the result.");
                             }
                         }
                     } catch (error) {
                         if (data?.sessionId) {
-                            this.state.session = { id: data.sessionId, name: '待核对扫描会话',
+                            this.state.session = { id: data.sessionId, name: _t("Scan session awaiting review"),
                                 kind: 'recovery', state: 'closed', revision: 0, rows: [], context: {}, actions: [] };
                             this.state.page = 'work';
                         }
-                        this.state.error = '原会话已变化，请先核对原事件；权限已变更时请联系管理员核对，避免重新扫码计数。';
+                        this.state.error = _t("The original session has changed. Review the original event first. If permissions changed, contact an administrator to avoid counting the scan twice.");
                     }
                 }
             }
@@ -161,7 +191,7 @@ export class BarcodeWorkspace extends Component {
             return;
         }
         if (this.state.page === 'work' && (this.state.pending || this.queue.length)) {
-            this.state.error = '请先核对尚未确认的扫描，再退出作业。';
+            this.state.error = _t("Review unconfirmed scans before leaving the operation.");
             return;
         }
         if (this.state.page === 'work' && this.state.session) {
@@ -194,7 +224,7 @@ export class BarcodeWorkspace extends Component {
     }
 
     error(error) {
-        this.state.error = error.data?.message || error.message || '处理失败，请核对后重试。';
+        this.state.error = error.data?.message || error.message || _t("Processing failed. Review the result before retrying.");
         navigator.vibrate?.([100, 50, 100]);
     }
 
@@ -210,7 +240,7 @@ export class BarcodeWorkspace extends Component {
             this.state.storageError = '';
             return true;
         } catch (error) {
-            this.state.storageError = '终端恢复信息未能保存，已暂停后续扫描。请恢复浏览器存储后重试。';
+            this.state.storageError = _t("Terminal recovery data could not be saved. Further scans are paused. Restore browser storage and retry.");
             return false;
         }
     }
@@ -243,8 +273,8 @@ export class BarcodeWorkspace extends Component {
         return [...groups.values()].map((group) => {
             group.mixedRoutes = group.rows.some((row) => row.source !== group.source || row.destination !== group.destination);
             for (const [field, rowField, label] of [
-                ['source', 'source', '多个来源位置'], ['destination', 'destination', '多个目的位置'],
-                ['package', 'package', '多个源包裹'], ['destinationPackage', 'destination_package', '多个目的包裹'],
+                ['source', 'source', _t("Multiple source locations")], ['destination', 'destination', _t("Multiple destinations")],
+                ['package', 'package', _t("Multiple source packages")], ['destinationPackage', 'destination_package', _t("Multiple destination packages")],
             ]) {
                 if (new Set(group.rows.map((row) => row[rowField])).size > 1) {
                     group[field] = label;
@@ -264,10 +294,10 @@ export class BarcodeWorkspace extends Component {
 
     title() {
         if (this.state.tools) {
-            return '操作与打印';
+            return _t("Actions and printing");
         }
         if (this.state.editing) {
-            return '修改数量';
+            return _t("Edit quantity");
         }
         if (this.state.page === 'work') {
             return this.state.session.name;
@@ -276,36 +306,36 @@ export class BarcodeWorkspace extends Component {
             return this.state.details.name;
         }
         if (this.state.lookupKind) {
-            return this.state.lookupKind === 'product' ? '产品信息' : '位置信息';
+            return this.state.lookupKind === 'product' ? _t("Product information") : _t("Location information");
         }
-        return this.state.operationType?.name || ({home: '条码工作台', types: '仓库作业'}[this.state.page])
-            || ({inventory: '选择盘库单', batch: '批次作业', operations: '选择作业单'}[this.state.listKind]) || '条码';
+        return this.state.operationType?.name || ({home: _t("Barcode workspace"), types: _t("Warehouse operations")}[this.state.page])
+            || ({inventory: _t("Select inventory count"), batch: _t("Batch operations"), operations: _t("Select operation document")}[this.state.listKind]) || _t("Barcode");
     }
 
     scanPrompt() {
         if (this.state.tools) {
-            return '选择操作或扫描操作码，返回作业后扫描产品';
+            return _t("Select an action or scan an operation code; return to the operation to scan products");
         }
         if (this.state.editing) {
-            return '输入本行总数后确认';
+            return _t("Enter this line's total and confirm");
         }
         if (this.state.page === 'work') {
             if (this.state.session.state === 'closed') {
-                return this.state.session.outcome?.ended ? '本次作业已结束' : '会话已关闭，单据可重新进入';
+                return this.state.session.outcome?.ended ? _t("This operation has ended") : _t("The session is closed. The document can be reopened.");
             }
             if (this.state.session.context.pending) {
-                return '请补扫批次 / 序列号';
+                return _t("Scan the lot / serial number");
             }
             const context = this.state.session.context;
             const rows = this.currentGroup()?.rows || [];
             if ((context.location_id && rows.length && rows.every((row) => row.location_id !== context.location_id))
                 || (context.destination_id && rows.length && rows.every((row) => row.destination_id !== context.destination_id))) {
-                return '请扫描本页位置，确认切换作业位置';
+                return _t("Scan this page's location to confirm the operation location change");
             }
-            return this.state.session.kind === 'inventory' ? '扫描产品累计实盘 · 选中产品修改总数' : '扫描产品 · 位置 · 包裹';
+            return this.state.session.kind === 'inventory' ? _t("Scan products to count \u00b7 select a product to edit its total") : _t("Scan products \u00b7 locations \u00b7 packages");
         }
-        return this.state.lookupKind === 'product' ? '扫描产品条码查看详情'
-            : this.state.lookupKind === 'location' ? '扫描位置条码查看详情' : '扫描单据直接作业，或选择下方入口';
+        return this.state.lookupKind === 'product' ? _t("Scan a product barcode to view details")
+            : this.state.lookupKind === 'location' ? _t("Scan a location barcode to view details") : _t("Scan a document to start, or choose an entry below");
     }
 
     warehouses() {
@@ -388,7 +418,7 @@ export class BarcodeWorkspace extends Component {
 
     changeGroup(delta) {
         if (this.state.editing) {
-            this.state.error = '请先确认或取消手工数量编辑。';
+            this.state.error = _t("Confirm or cancel the manual quantity edit first.");
             return;
         }
         const groups = this.groups();
@@ -403,7 +433,7 @@ export class BarcodeWorkspace extends Component {
 
     async list(kind, reset = true, operation = undefined) {
         if (this.state.pending || this.queue.length) {
-            this.state.error = '请先核对尚未确认的扫描。';
+            this.state.error = _t("Review unconfirmed scans first.");
             return;
         }
         try {
@@ -442,7 +472,7 @@ export class BarcodeWorkspace extends Component {
         this.takeoverRecord = null;
         try {
             if (this.state.page === 'work' && (this.state.busy || this.state.pending || this.state.editing)) {
-                throw new Error('请先完成当前扫描或数量编辑，再查看详情。');
+                throw new Error(_t("Finish the current scan or quantity edit before viewing details."));
             }
             if (['product', 'location'].includes(record.kind)) {
                 const details = await this.orm.call('blue.barcode.service', 'details', [record.kind, record.id]);
@@ -453,7 +483,7 @@ export class BarcodeWorkspace extends Component {
                 this.state.message = '';
             } else {
                 if (this.state.pending || this.queue.length) {
-                    throw new Error('请先核对尚未确认的扫描。');
+                    throw new Error(_t("Review unconfirmed scans first."));
                 }
                 const view = await this.orm.call('blue.barcode.service', 'open_session', [
                     record.kind, record.id, this.client, takeover,
@@ -478,7 +508,7 @@ export class BarcodeWorkspace extends Component {
     }
 
     async takeover() {
-        if (this.takeoverRecord && window.confirm('确认接管此作业？原终端将不能继续写入。')) {
+        if (this.takeoverRecord && window.confirm(_t("Take over this operation? The original terminal will no longer be able to write."))) {
             await this.openRecord(this.takeoverRecord, true);
         }
     }
@@ -488,32 +518,32 @@ export class BarcodeWorkspace extends Component {
             return;
         }
         if (this.state.operating) {
-            this.notification.add('正在处理单据操作，请稍后重新扫描；本次未计数。', {type: 'warning'});
+            this.notification.add(_t("A document action is in progress. Scan again shortly. This scan was not counted."), {type: 'warning'});
             return;
         }
         if (raw.length > 8192 || this.queue.length >= 50) {
-            this.state.error = '输入过长或待处理队列已满，当前这次尚未计数。请先核对队列后重新扫描。';
+            this.state.error = _t("Input is too long or the queue is full. This scan was not counted. Review the queue, then scan again.");
             return;
         }
         this.state.lastScan = raw.length > 64 ? `${raw.slice(0,64)}…` : raw;
         if (this.state.tools && !operationCodes.has(raw)) {
-            this.state.error = '请先返回作业再扫描产品。本次扫描未计数。';
+            this.state.error = _t("Return to the operation before scanning products. This scan was not counted.");
             return;
         }
         if (this.state.page !== 'work' && operationCodes.has(raw)) {
             if (raw === 'OCDMENU') {
                 return this.home();
             }
-            this.notification.add('请先进入作业单，再扫描操作码。', {type: 'warning'});
+            this.notification.add(_t("Open an operation document before scanning an operation code."), {type: 'warning'});
             return;
         }
         if (this.state.page === 'work' && this.state.session.state === 'closed' && !operationCodes.has(raw)) {
-            this.state.error = '作业已结束，不再计数。可使用当前可用的单据操作或返回首页。';
+            this.state.error = _t("The operation has ended and no longer counts scans. Use available document actions or return home.");
             return;
         }
         if (this.state.page === 'work' && operationCodes.has(raw)) {
             if (this.state.busy || this.state.pending || this.queue.length) {
-                this.notification.add('请先核对前面的扫描，处理完成后重新扫描操作码。当前操作码没有计数。', {type: 'warning'});
+                this.notification.add(_t("Review previous scans, then scan the operation code again. The current operation code was not counted."), {type: 'warning'});
                 return;
             }
             let [kind, action] = operationCodes.get(raw);
@@ -528,8 +558,8 @@ export class BarcodeWorkspace extends Component {
                 return this.documentAction(action);
             }
             if (!this.state.session.actions.includes(action) || !this.actionEnabled(action)) {
-                this.state.error = this.state.session.state === 'closed' ? '作业已结束，不能再次验证或装箱。'
-                    : this.state.session.operation?.validate_reason || '当前作业不允许此操作。';
+                this.state.error = this.state.session.state === 'closed' ? _t("The operation has ended and cannot be validated or packed again.")
+                    : this.state.session.operation?.validate_reason || _t("This action is not allowed for the current operation.");
                 return;
             }
             return this.confirmExecute(action);
@@ -548,7 +578,7 @@ export class BarcodeWorkspace extends Component {
                         this.state.listKind = 'lookup';
                         this.state.items = matches;
                         this.state.more = false;
-                        this.state.error = matches.length ? '编码有多个匹配，请选择。' : '未找到对应单据、产品或位置。';
+                        this.state.error = matches.length ? _t("This code has multiple matches. Select one.") : _t("No matching document, product or location was found.");
                     }
                 } catch (error) {
                     this.error(error);
@@ -556,11 +586,11 @@ export class BarcodeWorkspace extends Component {
             });
         }
         if (this.state.pending && !this.state.busy) {
-            this.state.error = '有待核对事件，请先重试或核对它。';
+            this.state.error = _t("An event awaits review. Retry or review it first.");
             return;
         }
         if (this.state.error && this.queue.length) {
-            this.notification.add('后续扫描已暂停，请先核对队列。当前这次未计数。', {type: 'warning'});
+            this.notification.add(_t("Further scans are paused. Review the queue first. This scan was not counted."), {type: 'warning'});
             return;
         }
         this.state.error = '';
@@ -623,10 +653,10 @@ export class BarcodeWorkspace extends Component {
         const selected = response.event.key || response.view.context.pending?.key || '';
         this.state.selected = response.view.rows.some((row) => row.key === selected && row.group === this.state.group) ? selected : '';
         this.state.message = response.event.selected || (
-            response.event.quantity !== undefined ? `已保存数量：${response.event.quantity}` : '已确认'
+            response.event.quantity !== undefined ? _t('Saved quantity: %s', response.event.quantity) : _t("Confirmed")
         );
         if (response.event.group && response.event.group !== event.payload.group) {
-            this.state.message += '（已定位到匹配的业务组）';
+            this.state.message += _t("(Matching business group selected)");
         }
         this.persist();
         if (this.state.selected) {
@@ -646,7 +676,7 @@ export class BarcodeWorkspace extends Component {
                 [this.state.session.id], this.client, this.state.session.revision,
             ]));
             this.state.error = '';
-            this.state.message = '已取消待补扫产品，没有增加数量。';
+            this.state.message = _t("The pending product scan was cancelled. No quantity was added.");
         } catch (error) {
             this.error(error);
         }
@@ -682,8 +712,8 @@ export class BarcodeWorkspace extends Component {
             ]);
             this.state.pending = null;
             this.acceptView(response.view);
-            this.state.error = this.queue.length ? '后续输入已暂停，请核对当前步骤后明确继续，或取消后重新扫描。' : '';
-            this.state.message = response.found ? '该事件已保存，请核对数量。' : '此事件未保存，已取消输入。';
+            this.state.error = this.queue.length ? _t("Further input is paused. Review the current step and explicitly resume, or cancel and scan again.") : '';
+            this.state.message = response.found ? _t("The event was saved. Check the quantity.") : _t("This event was not saved. Input was cancelled.");
             this.persist();
         } catch (error) {
             this.error(error);
@@ -698,7 +728,7 @@ export class BarcodeWorkspace extends Component {
     }
 
     cancelQueue() {
-        if (!this.state.busy && window.confirm(`确认取消 ${this.queue.length} 条尚未提交的输入？请重新扫描这些货物。`)) {
+        if (!this.state.busy && window.confirm(_t('Cancel %s unsent inputs? Scan these goods again.', this.queue.length))) {
             this.queue = [];
             this.state.queued = 0;
             this.state.error = '';
@@ -763,7 +793,7 @@ export class BarcodeWorkspace extends Component {
             return;
         }
         if (!Number.isFinite(total) || total < 0 || total > 1e9) {
-            this.state.error = '请输入有效的非负总数。';
+            this.state.error = _t("Enter a valid nonnegative total.");
             return;
         }
         this.queue.push({ key: identity(), payload: {
@@ -792,7 +822,7 @@ export class BarcodeWorkspace extends Component {
 
     validateLabel() {
         const status = this.state.session.operation || {};
-        return status.complete ? '验证整单' : '验证已扫数量';
+        return status.complete ? _t("Validate entire document") : _t("Validate scanned quantities");
     }
 
     toggleTools() {
@@ -827,13 +857,13 @@ export class BarcodeWorkspace extends Component {
         }
         const batch = this.state.session.kind === 'batch';
         const descriptions = {
-            pack: ['本页装箱', '确认将本页已扫描且未装箱的明细装入包裹？'],
-            wcs: ['执行 WCS', '确认按已保存数量通过 WCS 正式入口申请执行？设备规则及可执行范围由 WCS 复核。'],
-            cancel: [batch ? '取消批次' : '取消调拨', batch ? '确认取消此批次？原作业单保留，不会取消库存作业。' : '确认取消此调拨？尚未完成的库存移动将取消。'],
+            pack: [_t("Pack this page"), _t("Pack the scanned, unpacked lines on this page into a package?")],
+            wcs: [_t("Execute WCS"), _t("Request execution through the WCS business entry point using saved quantities? WCS will verify device rules and execution scope.")],
+            cancel: [batch ? _t("Cancel batch") : _t("Cancel transfer"), batch ? _t("Cancel this batch? Original documents will be retained and inventory operations will not be cancelled.") : _t("Cancel this transfer? Incomplete stock moves will be cancelled.")],
         };
         this.dialog.add(ConfirmationDialog, {
             title: descriptions[action][0], body: descriptions[action][1],
-            confirmLabel: '确认', cancelLabel: '继续扫描',
+            confirmLabel: _t("Confirm"), cancelLabel: _t("Continue scanning"),
             confirmClass: action === 'cancel' ? 'btn-danger' : 'btn-primary',
             confirm: () => this.execute(action),
             cancel: () => { requestAnimationFrame(() => this.focusScan()); },
@@ -858,7 +888,7 @@ export class BarcodeWorkspace extends Component {
                 [this.state.session.id], this.client, revision, action, this.state.group,
             ]);
             this.acceptView(response.view);
-            this.state.message = response.message || (response.view.outcome?.ended ? '作业已完成。' : '已处理，请核对单据状态。');
+            this.state.message = response.message || (response.view.outcome?.ended ? _t("The operation was completed.") : _t("Processed. Check the document status."));
             if (response.action) {
                 await this.openNative(response.action);
             }
@@ -915,7 +945,7 @@ export class BarcodeWorkspace extends Component {
             const view = await this.orm.call('blue.barcode.session', 'action_view', [[this.state.session.id], this.client]);
             this.acceptView(view);
             if (view.outcome?.ended) {
-                this.state.message = view.outcome.cancelled ? '作业已取消。' : '作业已完成。';
+                this.state.message = view.outcome.cancelled ? _t("The operation was cancelled.") : _t("The operation was completed.");
             }
             if (view.state === 'active' && view.requires_reopen) {
                 await this.orm.call('blue.barcode.session', 'action_release', [[view.id], this.client]);
@@ -932,7 +962,7 @@ export class BarcodeWorkspace extends Component {
 
     async home() {
         if (this.state.pending || this.state.busy || this.state.editing || this.queue.length || this.state.nativeOpen) {
-            this.state.error = '请先确认当前输入和待处理扫描。';
+            this.state.error = _t("Confirm the current input and pending scans first.");
             return;
         }
         try {

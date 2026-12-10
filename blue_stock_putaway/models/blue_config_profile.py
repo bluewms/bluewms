@@ -12,7 +12,7 @@ from odoo.fields import Domain
 class BlueConfigProfile(models.Model):
     _inherit = 'blue.config.profile'
 
-    putaway_rule_ids = fields.One2many('stock.putaway.rule', 'blue_profile_id', '使用此增强策略的原生规则')
+    putaway_rule_ids = fields.One2many('stock.putaway.rule', 'blue_profile_id', 'Native rules using this enhancement policy')
 
     def _requires_batch_names(self):
         self.ensure_one()
@@ -31,7 +31,7 @@ class BlueConfigProfile(models.Model):
 
     def action_open_preview(self):
         self._check_manager()
-        return {'type': 'ir.actions.act_window', 'name': self.env._('真实单据试算'), 'res_model': 'blue.putaway.preview',
+        return {'type': 'ir.actions.act_window', 'name': self.env._('Live-document test'), 'res_model': 'blue.putaway.preview',
                 'view_mode': 'form', 'target': 'new', 'context': {'default_profile_id': self.id, 'default_rule_id': self.putaway_rule_ids.id if len(self.putaway_rule_ids) == 1 else False}}
 
     def _prepare_putaway_payload(self, line, rule=None):
@@ -42,11 +42,11 @@ class BlueConfigProfile(models.Model):
             self.ensure_one()
             self.check_access('read')
             if self.company_id != company:
-                raise UserError(self.env._('请选择同一公司下的作业明细.'))
+                raise UserError(self.env._('Select operation lines in the same company.'))
         if rule:
             rule.check_access('read')
             if rule.company_id != company:
-                raise UserError(self.env._('原生规则和明细必须属于同一公司.'))
+                raise UserError(self.env._('The native rule and line must belong to the same company.'))
         lines, package = line._blue_allocation_unit()
         lines.check_access('read')
         if any(other.company_id != company for other in lines):

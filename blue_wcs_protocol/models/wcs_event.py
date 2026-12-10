@@ -6,7 +6,7 @@ from .guard import PROTOCOL_TOKEN
 class WcsEvent(models.Model):
     _inherit = 'wcs.event'
 
-    protocol_report = fields.Json('设备原始回报', readonly=True)
+    protocol_report = fields.Json('Raw device report', readonly=True)
 
     @api.model_create_multi
     def create(self, vals_list):

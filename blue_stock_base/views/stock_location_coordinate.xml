@@ -5,7 +5,7 @@
         <field name="name">stock.location.coordinate.tree</field>
         <field name="model">stock.location.coordinate</field>
         <field name="arch" type="xml">
-            <list string="库位容量">
+            <list string="Location capacity">
                 <field name="name"/>
                 <field name="location_name"/>
                 <field name="location_code"/>
@@ -34,7 +34,7 @@
     </record>
 
     <record id="stock_location_coordinate_action" model="ir.actions.act_window">
-        <field name="name">库位容量</field>
+        <field name="name">Location capacity</field>
         <field name="res_model">stock.location.coordinate</field>
         <field name="view_mode">list,form</field>
     </record>

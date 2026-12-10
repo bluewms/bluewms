@@ -14,7 +14,7 @@ def internal(records):
 
 def protect(records):
     if not internal(records):
-        raise AccessError(records.env._('请通过条码作业入口操作扫描记录.'))
+        raise AccessError(records.env._('Manage scan records through the barcode operation entry point.'))
 
 
 def digest(value):

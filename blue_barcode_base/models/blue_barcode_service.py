@@ -8,27 +8,27 @@ from .guard import TOKEN, identifier, scan_text
 
 class BlueBarcodeService(models.AbstractModel):
     _name = 'blue.barcode.service'
-    _description = '固定条码入口服务'
+    _description = 'Fixed barcode entry service'
 
     @api.model
     def _authorize(self):
         if not self.env.user.has_group('stock.group_stock_user'):
-            raise AccessError(self.env._('条码功能需要库存作业权限.'))
+            raise AccessError(self.env._('Barcode features require inventory operation permissions.'))
 
     @api.model
     def _target(self, kind, record_id):
         self._authorize()
         if kind not in ('picking', 'batch') or type(record_id) is not int or record_id <= 0:
-            raise ValidationError(self.env._('无效的作业单据.'))
+            raise ValidationError(self.env._('Invalid operation document.'))
         target = self.env['stock.picking' if kind == 'picking' else 'stock.picking.batch'].browse(record_id).exists()
         target.ensure_one()
         target.check_access('write')
         if target.company_id != self.env.company:
-            raise AccessError(self.env._('请切换至单据所属公司.'))
+            raise AccessError(self.env._("Switch to the document's company."))
         pickings = target if kind == 'picking' else target.picking_ids.filtered(lambda p: p.state not in ('done', 'cancel'))
         pickings.check_access('write')
         if not pickings or any(p.company_id != self.env.company or p.state not in ('waiting', 'confirmed', 'assigned') for p in pickings):
-            raise UserError(self.env._('请选择尚未结束且已经确认的作业单据.'))
+            raise UserError(self.env._('Select a confirmed operation document that is not closed.'))
         return target, pickings
 
     @api.model
@@ -77,7 +77,7 @@ class BlueBarcodeService(models.AbstractModel):
                 if same and session.client_key == client_key:
                     return self.env['blue.barcode.session'].browse(session.id)._view()
                 if not takeover or not (same or self.env.user.has_group('stock.group_stock_manager')):
-                    raise UserError(self.env._('此作业已被另一终端占用. 请先释放会话或明确接管.'))
+                    raise UserError(self.env._('This operation is in use on another terminal. Release the session or take over explicitly.'))
             session.with_context(blue_barcode_token=TOKEN).write({'state': 'closed', 'revision': session.revision + 1})
         session = self.env['blue.barcode.session'].with_context(blue_barcode_token=TOKEN).create({
             **self._open_values(kind, target, pickings), 'name': target.display_name,
@@ -94,10 +94,10 @@ class BlueBarcodeService(models.AbstractModel):
     @api.model
     def menu_entries(self):
         self._authorize()
-        return [{'kind': 'operations', 'name': self.env._('作业'), 'icon': 'exchange'},
-                {'kind': 'inventory', 'name': self.env._('盘库'), 'icon': 'check-square-o'},
-                {'kind': 'product', 'name': self.env._('产品'), 'icon': 'cube'},
-                {'kind': 'location', 'name': self.env._('位置'), 'icon': 'map-marker'}]
+        return [{'kind': 'operations', 'name': self.env._('Operations'), 'icon': 'exchange'},
+                {'kind': 'inventory', 'name': self.env._('Inventory counts'), 'icon': 'check-square-o'},
+                {'kind': 'product', 'name': self.env._('Products'), 'icon': 'cube'},
+                {'kind': 'location', 'name': self.env._('Locations'), 'icon': 'map-marker'}]
 
     @api.model
     def operation_types(self):
@@ -107,7 +107,7 @@ class BlueBarcodeService(models.AbstractModel):
         # Aggregate visible pickings, so a type badge never counts inaccessible work.
         grouped = self.env['stock.picking']._read_group(domain, ['picking_type_id'], ['__count'])
         return [{'id': operation.id, 'name': operation.name,
-                 'warehouse': operation.warehouse_id.display_name or self.env._('其他作业'),
+                 'warehouse': operation.warehouse_id.display_name or self.env._('Other operations'),
                  'count': count, 'kind': 'operation_type'} for operation, count in grouped]
 
     @api.model
@@ -120,7 +120,7 @@ class BlueBarcodeService(models.AbstractModel):
         models_by_kind = {'operations': 'stock.picking', 'batch': 'stock.picking.batch',
                           'product': 'product.product', 'location': 'stock.location'}
         if kind == 'inventory':
-            return {'items': [], 'more': False, 'message': self.env._('请先安装条码盘库模块,并开始一张盘库单.')}
+            return {'items': [], 'more': False, 'message': self.env._('Install the Barcode Inventory Count module and start a count first.')}
         if kind not in models_by_kind:
             raise ValidationError('Unsupported lookup type.')
         domain = fields.Domain('company_id', 'in', [False, self.env.company.id])
@@ -165,7 +165,7 @@ class BlueBarcodeService(models.AbstractModel):
                 & fields.Domain('company_id', 'in', [False, self.env.company.id]), limit=51)
             matches.extend({'id': r.id, 'kind': item_kind, 'name': r.display_name} for r in records[:50])
             if len(records) > 50:
-                raise UserError(self.env._('编码匹配过多,请进入对应查询入口缩小范围.'))
+                raise UserError(self.env._('Too many records match this code. Narrow the scope using the relevant lookup page.'))
         units = self.env['product.uom'].search([
             ('barcode', '=', raw), ('company_id', 'in', [False, self.env.company.id])], limit=2)
         for product in units.product_id if kind in (False, 'product') else []:
@@ -183,7 +183,7 @@ class BlueBarcodeService(models.AbstractModel):
         record.ensure_one()
         record.check_access('read')
         if record.company_id and record.company_id != self.env.company:
-            raise AccessError(self.env._('此记录属于其他公司.'))
+            raise AccessError(self.env._('This record belongs to another company.'))
         domain = [('company_id', '=', self.env.company.id), ('location_id.usage', '=', 'internal'),
             ('product_id' if kind == 'product' else 'location_id', '=' if kind == 'product' else 'child_of', record.id)]
         quants = self.env['stock.quant'].search(domain, limit=201, offset=offset, order='location_id,product_id,id')
@@ -198,10 +198,10 @@ class BlueBarcodeService(models.AbstractModel):
                     'package': q.package_id.name or '', 'owner': q.owner_id.display_name or ''} for q in quants[:200]]}
         if kind == 'product':
             quantity, reserved = self.env['stock.quant']._read_group(domain, [], ['quantity:sum', 'reserved_quantity:sum'])[0]
-            result.update(reference=record.default_code or '', category=record.categ_id.display_name or '未设置',
+            result.update(reference=record.default_code or '', category=record.categ_id.display_name or self.env._('Not set'),
                 uom=record.uom_id.display_name, weight=record.weight, volume=record.volume,
                 weight_uom=record.weight_uom_name, volume_uom=record.volume_uom_name,
-                tracking={'lot': '批次', 'serial': '序列号'}.get(record.tracking, '不追踪'),
+                tracking={'lot': self.env._('Lot / Batch'), 'serial': self.env._('Serial number')}.get(record.tracking, self.env._('No tracking')),
                 description=record.description_sale or '', storable=record.is_storable,
                 image_url='/web/image/product.product/%s/image_256' % record.id,
                 quantity=quantity, reserved=reserved, available=quantity-reserved)

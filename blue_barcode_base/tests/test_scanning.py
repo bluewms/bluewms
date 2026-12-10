@@ -169,7 +169,7 @@ class TestBarcodeScanning(BaseCommon):
         destination = self._destination_child()
         session = self._session()
         self.assertEqual(session._decode(destination.barcode)['kind'], 'location')
-        with self.assertRaisesRegex(UserError, '请先扫描并选择唯一'):
+        with self.assertRaisesRegex(UserError, 'Scan and select a unique'):
             self._scan(session, payload={'raw': destination.barcode})
         self.assertFalse(session.picking_id.move_line_ids.filtered('picked'))
 
@@ -179,7 +179,7 @@ class TestBarcodeScanning(BaseCommon):
         self._scan(session)
         row = session._rows()[0]
         self.assertEqual(session._decode(outside.barcode)['kind'], 'location')
-        with self.assertRaisesRegex(UserError, '原目的位置范围'):
+        with self.assertRaisesRegex(UserError, 'original destination scope'):
             self._scan(session, event='barcode_event_child001',
                        payload={'raw': outside.barcode, 'row_key': row['key'], 'group': row['group']})
         self.assertEqual(session.picking_id.move_line_ids.location_dest_id, self.warehouse.lot_stock_id)
@@ -192,13 +192,13 @@ class TestBarcodeScanning(BaseCommon):
         row = session._rows()[0]
         payload = {'raw': destination.barcode, 'row_key': row['key'], 'group': row['group']}
         self.warehouse.lot_stock_id.is_locking = True
-        with self.assertRaisesRegex(UserError, '冻结|禁止入库'):
+        with self.assertRaisesRegex(UserError, 'frozen|blocks inbound'):
             self._scan(session, event='barcode_event_child001', payload=payload)
         self.warehouse.lot_stock_id.is_locking = False
         category = self.env['stock.storage.category'].create({'name': 'Full child', 'max_weight': 0.5})
         self.product.weight = 1
         destination.storage_category_id = category
-        with self.assertRaisesRegex(UserError, '容量'):
+        with self.assertRaisesRegex(UserError, 'capacity'):
             self._scan(session, event='barcode_event_child002', payload=payload)
         self.assertEqual(session.picking_id.move_line_ids.location_dest_id, self.warehouse.lot_stock_id)
         self.assertEqual(session.picking_id.move_line_ids.quantity, 1)
@@ -216,7 +216,7 @@ class TestBarcodeScanning(BaseCommon):
         session = self._session(picking)
         self._scan(session)
         self._scan(session, event='barcode_event_other001', payload={'raw': other.barcode})
-        with self.assertRaisesRegex(UserError, '唯一'):
+        with self.assertRaisesRegex(UserError, 'unique'):
             self._scan(session, event='barcode_event_child001', payload={'raw': destination.barcode})
         row = next(r for r in session._rows() if r['product_id'] == self.product.id)
         self._scan(session, event='barcode_event_child002', payload={

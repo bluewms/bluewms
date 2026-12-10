@@ -1,0 +1,1874 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: BlueWMS 20.0\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "(Matching business group selected)"
+msgstr "（已定位到匹配的业务组）"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "/ Available"
+msgstr "/ 可用"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.xml:0
+msgid "/ Required"
+msgstr "/ 需求"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"A document action is in progress. Scan again shortly. This scan was not "
+"counted."
+msgstr "正在处理单据操作，请稍后重新扫描；本次未计数。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"A previous scan is unconfirmed. Retry the original event to review the "
+"result."
+msgstr "有上次尚未确认的扫描，请按原事件重试核对结果。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "A serial number cannot be scanned twice. Its quantity must be 0 or 1."
+msgstr "序列号不能重复扫描,数量只能为 0 或 1."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Actions and printing"
+msgstr "操作与打印"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.xml:0
+msgid ""
+"All required quantities have been scanned. Validate the entire document?"
+msgstr "全部需求已扫描完成，确认验证整单？"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields,field_description:blue_barcode_base.field_stock_picking_type__blue_barcode_allow_overquantity
+msgid "Allow barcode overprocessing"
+msgstr "允许条码超量"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields,field_description:blue_barcode_base.field_stock_picking_type__blue_barcode_allow_pack
+msgid "Allow barcode packing"
+msgstr "允许条码装箱"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields,field_description:blue_barcode_base.field_stock_picking_type__blue_barcode_allow_new_lot
+msgid "Allow lot / serial creation by scanning"
+msgstr "允许扫码创建批次/序列号"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "An event awaits review. Retry or review it first."
+msgstr "有待核对事件，请先重试或核对它。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Available"
+msgstr "可用"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Back"
+msgstr "返回"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Back to barcode home"
+msgstr "返回条码首页"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Back to operation"
+msgstr "返回作业"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Backorders to continue"
+msgstr "待继续的欠单"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.js:0
+msgid "Backorders: ask whether to retain the backorder in the next step"
+msgstr "欠单设置：询问，下一步选择是否保留欠单"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.js:0
+msgid "Backorders: create automatically"
+msgstr "欠单设置：自动创建欠单"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.js:0
+msgid "Backorders: never create; cancel remaining demand after validation"
+msgstr "欠单设置：不创建，验证后取消剩余需求"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.js:0
+msgid "Backspace"
+msgstr "退格"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+#: model:ir.actions.client,name:blue_barcode_base.barcode_workspace_action
+#: model:ir.ui.menu,name:blue_barcode_base.barcode_root_menu
+#: model_terms:ir.ui.view,arch_db:blue_barcode_base.view_picking_type_form
+msgid "Barcode"
+msgstr "条码"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Barcode features require inventory operation permissions."
+msgstr "条码功能需要库存作业权限."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Barcode home"
+msgstr "条码首页"
+
+#. module: blue_barcode_base
+#: model:ir.model,name:blue_barcode_base.model_blue_barcode_session
+msgid "Barcode operation session"
+msgstr "条码作业会话"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/stock_picking.py:0
+#: model_terms:ir.ui.view,arch_db:blue_barcode_base.view_picking_form
+msgid "Barcode operations"
+msgstr "扫码作业"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields,field_description:blue_barcode_base.field_stock_picking_type__blue_barcode_grouping
+msgid "Barcode page grouping"
+msgstr "扫码分页分组"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields,field_description:blue_barcode_base.field_stock_location__barcode_img
+msgid "Barcode preview"
+msgstr "条码预览"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Barcode workspace"
+msgstr "条码工作台"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Barcode:"
+msgstr "条码："
+
+#. module: blue_barcode_base
+#: model_terms:ir.ui.view,arch_db:blue_barcode_base.view_picking_type_form
+msgid "Basic configuration"
+msgstr "基本配置"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+#: model:ir.model.fields.selection,name:blue_barcode_base.selection__blue_barcode_session__kind__batch
+msgid "Batch operations"
+msgstr "批次作业"
+
+#. module: blue_barcode_base
+#: model:ir.module.module,shortdesc:base.module_blue_barcode_base
+msgid "BlueWMS Barcode Operations"
+msgstr "BlueWMS 条码作业"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.js:0
+msgid "Book stock"
+msgstr "账面"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.xml:0
+msgid "Cancel"
+msgstr "取消"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Cancel %s unsent inputs? Scan these goods again."
+msgstr "确认取消 %s 条尚未提交的输入？请重新扫描这些货物。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Cancel batch"
+msgstr "取消批次"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Cancel batch (retain original operations)"
+msgstr "取消批次（原作业单保留）"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Cancel pending lot scan"
+msgstr "取消待补扫"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Cancel queued input"
+msgstr "取消后续输入"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"Cancel this batch? Original documents will be retained and inventory "
+"operations will not be cancelled."
+msgstr "确认取消此批次？原作业单保留，不会取消库存作业。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Cancel this transfer? Incomplete stock moves will be cancelled."
+msgstr "确认取消此调拨？尚未完成的库存移动将取消。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Cancel transfer"
+msgstr "取消调拨"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Choose from locations"
+msgstr "从位置中选择"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Choose from products"
+msgstr "从产品中选择"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.js:0
+msgid "Clear"
+msgstr "清空"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields,field_description:blue_barcode_base.field_blue_barcode_event__company_id
+#: model:ir.model.fields,field_description:blue_barcode_base.field_blue_barcode_session__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Complete this count"
+msgstr "完成本次盘库"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Completed"
+msgstr "已完成"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Completed last"
+msgstr "已完成置后"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Confirm"
+msgstr "确认"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Confirm or cancel the manual quantity edit first."
+msgstr "请先确认或取消手工数量编辑。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Confirm the current input and pending scans first."
+msgstr "请先确认当前输入和待处理扫描。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.xml:0
+msgid "Confirm total"
+msgstr "确认总数"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.js:0
+msgid "Confirm validation"
+msgstr "确认验证"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Confirmed"
+msgstr "已确认"
+
+#. module: blue_barcode_base
+#: model:ir.model,name:blue_barcode_base.model_blue_barcode_event
+msgid "Confirmed barcode events"
+msgstr "已确认的条码事件"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.xml:0
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Continue scanning"
+msgstr "继续扫描"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Counted"
+msgstr "已盘"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Counted / Book stock"
+msgstr "实盘 / 账面"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.js:0
+msgid "Counted total"
+msgstr "实盘总数"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields,field_description:blue_barcode_base.field_blue_barcode_event__create_date
+#: model:ir.model.fields,field_description:blue_barcode_base.field_blue_barcode_session__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.xml:0
+msgid "Current"
+msgstr "当前"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields.selection,name:blue_barcode_base.selection__stock_picking_type__blue_barcode_grouping__destination_package
+msgid "Destination package"
+msgstr "目的包裹"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Difference"
+msgstr "差异"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Document / batch scanning"
+msgstr "单据 / 批次扫描"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Edit quantity"
+msgstr "修改数量"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Edit total"
+msgstr "修改总数"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.js:0
+msgid "Enter a valid nonnegative total"
+msgstr "请输入有效的非负总数"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Enter a valid nonnegative total."
+msgstr "请输入有效的非负总数。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "Enter a valid operation quantity before requesting WCS."
+msgstr "请先录入有效作业数量再申请 WCS."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Enter quantities for an inventory count"
+msgstr "按盘库单录入实盘"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Enter this line's total and confirm"
+msgstr "输入本行总数后确认"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Execute WCS"
+msgstr "执行 WCS"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Exit barcode"
+msgstr "退出条码"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Finish the current scan or quantity edit before viewing details."
+msgstr "请先完成当前扫描或数量编辑，再查看详情。"
+
+#. module: blue_barcode_base
+#: model:ir.model,name:blue_barcode_base.model_blue_barcode_service
+msgid "Fixed barcode entry service"
+msgstr "固定条码入口服务"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"Further input is paused. Review the current step and explicitly resume, or "
+"cancel and scan again."
+msgstr "后续输入已暂停，请核对当前步骤后明确继续，或取消后重新扫描。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"Further scans are paused. Review the queue first. This scan was not counted."
+msgstr "后续扫描已暂停，请先核对队列。当前这次未计数。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "GS1 format or validation failed. Check the label and nomenclature."
+msgstr "GS1 格式或校验未通过,请核对标签和命名规则."
+
+#. module: blue_barcode_base
+#: model:ir.model.fields.selection,name:blue_barcode_base.selection__blue_barcode_session__state__active
+msgid "In operation"
+msgstr "作业中"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "In stock"
+msgstr "在库"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Incomplete original operations"
+msgstr "未完成的原作业单"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Information and stock distribution"
+msgstr "资料与库存分布"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"Input is too long or the queue is full. This scan was not counted. Review "
+"the queue, then scan again."
+msgstr "输入过长或待处理队列已满，当前这次尚未计数。请先核对队列后重新扫描。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Install the Barcode Inventory Count module and start a count first."
+msgstr "请先安装条码盘库模块,并开始一张盘库单."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Invalid operation document."
+msgstr "无效的作业单据."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "Invalid scan event."
+msgstr "无效的扫描事件."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Inventory counts"
+msgstr "盘库"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Load more"
+msgstr "加载更多"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Load more stock lines"
+msgstr "加载更多库存明细"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Location information"
+msgstr "位置信息"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Location type"
+msgstr "位置类型"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.xml:0
+msgid "Location:"
+msgstr "位置："
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Locations"
+msgstr "位置"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Locations and stock details"
+msgstr "库位与库存明细"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Lot / Batch"
+msgstr "批次"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.xml:0
+msgid "Lot / Serial number:"
+msgstr "批次 / 序列号："
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Lot scan required"
+msgstr "需扫描批次"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/guard.py:0
+msgid "Manage scan records through the barcode operation entry point."
+msgstr "请通过条码作业入口操作扫描记录."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Multiple destination packages"
+msgstr "多个目的包裹"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Multiple destinations"
+msgstr "多个目的位置"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "Multiple lines match. Select a location or line first."
+msgstr "存在多个匹配明细,请先选择位置或明细."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Multiple source locations"
+msgstr "多个来源位置"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Multiple source packages"
+msgstr "多个源包裹"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields,field_description:blue_barcode_base.field_blue_barcode_session__name
+msgid "Name"
+msgstr "名称"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Next actions:"
+msgstr "后续待处理："
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Next page"
+msgstr "下一页"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "No matching document, product or location was found."
+msgstr "未找到对应单据、产品或位置。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "No pending operations."
+msgstr "当前没有待处理作业。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "No records are available for selection."
+msgstr "当前没有可选记录。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "No source package"
+msgstr "无源包裹"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "No tracking"
+msgstr "不追踪"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid ""
+"No valid operation quantity has been entered. Reserved quantities cannot be "
+"validated as scanned quantities."
+msgstr "尚未录入有效作业数量,不能将预留量作为已扫描量验证."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Not counted"
+msgstr "未盘"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Not packed"
+msgstr "未装箱"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Not set"
+msgstr "未设置"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid ""
+"Only the first 50 sublocations are shown. Search the location list for the "
+"rest."
+msgstr "子位置较多，当前显示前 50 个，其余可在位置列表搜索。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "Only this operation and its backorders can be viewed."
+msgstr "只能查看本次作业及其欠单."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Open an operation document before scanning an operation code."
+msgstr "请先进入作业单，再扫描操作码。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Operation cancelled"
+msgstr "作业已取消"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Operation completed"
+msgstr "作业已完成"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "Operation data has changed. Review the session before scanning again."
+msgstr "作业数据已变化,请重新核对会话,不要重复扫描."
+
+#. module: blue_barcode_base
+#: model:ir.model.fields.selection,name:blue_barcode_base.selection__blue_barcode_session__kind__picking
+msgid "Operation document"
+msgstr "作业单"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Operation pages"
+msgstr "作业分页"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Operations"
+msgstr "作业"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid ""
+"Original documents are retained and may enter a new batch according to "
+"native settings."
+msgstr "原单据保留，可能按原生配置进入新的批次。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Other operations"
+msgstr "其他作业"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Pack the scanned, unpacked lines on this page into a package?"
+msgstr "确认将本页已扫描且未装箱的明细装入包裹？"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Pack this page"
+msgstr "本页装箱"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "Packed into package %s."
+msgstr "已装入包裹 %s."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"Packed lines cannot change destination individually. Review the whole-"
+"package operation first."
+msgstr "已装箱明细不能单独更换目的位置,请先核对整包作业."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Parent location"
+msgstr "上级位置"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Pending"
+msgstr "待作业"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields,field_description:blue_barcode_base.field_blue_barcode_session__picking_ids
+msgid "Pinned operation scope"
+msgstr "固定作业范围"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Posted"
+msgstr "已记账"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Previous page"
+msgstr "上一页"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "Print batch operation"
+msgstr "打印批次作业单"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "Print delivery slip"
+msgstr "打印送货单"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "Print package label"
+msgstr "打印包裹标签"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "Print picking operation"
+msgstr "打印拣货作业单"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "Print product / lot labels"
+msgstr "打印产品/批次标签"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Processed. Check the document status."
+msgstr "已处理，请核对单据状态。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Processing failed. Review the result before retrying."
+msgstr "处理失败，请核对后重试。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Product category"
+msgstr "产品类别"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Product details"
+msgstr "产品明细"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.xml:0
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Product image"
+msgstr "产品图片"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Product information"
+msgstr "产品信息"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Product reference"
+msgstr "产品编号"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"Product selected. Scan a lot / serial number; no quantity has been counted "
+"yet."
+msgstr "已选择产品,请扫描批次/序列号;尚未计数."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid ""
+"Product selected. Waiting for a lot / serial scan; no quantity has been "
+"counted yet."
+msgstr "已选择产品，等待补扫批次 / 序列号，尚未计数。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Products"
+msgstr "产品"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "Provide additional scan information or select a unique line."
+msgstr "请补充扫描信息或选择唯一明细."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Quantities and document status were saved using the native workflow."
+msgstr "数量和单据状态已按原生流程保存。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Quantity"
+msgstr "数量"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields.selection,name:blue_barcode_base.selection__blue_barcode_session__state__closed
+msgid "Released"
+msgstr "已释放"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Reopen operation"
+msgstr "重新进入作业"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"Request execution through the WCS business entry point using saved "
+"quantities? WCS will verify device rules and execution scope."
+msgstr "确认按已保存数量通过 WCS 正式入口申请执行？设备规则及可执行范围由 WCS 复核。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.js:0
+msgid "Required"
+msgstr "应作业"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Reserved"
+msgstr "已预留"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"Restore the barcode session using the same company, user and original "
+"terminal."
+msgstr "请使用当前公司、用户和原终端恢复条码会话."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Retry original event"
+msgstr "按原事件重试"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Retry saving recovery data"
+msgstr "重试保存恢复信息"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Return"
+msgstr "退货"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"Return to the operation before scanning products. This scan was not counted."
+msgstr "请先返回作业再扫描产品。本次扫描未计数。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "Return: %(name)s (More - Return)"
+msgstr "退货: %(name)s (更多 - 退回)"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Review and resume queue"
+msgstr "核对后继续队列"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"Review previous scans, then scan the operation code again. The current "
+"operation code was not counted."
+msgstr "请先核对前面的扫描，处理完成后重新扫描操作码。当前操作码没有计数。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Review result / Cancel unsaved input"
+msgstr "核对结果 / 取消未保存输入"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Review unconfirmed scans before leaving the operation."
+msgstr "请先核对尚未确认的扫描，再退出作业。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Review unconfirmed scans first."
+msgstr "请先核对尚未确认的扫描。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Saved quantity: %s"
+msgstr "已保存数量：%s"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Scan a document to start, or choose an entry below"
+msgstr "扫描单据直接作业，或选择下方入口"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Scan a location barcode"
+msgstr "请扫描位置条码"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Scan a location barcode to view details"
+msgstr "扫描位置条码查看详情"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Scan a product barcode"
+msgstr "请扫描产品条码"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Scan a product barcode to view details"
+msgstr "扫描产品条码查看详情"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"Scan and select a unique product line before scanning the destination "
+"sublocation."
+msgstr "请先扫描并选择唯一的商品明细,再扫描目的子库位."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/stock_picking_batch.py:0
+#: model_terms:ir.ui.view,arch_db:blue_barcode_base.stock_picking_batch_form
+msgid "Scan batch"
+msgstr "批次扫码"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "Scan content cannot change for the same event ID."
+msgstr "同一事件编号不能更换扫描内容."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "Scan or select an existing lot / serial number matching the product."
+msgstr "请扫描或选择与产品匹配的已有批次/序列号."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Scan products to count · select a product to edit its total"
+msgstr "扫描产品累计实盘 · 选中产品修改总数"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Scan products · locations · packages"
+msgstr "扫描产品 · 位置 · 包裹"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Scan session awaiting review"
+msgstr "待核对扫描会话"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"Scan the current product's lot / serial number or explicitly cancel the "
+"pending product."
+msgstr "请先补扫当前产品的批次/序列号,或明确取消待补扫产品."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Scan the lot / serial number"
+msgstr "请补扫批次 / 序列号"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "Scan the lot / serial number or cancel the pending product first."
+msgstr "请先补扫批次/序列号或取消待补扫产品."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Scan this page's location to confirm the operation location change"
+msgstr "请扫描本页位置，确认切换作业位置"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid ""
+"Scan to enter counts; an administrator posts them from the count document"
+msgstr "扫码录入实盘；管理员在盘库单记账"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Scan to start working"
+msgstr "扫描，即刻开始作业"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Scan with camera"
+msgstr "相机扫描"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.xml:0
+msgid "Scanned"
+msgstr "已扫"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Scanned / Required"
+msgstr "已扫 / 应作业"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/quantity_editor/quantity_editor.js:0
+msgid "Scanned total"
+msgstr "已扫总数"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Search"
+msgstr "搜索"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Search by name"
+msgstr "搜索名称"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Select a confirmed operation document that is not closed."
+msgstr "请选择尚未结束且已经确认的作业单据."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "Select a line before setting its total."
+msgstr "请先选择一条明细再设置总数."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "Select a product before scanning a lot / serial number."
+msgstr "请先选择产品,再扫描批次/序列号."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"Select an action or scan an operation code; return to the operation to scan "
+"products"
+msgstr "选择操作或扫描操作码，返回作业后扫描产品"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Select inventory count"
+msgstr "选择盘库单"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Select operation document"
+msgstr "选择作业单"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "Select the business group to pack first."
+msgstr "请先选择需要装箱的业务组."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Select warehouse operation type"
+msgstr "选择仓库作业类型"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Serial number"
+msgstr "序列号"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Serial number scan required"
+msgstr "需扫描序列号"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Show information and stock details immediately after scanning"
+msgstr "扫描后直接显示资料与库存明细"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields.selection,name:blue_barcode_base.selection__stock_picking_type__blue_barcode_grouping__location
+msgid "Source and destination locations"
+msgstr "来源与目的位置"
+
+#. module: blue_barcode_base
+#: model:ir.model.fields.selection,name:blue_barcode_base.selection__stock_picking_type__blue_barcode_grouping__source_package
+msgid "Source package"
+msgstr "源包裹"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Stock details"
+msgstr "库存明细"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Stock scope"
+msgstr "库存范围"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Stock unit"
+msgstr "库存单位"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Sublocation"
+msgstr "子位置"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Supports PDAs, barcode scanners and cameras"
+msgstr "支持 PDA / 扫码枪，也可使用相机"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "Switch to the document's company."
+msgstr "请切换至单据所属公司."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Take over explicitly"
+msgstr "明确接管"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"Take over this operation? The original terminal will no longer be able to "
+"write."
+msgstr "确认接管此作业？原终端将不能继续写入。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"Terminal recovery data could not be saved. Further scans are paused. Restore"
+" browser storage and retry."
+msgstr "终端恢复信息未能保存，已暂停后续扫描。请恢复浏览器存储后重试。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"The GS1 code repeats fields of the same type. Use an explicit parsing "
+"policy."
+msgstr "GS1 内同类字段重复,请使用明确解析策略."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The QR location cannot be uniquely identified."
+msgstr "二维码位置不能唯一识别."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The barcode policy requested an unauthorized follow-up action."
+msgstr "扫描策略请求了未授权的后续动作."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The barcode policy selected a line outside the allowed scope."
+msgstr "扫描策略选择了范围之外的明细."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The batch has ended."
+msgstr "批次已结束."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"The batch was cancelled. Original documents are retained; inventory "
+"operations were not cancelled."
+msgstr "批次已取消,原作业单保留,未取消库存作业."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"The current page differs from the confirmed destination location. Scan this "
+"group's destination first."
+msgstr "当前页与已确认目的位置不同,请先扫描本组目的位置."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"The current page differs from the confirmed source location. Scan this "
+"group's location first."
+msgstr "当前页与已确认来源位置不同,请先扫描本组位置."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"The destination does not meet native storage category or capacity "
+"requirements."
+msgstr "目的库位不满足原生存储类别或容量要求."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The destination sublocation must be internal or transit."
+msgstr "目的子库位必须是内部或中转位置."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The document has been cancelled."
+msgstr "单据已取消."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "The event was saved. Check the quantity."
+msgstr "该事件已保存，请核对数量。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.xml:0
+msgid ""
+"The following lines are incomplete. Validation processes scanned quantities;"
+" remaining quantities follow the operation type's backorder settings."
+msgstr "以下明细尚未完成。本次验证处理已扫描数量，剩余数量按作业类型的欠单设置处理。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"The location is inactive or its code is not unique. Check the location "
+"barcode."
+msgstr "位置已停用或编码不唯一,请核对位置条码."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"The location is outside the selected line's original destination scope."
+msgstr "位置不在所选明细的原目的位置范围内."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The lot does not match the current line."
+msgstr "批次与当前明细不同."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The operation has changed. Review it before execution."
+msgstr "作业已变化,请核对后再执行."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "The operation has changed. Review it before validation."
+msgstr "作业已变化,请核对后再验证."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "The operation has ended and cannot be validated or packed again."
+msgstr "作业已结束，不能再次验证或装箱。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"The operation has ended and no longer counts scans. Use available document "
+"actions or return home."
+msgstr "作业已结束，不再计数。可使用当前可用的单据操作或返回首页。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"The operation scope or status has changed. Release the session and review it"
+" again."
+msgstr "作业范围或状态已变化,请释放会话后重新核对."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "The operation was cancelled."
+msgstr "作业已取消。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "The operation was completed."
+msgstr "作业已完成。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"The original session has changed. Review the original event first. If "
+"permissions changed, contact an administrator to avoid counting the scan "
+"twice."
+msgstr "原会话已变化，请先核对原事件；权限已变更时请联系管理员核对，避免重新扫码计数。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "The pending product scan was cancelled. No quantity was added."
+msgstr "已取消待补扫产品，没有增加数量。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"The previous product still needs a lot / serial scan. Scan it or cancel the "
+"pending product first."
+msgstr "上一产品尚缺批次/序列号,请先补扫或取消待补扫产品."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "The previous scan session is closed. Select an operation again."
+msgstr "上次扫描会话已关闭，请重新选择作业。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"The product code has no match or is not unique. Check the product barcode."
+msgstr "商品码无匹配或不唯一,请核对产品条码."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The quantity does not match the product unit precision."
+msgstr "数量不符合产品单位精度."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The scan session has been released or expired. Reopen the operation."
+msgstr "扫描会话已释放或过期,请重新进入作业."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The scanned quantity exceeds the document demand."
+msgstr "扫描数量超过单据需求."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The selected line belongs to another page. Select it again."
+msgstr "所选明细与当前页不同,请重新选择."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The selected line has changed. Select it again."
+msgstr "所选明细已变化,请重新选择."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "The session is closed. The document can be reopened."
+msgstr "会话已关闭，单据可重新进入"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The session version has changed."
+msgstr "会话版本已变化."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"The source is frozen or the destination blocks inbound stock. The "
+"destination location cannot be changed."
+msgstr "来源位置已冻结或目的位置禁止入库,不能更换目的库位."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The source package is outside this document's scope or is not unique."
+msgstr "源包裹不在本单范围或不唯一."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "The terminal cannot read recovery data. Scanning is paused."
+msgstr "终端无法读取恢复信息，扫码已暂停。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ""
+"The terminal cannot save recovery data. Scanning is paused. Restore browser "
+"storage and retry."
+msgstr "终端无法保存恢复信息，扫码已暂停。请恢复浏览器存储后重试。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The unit does not uniquely match an allowed product unit."
+msgstr "数量单位不能唯一匹配产品允许的单位."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "There are no scanned, unpacked goods."
+msgstr "没有已扫描且未装箱的货物."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "There is no stock in this scope. Basic information is still available."
+msgstr "当前范围暂无库存，基本资料仍可查看。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "This GS1 code has no product code and cannot be counted as a product."
+msgstr "此 GS1 缺少商品编码,不能作为商品计数."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "This action is not allowed for the current operation."
+msgstr "当前作业不允许此操作。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "This action is not allowed for this operation."
+msgstr "此作业不允许该动作."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "This code cannot be selected at the current step."
+msgstr "当前步骤不能选择此编码."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "This code has multiple matches. Select one."
+msgstr "编码有多个匹配，请选择。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "This code matches multiple types. Use an explicit parsing policy."
+msgstr "编码匹配多种类型,请使用明确的解析策略."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "This document action is not supported."
+msgstr "不支持此单据操作."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "This document has no scannable lines. Add document lines first."
+msgstr "本单暂无可扫描明细，请先在单据中建立明细。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "This event was not saved. Input was cancelled."
+msgstr "此事件未保存，已取消输入。"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "This group has no confirmed, unpacked goods."
+msgstr "当前组没有已确认且尚未装箱的货物."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "This location and its children"
+msgstr "本位置及其子位置"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "This operation cannot currently be validated."
+msgstr "当前作业不能验证."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "This operation has ended"
+msgstr "本次作业已结束"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid ""
+"This operation is in use on another terminal. Release the session or take "
+"over explicitly."
+msgstr "此作业已被另一终端占用. 请先释放会话或明确接管."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "This operation type is not supported."
+msgstr "不支持此作业类型."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "This page"
+msgstr "本页"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid ""
+"This product is outside the allowed operation lines or stock dimensions."
+msgstr "此商品不在当前允许的作业明细或库存维度内."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid "This record belongs to another company."
+msgstr "此记录属于其他公司."
+
+#. module: blue_barcode_base
+#: model:ir.model.constraint,message:blue_barcode_base.constraint_blue_barcode_event_unique_event
+msgid "This scan event has already been processed."
+msgstr "此扫描事件已经处理."
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "This serial number has already been confirmed in the operation."
+msgstr "此序列号已在作业中确认."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "This session is closed"
+msgstr "本次会话已关闭"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_service.py:0
+msgid ""
+"Too many records match this code. Narrow the scope using the relevant lookup"
+" page."
+msgstr "编码匹配过多,请进入对应查询入口缩小范围."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Tracking method"
+msgstr "追踪方式"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.xml:0
+msgid ""
+"Unscanned documents will be removed from this batch using Odoo's batch "
+"workflow. Original documents are retained:"
+msgstr "尚未扫描的单据将按 Odoo 批次流程移出本批次，仍保留原单据："
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "Unsupported scan type."
+msgstr "不支持的扫描类型."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.js:0
+msgid "Validate batch operation"
+msgstr "验证批次作业"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Validate entire document"
+msgstr "验证整单"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.js:0
+msgid "Validate operation"
+msgstr "验证作业"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.js:0
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Validate scanned quantities"
+msgstr "验证已扫数量"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Validate stock"
+msgstr "验证库存"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_operation.py:0
+msgid "View document"
+msgstr "查看单据"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "View document / Print"
+msgstr "查看单据 / 打印"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Volume"
+msgstr "体积"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Waiting for confirmation of the current event."
+msgstr "等待确认当前事件。"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Waiting for scan"
+msgstr "等待扫描"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid "Warehouse operations"
+msgstr "仓库作业"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.xml:0
+msgid "Weight"
+msgstr "重量"
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/validation/validation_dialog.xml:0
+msgid "· Remaining"
+msgstr "· 剩余"

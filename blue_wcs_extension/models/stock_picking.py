@@ -41,18 +41,18 @@ class StockPicking(models.Model):
         if profile:
             profile.check_access('read')
             if profile.company_id != self.company_id or profile.hook_code != 'wcs_creation':
-                raise ValidationError(self.env._('请选择本公司的WCS AI创建配置.'))
+                raise ValidationError(self.env._('Select a WCS AI creation configuration in the current company.'))
             code, contract = profile.draft_code, profile.contract
         else:
             bound = self.picking_type_id.blue_wcs_profile_id
             release = self.blue_wcs_release_id if self.blue_wcs_policy_fixed else bound.active_release_id
             if not self.blue_wcs_policy_fixed and bound and (not bound.active or not release):
-                raise UserError(self.env._('绑定的AI创建配置尚未发布. 请发布或取消绑定后使用基础逐行创建.'))
+                raise UserError(self.env._('The linked AI creation configuration is not published. Publish it or unbind it to use basic line-by-line creation.'))
             if not release:
                 return None
             code, contract = release.version_id.code_text, release.version_id.contract
         if contract not in ('wcs_creation/1', 'wcs_creation/2', 'wcs_creation/3', 'wcs_creation/4'):
-            raise UserError(self.env._('旧合同的发布和任务历史已保留. 新建任务请绑定/3版AI创建配置, 或取消绑定使用基础逐行创建.'))
+            raise UserError(self.env._('Legacy publication and task history is retained. For new tasks, bind a /3 AI creation configuration or unbind it to use basic line-by-line creation.'))
         return code, contract
 
     def _wcs_settings(self, profile=None):
@@ -96,7 +96,7 @@ class StockPicking(models.Model):
             return ''
         plans = self.env['wcs.plan'].search([('carrier_id', '=', package.id), ('company_id', '=', self.company_id.id)])
         if any(task.state not in ('completed', 'cancelled') for task in plans.request_ids):
-            return '载具存在在途WCS计划, 等待原计划完成或核对'
+            return self.env._('The carrier has an active WCS plan. Wait for completion or review the original plan.')
         if any(task.state == 'completed' for task in plans.filtered(lambda plan: plan.picking_id == self).request_ids):
             raise UserError(self.env._('This carrier has already moved on this operation. Reconcile remaining goods instead of moving it again.'))
         return ''
@@ -105,11 +105,11 @@ class StockPicking(models.Model):
         self.ensure_one()
         settings = settings or self._wcs_settings()
         if settings['quantity_basis'] == 'confirmed' and not all(lines.mapped('picked')):
-            return {}, '等待实际数量确认'
+            return {}, self.env._('Waiting for actual quantity confirmation')
         if any(line.company_id != self.company_id for line in lines):
             raise UserError(self.env._('WCS goods must belong to the operation company.'))
         if any(line.state != 'assigned' for line in lines):
-            return {}, '等待库存明细分配'
+            return {}, self.env._('Waiting for stock line assignment')
         if any(not line.product_id.is_storable for line in lines):
             raise UserError(self.env._('Every WCS product must be inventory tracked.'))
         if len(lines.location_id) != 1 or len(lines.location_dest_id) != 1:
@@ -117,7 +117,7 @@ class StockPicking(models.Model):
         if lines.location_id._blue_stock_blocking_location() or lines.location_dest_id._blue_stock_blocking_location(receiving=True):
             raise UserError(self.env._('WCS cannot use blocked locations.'))
         if any(bool(line.product_id.tracking) and not line.lot_id for line in lines):
-            return {}, '等待批次确认'
+            return {}, self.env._('Waiting for lot confirmation')
         covered = defaultdict(float)
         for row in self.env['wcs.plan.line'].search([('move_line_id', 'in', lines.ids)]):
             if any(task.state != 'cancelled' for task in row.plan_id.request_ids):
@@ -126,7 +126,7 @@ class StockPicking(models.Model):
         if any(line.uom_id.compare(quantities[line.id], 0) < 0 for line in lines):
             raise UserError(self.env._('Current quantity is below the fixed WCS plan.'))
         if not any(line.uom_id.compare(quantities[line.id], 0) > 0 for line in lines):
-            return {}, '数量已由WCS计划覆盖'
+            return {}, self.env._('Quantity already covered by WCS plans')
         waiting = self._wcs_busy(lines)
         if waiting:
             return {}, waiting
@@ -162,7 +162,7 @@ class StockPicking(models.Model):
         if (not operation.wcs_type or not operation.equipment_category_id or not operation.task_type
                 or not device or not device.active or device.company_id != self.company_id
                 or device.category_id != operation.equipment_category_id):
-            raise UserError(self.env._('请人工明确选择WCS入库类型、设备类别、设备和任务类型.'))
+            raise UserError(self.env._('Explicitly select the WCS inbound type, device category, device and task type manually.'))
         return device
 
     def _wcs_payload(self, lines, quantities, settings=None, profile=None):
@@ -185,15 +185,15 @@ class StockPicking(models.Model):
         secondary = operation.wcs_secondary_equipment_id if self._wcs_strategy(profile) and operation.wcs_secondary_task_type else self.env['wcs.equipment']
         if secondary:
             if not secondary.active or secondary.company_id != self.company_id or not operation.wcs_secondary_task_type:
-                raise UserError(self.env._('附加设备须处于启用状态、属于同公司并人工指定任务类型.'))
+                raise UserError(self.env._('The additional device must be active, belong to the same company and have a manually selected task type.'))
             if secondary == device and operation.wcs_secondary_task_type != operation.task_type:
-                raise UserError(self.env._('同一设备的主任务和附加任务必须使用同一人工任务类型.'))
+                raise UserError(self.env._('The main and additional tasks for one device must use the same manually selected task type.'))
             devices |= secondary
         mode = settings['mode']
         task_type = operation.task_type
         base = {'equipment_id': device.id, 'location_res_id': source.id, 'location_dest_id': destination.id,
                 'role': 'goods', 'task_type': task_type, 'dependency_step': 0, 'dependency_event': 'end',
-                'dependency_point': '', 'reason': '基础逐行直达作业'}
+                'dependency_point': '', 'reason': self.env._('Basic line-by-line direct operation')}
         candidates = [base]
         if mode == 'relay':
             intermediate = operation.wcs_intermediate_location_id
@@ -211,7 +211,7 @@ class StockPicking(models.Model):
                 location_dest_id=(source.location_id or source).id), dict(base, dependency_step=1,
                 dependency_event='point_or_take', dependency_point=destination.agv_map_point or destination.barcode or destination.complete_name)]
         if mode == 'relay' and not candidates:
-            raise UserError(self.env._('接力策略需要人工选择附加设备、附加任务类型和交接位置.'))
+            raise UserError(self.env._('Relay policies require manual selection of the additional device, task type and handoff location.'))
         all_confirmed = all(line.picked for line in self.move_line_ids if line.quantity > 0)
         request = {'phase': 'tasks', 'settings': settings, 'wcs_type': operation.wcs_type, 'task_type': task_type,
                    'secondary_equipment_id': secondary.id or False, 'secondary_task_type': operation.wcs_secondary_task_type or '',
@@ -243,7 +243,7 @@ class StockPicking(models.Model):
         result = self.env['blue.extension.contract']._run(code, payload, contract)
         for task in result:
             if task['task_type'] != payload['request']['equipment'][str(task['equipment_id'])]['task_type']:
-                raise UserError(self.env._('旧配置任务类型超出人工授权, 请迁移AI创建配置.'))
+                raise UserError(self.env._('The legacy configuration task type exceeds manual authorization. Migrate the AI creation configuration.'))
         return result
 
     def _wcs_task_values(self, tasks, lines=None):
@@ -254,16 +254,16 @@ class StockPicking(models.Model):
             device = self.env['wcs.equipment'].browse(task['equipment_id'])
             if lines is not None and not self._wcs_carrier(lines) and task['role'] == 'goods':
                 if not device._supports_wcs_loose_goods():
-                    raise UserError(self.env._('所选设备未支持无容器货物搬运. 请确认JSON网关散件能力或为明细指定实际载具.'))
+                    raise UserError(self.env._("The selected device does not support transport without containers. Confirm the JSON gateway's loose-goods capability or assign a real carrier to the line."))
             if source._blue_stock_blocking_location() or destination._blue_stock_blocking_location(receiving=True):
-                raise UserError(self.env._('创建配置不能使用冻结的起点、交接位置或目的位置.'))
+                raise UserError(self.env._('Creation configurations cannot use frozen source, handoff or destination locations.'))
             source_point = source.agv_map_point or source.barcode
             destination_point = destination.agv_map_point or destination.barcode
             if device.adapter_code == 'simulation':
                 source_point = source_point or source.complete_name
                 destination_point = destination_point or destination.complete_name
             if not source_point or not destination_point:
-                raise UserError(self.env._('请为WCS起点和目的位置配置AGV地图坐标点或条码.'))
+                raise UserError(self.env._('Configure AGV map coordinates or barcodes for WCS source and destination locations.'))
             result.append(dict(task, source_point=source_point, destination_point=destination_point))
         return result
 
@@ -273,7 +273,7 @@ class StockPicking(models.Model):
         if profile:
             profile.check_access('read')
             if profile.company_id != self.company_id:
-                raise ValidationError(self.env._('请选择同公司的创建配置.'))
+                raise ValidationError(self.env._('Select a creation configuration in the same company.'))
         if self._wcs_use_v4(profile):
             return self._wcs4_preview(profile)
         output = []
@@ -286,7 +286,7 @@ class StockPicking(models.Model):
             payload = self._wcs_payload(lines, quantities, settings, profile)
             tasks = self._wcs_select(payload, profile)
             output.append({'unit': key, 'quantities': quantities, 'tasks': self._wcs_task_values(tasks, lines),
-                           'waiting': '' if tasks else '创建条件尚未满足', 'input': payload})
+                           'waiting': '' if tasks else self.env._('Creation conditions are not yet met'), 'input': payload})
         return output
 
     def action_confirm_wcs_quantities(self):
@@ -360,7 +360,7 @@ class StockPicking(models.Model):
                     description=step['reason'], maintenance_team_id=device.maintenance_team_id.id))
                 by_step[index] = previous
                 previous.with_context(blue_wcs_token=WCS_TOKEN).write({'payload': json.dumps(previous._payload(), ensure_ascii=False)})
-        return {'type': 'ir.actions.act_window', 'name': self.env._('WCS任务'), 'res_model': 'wcs.request',
+        return {'type': 'ir.actions.act_window', 'name': self.env._('WCS tasks'), 'res_model': 'wcs.request',
                 'view_mode': 'kanban,list,form', 'domain': [('picking_id', '=', self.id)]}
 
     @api.model
@@ -395,7 +395,7 @@ class StockPicking(models.Model):
             required = picking.picking_type_id.is_wcs_required_for_validate
             live = picking.wcs_request_ids.filtered(lambda task: task.state != 'cancelled')
             if required and not live:
-                raise UserError(self.env._('该作业类型的单据必须创建并完成WCS作业后才能验证.'))
+                raise UserError(self.env._('Documents of this operation type require completed WCS operations before validation.'))
             if picking.picking_type_id.blue_wcs_enabled and (required or live):
                 covered = defaultdict(float)
                 for row in picking.wcs_plan_ids.filtered(lambda plan: any(task.state != 'cancelled' for task in plan.request_ids)).line_ids:

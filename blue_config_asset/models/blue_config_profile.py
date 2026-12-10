@@ -20,27 +20,27 @@ class BlueConfigProfile(models.Model):
     _description = 'Blue policy scene'
     _check_company_auto = True
 
-    name = fields.Char('场景名称', required=True)
+    name = fields.Char('Scenario name', required=True)
     active = fields.Boolean(default=True)
     company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company, index=True)
-    template_id = fields.Many2one('blue.scene.template', '策略接口', required=True)
+    template_id = fields.Many2one('blue.scene.template', 'Policy interfaces', required=True)
     cloud_managed = fields.Boolean(related='template_id.cloud_managed')
     hook_code = fields.Selection(related='template_id.hook_code', store=True)
     contract = fields.Char(related='template_id.contract')
-    requirements = fields.Text('需求说明')
-    draft_code = fields.Text('可编辑策略代码')
-    draft_tests = fields.Text('试算样例 JSON')
-    draft_source = fields.Selection([('manual', '人工编辑'), ('example', '标准示例'), ('ai', 'AI生成')], default='manual', required=True)
-    conversation_ref = fields.Char('AI会话引用')
-    knowledge_references = fields.Text('云端参考版本', readonly=True, copy=False)
-    draft_base_release_id = fields.Many2one('blue.config.release', '草稿基础版本', readonly=True, ondelete='restrict', check_company=True)
-    validated_version_id = fields.Many2one('blue.customization.version', '已验证代码版本', readonly=True, ondelete='restrict', check_company=True)
-    active_release_id = fields.Many2one('blue.config.release', '当前正式版本', readonly=True, ondelete='restrict', check_company=True)
-    simulation_result = fields.Text('试算结果', readonly=True)
-    state = fields.Selection([('draft', '待验证'), ('validated', '已验证'), ('published', '已发布')], compute='_compute_state')
-    version_ids = fields.One2many('blue.customization.version', 'profile_id', '代码历史')
-    release_ids = fields.One2many('blue.config.release', 'profile_id', '发布历史')
-    event_ids = fields.One2many('blue.config.event', 'profile_id', '审计记录')
+    requirements = fields.Text('Requirements description')
+    draft_code = fields.Text('Editable policy code')
+    draft_tests = fields.Text('Test case JSON')
+    draft_source = fields.Selection([('manual', 'Edit manually'), ('example', 'Standard example'), ('ai', 'Generate with AI')], default='manual', required=True)
+    conversation_ref = fields.Char('AI session reference')
+    knowledge_references = fields.Text('Cloud reference version', readonly=True, copy=False)
+    draft_base_release_id = fields.Many2one('blue.config.release', 'Draft base version', readonly=True, ondelete='restrict', check_company=True)
+    validated_version_id = fields.Many2one('blue.customization.version', 'Validated code version', readonly=True, ondelete='restrict', check_company=True)
+    active_release_id = fields.Many2one('blue.config.release', 'Current published version', readonly=True, ondelete='restrict', check_company=True)
+    simulation_result = fields.Text('Test result', readonly=True)
+    state = fields.Selection([('draft', 'Awaiting validation'), ('validated', 'Validated'), ('published', 'Published')], compute='_compute_state')
+    version_ids = fields.One2many('blue.customization.version', 'profile_id', 'Code history')
+    release_ids = fields.One2many('blue.config.release', 'profile_id', 'Publication history')
+    event_ids = fields.One2many('blue.config.event', 'profile_id', 'Audit log')
 
     @api.depends('draft_code', 'draft_tests', 'requirements', 'draft_source', 'conversation_ref', 'knowledge_references', 'template_id', 'validated_version_id', 'active_release_id')
     def _compute_state(self):
@@ -137,7 +137,7 @@ class BlueConfigProfile(models.Model):
     def action_load_example(self):
         self._check_manager()
         if self.cloud_managed:
-            raise UserError(self.env._('此接口的通用示例由云端维护，请使用 AI 生成 / 修改。已有正式代码仍可新建草稿。'))
+            raise UserError(self.env._('Generic examples for this interface are maintained in the cloud. Use Generate / Edit with AI. A draft can still be created from existing published code.'))
         self._lock()
         self.with_context(blue_asset_token=ASSET_TOKEN).write({
             'requirements': self.template_id.requirements, 'draft_code': self.template_id.code_text,

@@ -8,25 +8,25 @@ from .guard import ERP_TOKEN, internal, manager
 
 class BlueErpDelivery(models.Model):
     _name = 'blue.erp.delivery'
-    _description = 'ERP 外部操作记录'
+    _description = 'ERP external operation records'
     _order = 'event_id desc, sequence'
     _check_company_auto = True
 
     event_id = fields.Many2one('blue.erp.event', required=True, check_company=True, ondelete='restrict')
     company_id = fields.Many2one('res.company', required=True, index=True)
-    sequence = fields.Integer('步骤', required=True)
-    operation = fields.Char('操作代码', required=True)
-    path = fields.Char('固定请求路径', required=True)
-    body = fields.Json('准确发送报文', required=True)
-    headers = fields.Json('请求头凭据引用', default=dict)
-    state = fields.Selection([('pending', '待发送'), ('sending', '发送中'), ('failed', '明确失败'), ('unknown', '待核对'), ('done', '成功')],
+    sequence = fields.Integer('Step', required=True)
+    operation = fields.Char('Operation code', required=True)
+    path = fields.Char('Fixed request path', required=True)
+    body = fields.Json('Exact dispatch payload', required=True)
+    headers = fields.Json('Header credential reference', default=dict)
+    state = fields.Selection([('pending', 'Pending dispatch'), ('sending', 'Dispatching'), ('failed', 'Confirmed failure'), ('unknown', 'Awaiting review'), ('done', 'Successful')],
                               required=True, default='pending')
-    sent_at = fields.Datetime('发送时间')
-    external_number = fields.Char('ERP 返回单号')
-    result = fields.Char('处理结果')
-    reconciliation_note = fields.Char('人工核对说明', copy=False)
-    history = fields.Json('操作历史', default=list)
-    _unique_step = models.Constraint('UNIQUE(event_id, sequence)', '同一事件步骤不能重复.')
+    sent_at = fields.Datetime('Dispatched on')
+    external_number = fields.Char('ERP response document number')
+    result = fields.Char('Processing result')
+    reconciliation_note = fields.Char('Manual review notes', copy=False)
+    history = fields.Json('Operation history', default=list)
+    _unique_step = models.Constraint('UNIQUE(event_id, sequence)', 'The same event step cannot be repeated.')
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -38,14 +38,14 @@ class BlueErpDelivery(models.Model):
             manager(self)
         elif self.env.context.get('blue_erp_token') is ERP_TOKEN:
             if set(vals) - {'state', 'sent_at', 'external_number', 'result', 'history'}:
-                raise AccessError(self.env._('外部操作的请求快照不可修改.'))
+                raise AccessError(self.env._('External operation request snapshots cannot be modified.'))
         else:
-            raise AccessError(self.env._('请通过 ERP 核对按钮操作发送状态.'))
+            raise AccessError(self.env._('Use ERP review buttons to change dispatch status.'))
         return super().write(vals)
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_history(self):
-        raise AccessError(self.env._('外部操作记录须保留.'))
+        raise AccessError(self.env._('External operation records must be retained.'))
 
     def _lock(self):
         self.ensure_one()
@@ -58,7 +58,7 @@ class BlueErpDelivery(models.Model):
         interface = self.event_id.interface_id
         scope = json.loads(self.event_id.release_id.snapshot)['scope']['erp_scope']
         if not interface.active or not interface.connection_id.active or scope != interface._scope():
-            raise UserError(self.env._('ERP 连接或批准范围已改变.'))
+            raise UserError(self.env._('The ERP connection or approved scope has changed.'))
         # Exact private credentials for this step's already authorized connection only.
         connection = interface.connection_id.sudo()
         return {'url': connection.base_url.rstrip('/') + self.path, 'app_key': connection.app_key or '',
@@ -80,7 +80,7 @@ class BlueErpDelivery(models.Model):
         for delivery in self:
             delivery._lock()
             if delivery.state != 'unknown' or not delivery.reconciliation_note:
-                raise UserError(self.env._('请先填写核对说明,确认 ERP 已处理此待核对操作.'))
+                raise UserError(self.env._('Enter review notes confirming that ERP processed this operation awaiting review.'))
             delivery._finish('done', result=delivery.reconciliation_note)
 
     def action_confirm_not_sent(self):
@@ -88,7 +88,7 @@ class BlueErpDelivery(models.Model):
         for delivery in self:
             delivery._lock()
             if delivery.state not in ('unknown', 'failed') or not delivery.reconciliation_note:
-                raise UserError(self.env._('请先确认 ERP 未处理,填写核对说明后重新排队.'))
+                raise UserError(self.env._('Confirm ERP has not processed the request, enter review notes, then requeue.'))
             history = list(delivery.history or [])
             history.append({'state': 'pending', 'at': fields.Datetime.to_string(fields.Datetime.now()),
                             'user_id': self.env.uid, 'note': delivery.reconciliation_note})

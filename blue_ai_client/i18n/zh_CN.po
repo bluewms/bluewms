@@ -1,566 +1,828 @@
-# Translation of Odoo Server.
-# Chinese translation for blue_ai_client.
-# Reuses BlueWMS19 translations and completes the installed catalog.
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 00:00+0800\n"
-"PO-Revision-Date: 2026-10-23 00:00+0800\n"
-"Last-Translator: BlueWMS\n"
-"Language-Team: Chinese (Simplified)\n"
+"Project-Id-Version: BlueWMS 20.0\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.blue_config_profile_view_form
-msgid "AI 生成 / 修改"
-msgstr "AI 生成 / 修改"
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_config_profile.py:0
+msgid "AI edit: %s"
+msgstr "AI 修改：%s"
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/models/blue_ai_connection.py:36
-msgid "API Key 格式无效。"
-msgstr "API Key 格式无效。"
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_config_profile.py:0
+msgid "AI generation is not enabled for this business contract."
+msgstr "当前业务合同尚未开放 AI 生成."
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/models/blue_ai_connection.py:34
-msgid "Agent 名称必须是最多 128 字符的单行文本，不能有首尾空格。"
-msgstr "Agent 名称必须是最多 128 字符的单行文本，不能有首尾空格。"
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid "AI knowledge: %s"
+msgstr "AI 知识:%s"
 
 #. module: blue_ai_client
-#: model:ir.actions.server,name:blue_ai_client.blue_ai_chat_erp_mapping
-#: model:ir.ui.menu,name:blue_ai_client.blue_ai_menu_erp_mapping
-msgid "ERP接口"
-msgstr "ERP接口"
+#: model:ir.model.fields,field_description:blue_ai_client.field_muk_ai_session__blue_cloud_identity
+msgid "Actual cloud task binding"
+msgstr "实际云端 Task 绑定"
 
 #. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "ERP接口 → ERP接口；设备连接接口 → 设备连接接口；条码扫描策略 → 条码扫描策略"
-msgstr "ERP接口 → ERP接口；设备连接接口 → 设备连接接口；条码扫描策略 → 条码扫描策略"
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_ai_connection.py:0
+msgid ""
+"Ask an administrator to configure a cloud agent and business user key for "
+"the current Odoo user."
+msgstr "请让管理员为当前 Odoo 用户配置云端 Agent 和业务用户 Key。"
 
 #. module: blue_ai_client
-#: model:ir.model.fields,field_description:blue_ai_client.field_blue_ai_connection__user_id
-msgid "Odoo 用户"
-msgstr "Odoo 用户"
+#: model:ir.actions.server,name:blue_ai_client.blue_ai_chat_barcode_policy
+#: model:ir.ui.menu,name:blue_ai_client.blue_ai_menu_barcode_policy
+#: model:ir.model.fields.selection,name:blue_ai_client.selection__muk_ai_session__blue_hook_code__barcode_policy
+msgid "Barcode policies"
+msgstr "条码扫描策略"
 
 #. module: blue_ai_client
-#: model:ir.actions.server,name:blue_ai_client.blue_ai_chat_wcs_creation
-#: model:ir.ui.menu,name:blue_ai_client.blue_ai_menu_wcs_creation
-msgid "WCS生成策略"
-msgstr "WCS生成策略"
+#: model:ir.module.module,shortdesc:base.module_blue_ai_client
+msgid "BlueWMS AI cloud connection"
+msgstr "宝蓝 AI 云端连接"
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:47
-msgid "Wiki 响应过大或超时,请缩小检索范围."
-msgstr "Wiki 响应过大或超时,请缩小检索范围."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:91
-msgid "Wiki 完整正文或来源摘要校验失败."
-msgstr "Wiki 完整正文或来源摘要校验失败."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:82
-msgid "Wiki 搜索结果格式无效."
-msgstr "Wiki 搜索结果格式无效."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:42
-msgid "Wiki 读取被拒绝,请检查用户权限,合同和知识批准版本;草稿未修改."
-msgstr "Wiki 读取被拒绝,请检查用户权限,合同和知识批准版本;草稿未修改."
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.blue_ai_connection_view_form
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "default-agent-Lang"
-msgstr "default-agent-Lang"
-
-#. module: blue_ai_client
-#: model:ir.actions.server,name:blue_ai_client.blue_ai_chat_putaway_policy
-#: model:ir.ui.menu,name:blue_ai_client.blue_ai_menu_putaway_policy
-msgid "上架策略"
-msgstr "上架策略"
+#: model:ir.model,name:blue_ai_client.model_blue_ai_connection
+msgid "BlueWMS AI user connection"
+msgstr "宝蓝 AI 用户连接"
 
 #. module: blue_ai_client
 #: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "上架策略 → 上架策略；WCS生成策略 → WCS生成策略"
-msgstr "上架策略 → 上架策略；WCS生成策略 → WCS生成策略"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:44
-msgid "不能直接修改云端会话与代码资产关联。"
-msgstr "不能直接修改云端会话与代码资产关联。"
-
-#. module: blue_ai_client
-#: model:ir.model.fields,help:blue_ai_client.field_blue_ai_connection__agent_name
-msgid "与云端名称完全一致，不填写 Agent ID。"
-msgstr "与云端名称完全一致，不填写 Agent ID。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:120
-msgid "业务 Task 身份解析失败,不使用日常任务兜底."
-msgstr "业务 Task 身份解析失败,不使用日常任务兜底."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:63
-msgid "业务会话必须使用宝蓝云端,请从原业务入口重新打开."
-msgstr "业务会话必须使用宝蓝云端,请从原业务入口重新打开."
-
-#. module: blue_ai_client
-#: model:ir.model.fields,field_description:blue_ai_client.field_muk_ai_session__blue_hook_code
-msgid "业务入口"
-msgstr "业务入口"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "业务入口与云端 Task"
-msgstr "业务入口与云端 Task"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:68
-msgid "业务入口与云端 Task 不匹配,请重新打开会话."
-msgstr "业务入口与云端 Task 不匹配,请重新打开会话."
-
-#. module: blue_ai_client
-#: model:ir.model.fields,field_description:blue_ai_client.field_blue_ai_connection__api_key
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "业务用户 API Key"
-msgstr "业务用户 API Key"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_muk_ai_provider_form
-msgid "业务用户 Key 在“宝蓝用户连接”中按用户保存。此处共用服务地址、模型与请求限制。"
-msgstr "业务用户 Key 在“宝蓝用户连接”中按用户保存。此处共用服务地址、模型与请求限制。"
-
-#. module: blue_ai_client
-#: model:ir.model.fields,field_description:blue_ai_client.field_blue_ai_connection__agent_name
-msgid "云端 Agent 名称"
-msgstr "云端 Agent 名称"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:104
-msgid "云端 Task 身份与本会话不一致."
-msgstr "云端 Task 身份与本会话不一致."
-
-#. module: blue_ai_client
-#: model:ir.model.fields,field_description:blue_ai_client.field_muk_ai_session__blue_task_name
-msgid "云端业务任务"
-msgstr "云端业务任务"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:303
-msgid "云端初始化表单格式不兼容，请检查代理版本。"
-msgstr "云端初始化表单格式不兼容，请检查代理版本。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:100
-msgid "云端回复无效或连接中断，请检查服务日志。"
-msgstr "云端回复无效或连接中断，请检查服务日志。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:52
-msgid "云端服务地址无效，请使用 HTTPS 地址。"
-msgstr "云端服务地址无效，请使用 HTTPS 地址。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:251
-msgid "云端模型拒绝了此次请求。"
-msgstr "云端模型拒绝了此次请求。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:309
-msgid "云端测试未收到有效文本回复。"
-msgstr "云端测试未收到有效文本回复。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:106
-msgid "云端用户,Agent 或 Task 已变化,请重新打开会话."
-msgstr "云端用户,Agent 或 Task 已变化,请重新打开会话."
-
-#. module: blue_ai_client
-#: model:ir.model.fields,field_description:blue_ai_client.field_muk_ai_session__blue_knowledge_reference
-msgid "云端知识版本"
-msgstr "云端知识版本"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:59
-msgid "云端知识版本或批准状态已改变,请重新打开 AI 会话."
-msgstr "云端知识版本或批准状态已改变,请重新打开 AI 会话."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:157
-msgid "云端身份初始化未完成，请检查团队、Agent 和任务配置。"
-msgstr "云端身份初始化未完成，请检查团队、Agent 和任务配置。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:76
-msgid "云端身份已改变，请从代码资产页面重新打开 AI 修改。"
-msgstr "云端身份已改变，请从代码资产页面重新打开 AI 修改。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:91
-msgid "云端连接失败，请检查网络和服务地址。"
-msgstr "云端连接失败，请检查网络和服务地址。"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "五类业务各自绑定对应 Task；日常任务只用于普通聊天。Agent 与 Key 按用户配置。"
-msgstr "五类业务各自绑定对应 Task；日常任务只用于普通聊天。Agent 与 Key 按用户配置。"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "五类知识入口位于 MuK AI → 宝蓝业务知识；ERP、设备、条码目前仅知识沟通。"
-msgstr "五类知识入口位于 MuK AI → 宝蓝业务知识；ERP、设备、条码目前仅知识沟通。"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "从对应入口创建新会话，旧会话保留历史任务。代码生成从绑定资产页进入。"
-msgstr "从对应入口创建新会话，旧会话保留历史任务。代码生成从绑定资产页进入。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:57
-msgid "代码会话只允许专用草稿工具。"
-msgstr "代码会话只允许专用草稿工具。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:97
-msgid "代码会话必须使用宝蓝云端连接。"
-msgstr "代码会话必须使用宝蓝云端连接。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:255
-msgid "代码生成回复达到输出上限,本轮未执行截断的工具调用.请提高模型 Max Tokens 后重试;已有草稿保留."
-msgstr "代码生成回复达到输出上限,本轮未执行截断的工具调用.请提高模型 Max Tokens 后重试;已有草稿保留."
-
-#. module: blue_ai_client
-#: model:ir.model.fields,field_description:blue_ai_client.field_muk_ai_session__blue_profile_id
-msgid "代码资产"
-msgstr "代码资产"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:38
-msgid "代码资产关联只能通过业务页面创建。"
-msgstr "代码资产关联只能通过业务页面创建。"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "使用当前用户的云端连接,从原生 Wiki 读取规范和案例."
-msgstr "使用当前用户的云端连接,从原生 Wiki 读取规范和案例."
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "保存并测试连接"
-msgstr "保存并测试连接"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:62
-msgid "原生 Wiki 连接或正文校验失败,请检查知识服务."
-msgstr "原生 Wiki 连接或正文校验失败,请检查知识服务."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/blue_ai_connection.py:31
-msgid "只允许为内部用户配置云端连接。"
-msgstr "只允许为内部用户配置云端连接。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:83
-msgid "只有会话所有者可以使用业务知识和草稿工具."
-msgstr "只有会话所有者可以使用业务知识和草稿工具."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/res_config_settings.py:36
-msgid "只有管理员可以修改云端配置。"
-msgstr "只有管理员可以修改云端配置。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/blue_ai_connection.py:50
-msgid "只有管理员可以测试或配置用户连接。"
-msgstr "只有管理员可以测试或配置用户连接。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/res_config_settings.py:43
-msgid "只有管理员可以管理用户连接。"
-msgstr "只有管理员可以管理用户连接。"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "启用宝蓝云端"
-msgstr "启用宝蓝云端"
-
-#. module: blue_ai_client
-#: model:ir.model.fields,field_description:blue_ai_client.field_blue_ai_connection__team_name
-msgid "固定团队"
-msgstr "固定团队"
+msgid "BlueWMS Cloud service"
+msgstr "宝蓝云端服务"
 
 #. module: blue_ai_client
 #: model:ir.ui.menu,name:blue_ai_client.blue_ai_business_menu
-msgid "宝蓝业务知识"
+msgid "BlueWMS business knowledge"
 msgstr "宝蓝业务知识"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "宝蓝云端服务"
-msgstr "宝蓝云端服务"
 
 #. module: blue_ai_client
 #: model:ir.actions.act_window,name:blue_ai_client.blue_ai_session_action
 #: model:ir.ui.menu,name:blue_ai_client.blue_ai_session_menu
-msgid "宝蓝代码会话"
+msgid "BlueWMS code session"
 msgstr "宝蓝代码会话"
 
 #. module: blue_ai_client
 #: model:ir.actions.act_window,name:blue_ai_client.blue_ai_connection_action
 #: model:ir.ui.menu,name:blue_ai_client.blue_ai_connection_menu
-msgid "宝蓝用户连接"
+msgid "BlueWMS user connections"
 msgstr "宝蓝用户连接"
 
 #. module: blue_ai_client
-#: model:ir.model.fields,field_description:blue_ai_client.field_muk_ai_session__blue_cloud_identity
-msgid "实际云端 Task 绑定"
-msgstr "实际云端 Task 绑定"
+#: model:ir.model.fields,field_description:blue_ai_client.field_muk_ai_session__blue_hook_code
+msgid "Business entry point"
+msgstr "业务入口"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid "Business entry point and cloud task"
+msgstr "业务入口与云端 Task"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid ""
+"Business identity or knowledge validation failed (HTTP %s). Check active "
+"team membership, your agent, business task and knowledge permissions."
+msgstr "业务身份或知识校验失败(HTTP %s),请检查有效团队成员,本人 Agent,业务 Task 和知识权限."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid ""
+"Business sessions must use BlueWMS Cloud. Reopen the session from its "
+"business entry point."
+msgstr "业务会话必须使用宝蓝云端,请从原业务入口重新打开."
+
+#. module: blue_ai_client
+#: model:ir.model.fields,field_description:blue_ai_client.field_blue_ai_connection__api_key
+#: model:ir.model.fields,field_description:blue_ai_client.field_res_config_settings__blue_user_key
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid "Business user API key"
+msgstr "业务用户 API Key"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_muk_ai_provider_form
+msgid ""
+"Business user keys are stored per user in BlueWMS User Connections. The "
+"service URL, model and request limits are shared here."
+msgstr "业务用户 Key 在“宝蓝用户连接”中按用户保存。此处共用服务地址、模型与请求限制。"
+
+#. module: blue_ai_client
+#: model:ir.model.fields,field_description:blue_ai_client.field_blue_ai_connection__agent_name
+#: model:ir.model.fields,field_description:blue_ai_client.field_res_config_settings__blue_agent_name
+msgid "Cloud agent name"
+msgstr "云端 Agent 名称"
+
+#. module: blue_ai_client
+#: model:ir.model.fields,field_description:blue_ai_client.field_muk_ai_session__blue_task_name
+msgid "Cloud business tasks"
+msgstr "云端业务任务"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid "Cloud connection failed. Check the network and service URL."
+msgstr "云端连接失败，请检查网络和服务地址。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_ai_connection.py:0
+msgid "Cloud connections can only be configured for internal users."
+msgstr "只允许为内部用户配置云端连接。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid ""
+"Cloud identity initialization is incomplete. Check the team, agent and task "
+"configuration."
+msgstr "云端身份初始化未完成，请检查团队、Agent 和任务配置。"
+
+#. module: blue_ai_client
+#: model:ir.model.fields,field_description:blue_ai_client.field_muk_ai_session__blue_knowledge_reference
+msgid "Cloud knowledge version"
+msgstr "云端知识版本"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid ""
+"Cloud request failed (HTTP %s). Check the user key and proxy configuration."
+msgstr "云端请求失败（HTTP %s）。请检查用户 Key 和代理配置。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid "Cloud session and code asset links cannot be modified directly."
+msgstr "不能直接修改云端会话与代码资产关联。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid "Code asset links can only be created through the business page."
+msgstr "代码资产关联只能通过业务页面创建。"
+
+#. module: blue_ai_client
+#: model:ir.model.fields,field_description:blue_ai_client.field_muk_ai_session__blue_profile_id
+msgid "Code assets"
+msgstr "代码资产"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid "Code sessions must use a BlueWMS Cloud connection."
+msgstr "代码会话必须使用宝蓝云端连接。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid "Code sessions only allow dedicated draft tools."
+msgstr "代码会话只允许专用草稿工具。"
 
 #. module: blue_ai_client
 #: model_terms:ir.ui.view,arch_db:blue_ai_client.blue_ai_connection_view_form
-msgid "将以此用户身份完成云端选择，并调用模型生成一条简短测试回复。"
+msgid ""
+"Complete cloud selection as this user and ask the model for a short test "
+"response."
 msgstr "将以此用户身份完成云端选择，并调用模型生成一条简短测试回复。"
 
 #. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "将保存设置，并调用模型生成一条简短测试回复。"
-msgstr "将保存设置，并调用模型生成一条简短测试回复。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/blue_ai_connection.py:57
-msgid "已完成固定团队、指定 Agent、日常任务选择，并收到模型回复。"
-msgstr "已完成固定团队、指定 Agent、日常任务选择，并收到模型回复。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/mcp/code_asset.py:104
-msgid "已读知识正文发生变化,请重新打开会话."
-msgstr "已读知识正文发生变化,请重新打开会话."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/mcp/code_asset.py:108
-msgid "已读知识超过会话预算,请选择较少的完整案例."
-msgstr "已读知识超过会话预算,请选择较少的完整案例."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/blue_config_profile.py:16
-msgid "当前 AI 代码入口支持上架策略及WCS /4, 其他入口须先完成合同和业务验证."
-msgstr "当前 AI 代码入口支持上架策略及WCS /4, 其他入口须先完成合同和业务验证."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/blue_config_profile.py:20
-msgid "当前业务合同尚未开放 AI 生成."
-msgstr "当前业务合同尚未开放 AI 生成."
+#: model:ir.model.fields,field_description:blue_ai_client.field_muk_ai_session__blue_requirements_review
+msgid "Confirm current requirements"
+msgstr "本次需求确认"
 
 #. module: blue_ai_client
 #: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "当前用户的云端身份"
+msgid "Connection and model"
+msgstr "连接与模型"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_ai_connection.py:0
+msgid "Connection successful"
+msgstr "连接成功"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid "Create a configuration for the current user in User Connections first."
+msgstr "请先在用户连接中为当前用户新建配置。"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid ""
+"Create a new session from the relevant entry point. Existing sessions retain"
+" their historical tasks. Open code generation from the linked asset page."
+msgstr "从对应入口创建新会话，旧会话保留历史任务。代码生成从绑定资产页进入。"
+
+#. module: blue_ai_client
+#: model:ir.model.fields,field_description:blue_ai_client.field_blue_ai_connection__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid "Current user's cloud identity"
 msgstr "当前用户的云端身份"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:41
-msgid "无法确认当前业务 Task,请检查云端用户,Agent 和同名任务关联;不使用日常任务兜底."
-msgstr "无法确认当前业务 Task,请检查云端用户,Agent 和同名任务关联;不使用日常任务兜底."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/blue_config_profile.py:18
-msgid "旧WCS合同和正式版本保留. 完整AI编排请新建/4配置后试算发布, 不自动转换旧资产."
-msgstr "旧WCS合同和正式版本保留. 完整AI编排请新建/4配置后试算发布, 不自动转换旧资产."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:131
-msgid "旧代码会话仅保留历史,请从资产页面重新打开原生 Wiki 会话."
-msgstr "旧代码会话仅保留历史,请从资产页面重新打开原生 Wiki 会话."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:66
-msgid "旧代码会话保留为历史,请从资产页面重新打开 AI,使用对应业务 Task 与原生 Wiki."
-msgstr "旧代码会话保留为历史,请从资产页面重新打开 AI,使用对应业务 Task 与原生 Wiki."
-
-#. module: blue_ai_client
-#: model:ir.model.fields,field_description:blue_ai_client.field_blue_ai_connection__task_name
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "普通聊天任务"
-msgstr "普通聊天任务"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "服务地址"
-msgstr "服务地址"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:145
-msgid "未知宝蓝 AI 业务入口."
-msgstr "未知宝蓝 AI 业务入口."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:120
-msgid "本会话仅用于本领域知识沟通,不绑定代码资产,不得生成或提交可执行草稿.上架与 WCS 的可执行修改从对应资产页打开;ERP,设备,条码仍为 planned."
-msgstr "本会话仅用于本领域知识沟通,不绑定代码资产,不得生成或提交可执行草稿.上架与 WCS 的可执行修改从对应资产页打开;ERP,设备,条码仍为 planned."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/mcp/code_asset.py:84
-msgid "本会话检索页数过多,请缩小需求或重新打开会话."
-msgstr "本会话检索页数过多,请缩小需求或重新打开会话."
-
-#. module: blue_ai_client
-#: model:ir.actions.server,name:blue_ai_client.blue_ai_chat_barcode_policy
-#: model:ir.ui.menu,name:blue_ai_client.blue_ai_menu_barcode_policy
-msgid "条码扫描策略"
-msgstr "条码扫描策略"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "模型名称"
-msgstr "模型名称"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/mcp/code_asset.py:19
-msgid "此会话没有绑定代码资产。"
-msgstr "此会话没有绑定代码资产。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:147
-msgid "此连接不提供模型内置搜索或代码执行，请使用已授权的业务工具。"
-msgstr "此连接不提供模型内置搜索或代码执行，请使用已授权的业务工具。"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.blue_ai_connection_view_form
-msgid "每个 Odoo 用户对应自己的业务用户 Key 和云端 Agent。团队为 odooAI；五类业务分别使用同名 Task；“日常任务”只表示普通聊天。旧代码会话保留记录，重新从资产页打开后使用原生 Wiki。"
-msgstr "每个 Odoo 用户对应自己的业务用户 Key 和云端 Agent。团队为 odooAI；五类业务分别使用同名 Task；“日常任务”只表示普通聊天。旧代码会话保留记录，重新从资产页打开后使用原生 Wiki。"
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.blue_ai_connection_view_form
-msgid "测试用户连接"
-msgstr "测试用户连接"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:25
-msgid "知识引用方式已升级,请从业务页面重新打开 AI 会话."
-msgstr "知识引用方式已升级,请从业务页面重新打开 AI 会话."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:94
-msgid "知识引用方式已升级,请从业务页面重新打开AI会话."
-msgstr "知识引用方式已升级,请从业务页面重新打开AI会话."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:105
-msgid "知识来源复核失败,草稿未修改."
-msgstr "知识来源复核失败,草稿未修改."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:74
-msgid "知识范围与当前入口不一致."
-msgstr "知识范围与当前入口不一致."
-
-#. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "管理各用户连接"
-msgstr "管理各用户连接"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/mcp/code_asset.py:45
-msgid "草稿已变化，请回到业务页面重新打开 AI 修改，避免覆盖其他修改。"
-msgstr "草稿已变化，请回到业务页面重新打开 AI 修改，避免覆盖其他修改。"
 
 #. module: blue_ai_client
 #: model:ir.actions.server,name:blue_ai_client.blue_ai_chat_device_protocol
 #: model:ir.ui.menu,name:blue_ai_client.blue_ai_menu_device_protocol
-msgid "设备连接接口"
+#: model:ir.model.fields.selection,name:blue_ai_client.selection__muk_ai_session__blue_hook_code__device_protocol
+msgid "Device interfaces"
 msgstr "设备连接接口"
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/mcp/code_asset.py:17
-msgid "请从代码资产页面打开 AI 修改。"
-msgstr "请从代码资产页面打开 AI 修改。"
+#: model:ir.actions.server,name:blue_ai_client.blue_ai_chat_erp_mapping
+#: model:ir.ui.menu,name:blue_ai_client.blue_ai_menu_erp_mapping
+#: model:ir.model.fields.selection,name:blue_ai_client.selection__muk_ai_session__blue_hook_code__erp_mapping
+msgid "ERP interfaces"
+msgstr "ERP接口"
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/mcp/code_asset.py:24
-msgid "请从宝蓝业务入口打开 AI 会话."
-msgstr "请从宝蓝业务入口打开 AI 会话."
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid ""
+"ERP interfaces → ERP interfaces; Device interfaces → Device interfaces; "
+"Barcode policies → Barcode policies"
+msgstr "ERP接口 → ERP接口；设备连接接口 → 设备连接接口；条码扫描策略 → 条码扫描策略"
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_provider.py:17
-msgid "请使用有效的 HTTPS 服务地址，不包含密码、查询参数或片段。"
-msgstr "请使用有效的 HTTPS 服务地址，不包含密码、查询参数或片段。"
+#: model:ir.model.constraint,message:blue_ai_client.constraint_blue_ai_connection_unique_user
+msgid "Each Odoo user can have only one cloud connection."
+msgstr "每个 Odoo 用户只能有一份云端连接。"
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:148
-msgid "请先启用宝蓝云端服务并配置当前用户连接."
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.blue_ai_connection_view_form
+msgid ""
+"Each Odoo user has a business user key and cloud agent. The team is odooAI; "
+"each business domain uses its matching task. The general task is for "
+"ordinary chat. Legacy code sessions retain history; reopening from an asset "
+"uses the native Wiki."
+msgstr ""
+"每个 Odoo 用户对应自己的业务用户 Key 和云端 Agent。团队为 odooAI；五类业务分别使用同名 "
+"Task；“日常任务”只表示普通聊天。旧代码会话保留记录，重新从资产页打开后使用原生 Wiki。"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid ""
+"Each of the five business domains uses its own task. The general task is for"
+" ordinary chat only. Agents and keys are configured per user."
+msgstr "五类业务各自绑定对应 Task；日常任务只用于普通聊天。Agent 与 Key 按用户配置。"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid "Enable BlueWMS Cloud"
+msgstr "启用宝蓝云端"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_config_profile.py:0
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid ""
+"Enable BlueWMS Cloud and configure the current user's connection first."
 msgstr "请先启用宝蓝云端服务并配置当前用户连接."
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/models/blue_config_profile.py:23
-msgid "请先启用宝蓝云端服务，并配置当前用户的连接。"
-msgstr "请先启用宝蓝云端服务，并配置当前用户的连接。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:83
-msgid "请先在 MuK AI 设置中启用宝蓝云端服务。"
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid "Enable BlueWMS Cloud in MuK AI settings first."
 msgstr "请先在 MuK AI 设置中启用宝蓝云端服务。"
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/mcp/code_asset.py:97
-msgid "请先在本会话搜索知识,不能读取任意页面或其他会话的引用."
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid "Enter a knowledge search query of 1 to 256 characters."
+msgstr "请输入 1-256 字符的知识检索词."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid "Enter the cloud agent name in User Connection settings."
+msgstr "请在用户连接设置中填写云端 Agent 名称。"
+
+#. module: blue_ai_client
+#. odoo-javascript
+#: code:addons/blue_ai_client/static/src/code_chat/code_chat.xml:0
+msgid "Expand chat window"
+msgstr "放大聊天窗口"
+
+#. module: blue_ai_client
+#: model:ir.model.fields,field_description:blue_ai_client.field_blue_ai_connection__team_name
+#: model:ir.model.fields,field_description:blue_ai_client.field_res_config_settings__blue_team_name
+msgid "Fixed team"
+msgstr "固定团队"
+
+#. module: blue_ai_client
+#: model:ir.model.fields,field_description:blue_ai_client.field_blue_ai_connection__task_name
+#: model:ir.model.fields,field_description:blue_ai_client.field_res_config_settings__blue_task_name
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid "General chat task"
+msgstr "普通聊天任务"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.blue_config_profile_view_form
+msgid "Generate / Edit with AI"
+msgstr "AI 生成 / 修改"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_ai_connection.py:0
+msgid "Invalid API key format."
+msgstr "API Key 格式无效。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid "Invalid Wiki search result format."
+msgstr "Wiki 搜索结果格式无效."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid "Invalid cloud service URL. Use an HTTPS URL."
+msgstr "云端服务地址无效，请使用 HTTPS 地址。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid ""
+"Knowledge references have been upgraded. Reopen the AI session from the "
+"business page."
+msgstr "知识引用方式已升级,请从业务页面重新打开 AI 会话."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid "Knowledge source verification failed. The draft was not changed."
+msgstr "知识来源复核失败,草稿未修改."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_config_profile.py:0
+msgid ""
+"Legacy WCS contracts and published versions are retained. For full AI "
+"orchestration, create, test and publish a /4 configuration. Existing assets "
+"are not converted automatically."
+msgstr "旧WCS合同和正式版本保留. 完整AI编排请新建/4配置后试算发布, 不自动转换旧资产."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid ""
+"Legacy code sessions are retained as history. Open a new native Wiki session"
+" from the asset page."
+msgstr "旧代码会话仅保留历史,请从资产页面重新打开原生 Wiki 会话."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid ""
+"Legacy code sessions are retained as history. Reopen AI from the asset page "
+"using the relevant business task and native Wiki."
+msgstr "旧代码会话保留为历史,请从资产页面重新打开 AI,使用对应业务 Task 与原生 Wiki."
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid "Manage user connections"
+msgstr "管理各用户连接"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid "Model name"
+msgstr "模型名称"
+
+#. module: blue_ai_client
+#: model:ir.module.module,summary:base.module_blue_ai_client
+msgid ""
+"Native Wiki knowledge, user and business task binding, and code draft tools"
+msgstr "原生 Wiki 知识,用户与业务 Task 绑定,代码草稿工具"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/mcp/code_asset.py:0
+msgid "No code asset is linked to this session."
+msgstr "此会话没有绑定代码资产。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid ""
+"No unique match for %s was found in the cloud initialization options. Check "
+"the name and user permissions."
+msgstr "云端初始化选项中找不到唯一匹配的 %s。请核对名称和用户权限。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/mcp/code_asset.py:0
+msgid ""
+"Obtain real user confirmation of the current requirements summary before "
+"saving. Use ask_user according to the asset's requirements_review and wait "
+"for confirmation. A model assertion cannot replace user confirmation."
+msgstr ""
+"保存前必须取得本次需求摘要的真实用户确认.请按读资产返回的 requirements_review 使用 "
+"ask_user,等待用户确认;不能以模型自述代替."
+
+#. module: blue_ai_client
+#: model:ir.model.fields,field_description:blue_ai_client.field_blue_ai_connection__user_id
+msgid "Odoo user"
+msgstr "Odoo 用户"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/res_config_settings.py:0
+msgid "Only administrators can change cloud configuration."
+msgstr "只有管理员可以修改云端配置。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/res_config_settings.py:0
+msgid "Only administrators can manage user connections."
+msgstr "只有管理员可以管理用户连接。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_ai_connection.py:0
+msgid "Only administrators can test or configure user connections."
+msgstr "只有管理员可以测试或配置用户连接。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid "Only the session owner can use business knowledge and draft tools."
+msgstr "只有会话所有者可以使用业务知识和草稿工具."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/mcp/code_asset.py:0
+msgid "Open AI editing from the code asset page."
+msgstr "请从代码资产页面打开 AI 修改。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/mcp/code_asset.py:0
+msgid "Open the AI session from a BlueWMS business entry point."
+msgstr "请从宝蓝业务入口打开 AI 会话."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid ""
+"Provide a specific business summary of 20 to 8192 characters for "
+"requirements confirmation, without code."
+msgstr "需求确认请提供20至8192字符的具体业务摘要,不要附带代码."
+
+#. module: blue_ai_client
+#: model:ir.actions.server,name:blue_ai_client.blue_ai_chat_putaway_policy
+#: model:ir.ui.menu,name:blue_ai_client.blue_ai_menu_putaway_policy
+#: model:ir.model.fields.selection,name:blue_ai_client.selection__muk_ai_session__blue_hook_code__putaway_policy
+msgid "Putaway policies"
+msgstr "上架策略"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid ""
+"Putaway policies → Putaway policies; WCS creation policies → WCS creation "
+"policies"
+msgstr "上架策略 → 上架策略；WCS生成策略 → WCS生成策略"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid ""
+"Read the asset and both mandatory general pages before submitting "
+"requirements for confirmation."
+msgstr "请先读资产和两份通用必读页,再提交需求确认."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid ""
+"Read the complete domain specifications and matching examples before "
+"submitting requirements for confirmation."
+msgstr "请先完整读取本领域规范和匹配案例,再提交需求确认."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid ""
+"Read the complete general generation rules, domain specifications and at "
+"least one matching example before submitting a draft."
+msgstr "请完整读取通用生成规则,本领域规范及至少一个匹配案例,再提交草稿."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/mcp/code_asset.py:0
+msgid "Read the linked asset and local contract before submitting a draft."
+msgstr "请先读取当前绑定资产与本地合同,再提交草稿."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/mcp/code_asset.py:0
+msgid "Reopen the native Wiki session from the business entry point."
+msgstr "请重新从业务入口打开原生 Wiki 会话."
+
+#. module: blue_ai_client
+#. odoo-javascript
+#: code:addons/blue_ai_client/static/src/code_chat/code_chat.xml:0
+msgid "Restore window size"
+msgstr "恢复窗口大小"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid "Save and test connection"
+msgstr "保存并测试连接"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid "Save settings and ask the model for a short test response."
+msgstr "将保存设置，并调用模型生成一条简短测试回复。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid ""
+"Search and read the complete general generation steps and requirements "
+"clarification rules for the five entry points before submitting a draft."
+msgstr "请先搜索并完整读取通用生成步骤和五类入口需求澄清规则,再提交草稿."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid ""
+"Search and read the complete general rules, domain specifications and "
+"matching examples first."
+msgstr "请先搜索并完整读取通用规则,本领域规范及匹配案例."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/mcp/code_asset.py:0
+msgid ""
+"Search knowledge in this session first. Arbitrary pages and references from "
+"other sessions cannot be read."
 msgstr "请先在本会话搜索知识,不能读取任意页面或其他会话的引用."
 
 #. module: blue_ai_client
 #: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "请先在用户连接中为当前用户新建配置。"
-msgstr "请先在用户连接中为当前用户新建配置。"
+msgid "Service URL"
+msgstr "服务地址"
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:97
-msgid "请先搜索并完整读取通用规则,本领域规范及匹配案例."
-msgstr "请先搜索并完整读取通用规则,本领域规范及匹配案例."
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.blue_ai_connection_view_form
+msgid "Test user connection"
+msgstr "测试用户连接"
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/mcp/code_asset.py:123
-msgid "请先读取当前绑定资产与本地合同,再提交草稿."
-msgstr "请先读取当前绑定资产与本地合同,再提交草稿."
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid "The Wiki response is too large or timed out. Narrow the search scope."
+msgstr "Wiki 响应过大或超时,请缩小检索范围."
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/chat_completions.py:107
-msgid "请在用户连接设置中填写云端 Agent 名称。"
-msgstr "请在用户连接设置中填写云端 Agent 名称。"
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_ai_connection.py:0
+msgid ""
+"The agent name must be a single line of up to 128 characters, without "
+"leading or trailing spaces."
+msgstr "Agent 名称必须是最多 128 字符的单行文本，不能有首尾空格。"
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:102
-msgid "请完整读取通用生成规则,本领域规范及至少一个匹配案例,再提交草稿."
-msgstr "请完整读取通用生成规则,本领域规范及至少一个匹配案例,再提交草稿."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/blue_ai_connection.py:44
-msgid "请让管理员为当前 Odoo 用户配置云端 Agent 和业务用户 Key。"
-msgstr "请让管理员为当前 Odoo 用户配置云端 Agent 和业务用户 Key。"
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/providers/knowledge.py:79
-msgid "请输入 1-256 字符的知识检索词."
-msgstr "请输入 1-256 字符的知识检索词."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/mcp/code_asset.py:26
-msgid "请重新从业务入口打开原生 Wiki 会话."
-msgstr "请重新从业务入口打开原生 Wiki 会话."
-
-#. module: blue_ai_client
-#: code:addons/blue_ai_client/models/muk_ai_session.py:89
-msgid "资产接口或公司已改变，请重新打开 AI 修改。"
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid "The asset interface or company has changed. Reopen AI editing."
 msgstr "资产接口或公司已改变，请重新打开 AI 修改。"
 
 #. module: blue_ai_client
-#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
-msgid "连接与模型"
-msgstr "连接与模型"
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid ""
+"The business entry point does not match the cloud task. Reopen the session."
+msgstr "业务入口与云端 Task 不匹配,请重新打开会话."
 
 #. module: blue_ai_client
-#: code:addons/blue_ai_client/models/blue_ai_connection.py:56
-msgid "连接成功"
-msgstr "连接成功"
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid ""
+"The business task identity could not be resolved. No fallback to the general"
+" chat task is allowed."
+msgstr "业务 Task 身份解析失败,不使用日常任务兜底."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid ""
+"The cloud identity has changed. Reopen AI editing from the code asset page."
+msgstr "云端身份已改变，请从代码资产页面重新打开 AI 修改。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid ""
+"The cloud initialization form is incompatible. Check the proxy version."
+msgstr "云端初始化表单格式不兼容，请检查代理版本。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid ""
+"The cloud knowledge version or approval status has changed. Reopen the AI "
+"session."
+msgstr "云端知识版本或批准状态已改变,请重新打开 AI 会话."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid "The cloud model rejected this request."
+msgstr "云端模型拒绝了此次请求。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid ""
+"The cloud response is invalid or the connection was interrupted. Check the "
+"service logs."
+msgstr "云端回复无效或连接中断，请检查服务日志。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid "The cloud task identity does not match this session."
+msgstr "云端 Task 身份与本会话不一致."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid "The cloud test received no valid text response."
+msgstr "云端测试未收到有效文本回复。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid "The cloud user, agent or task has changed. Reopen the session."
+msgstr "云端用户,Agent 或 Task 已变化,请重新打开会话."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid ""
+"The code generation response reached the output limit. Truncated tool calls "
+"were not executed. Increase the model Max Tokens and retry. Existing drafts "
+"are retained."
+msgstr "代码生成回复达到输出上限,本轮未执行截断的工具调用.请提高模型 Max Tokens 后重试;已有草稿保留."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/mcp/code_asset.py:0
+msgid ""
+"The draft has changed. Reopen AI editing from the business page to avoid "
+"overwriting other changes."
+msgstr "草稿已变化，请回到业务页面重新打开 AI 修改，避免覆盖其他修改。"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid ""
+"The five knowledge entry points are under MuK AI → BlueWMS Business "
+"Knowledge. ERP, equipment and barcode entries here are for knowledge "
+"discussion only."
+msgstr "五类知识入口位于 MuK AI → 宝蓝业务知识；ERP、设备、条码目前仅知识沟通。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_ai_connection.py:0
+msgid ""
+"The fixed team, selected agent and general task were configured "
+"successfully, and a model response was received."
+msgstr "已完成固定团队、指定 Agent、日常任务选择，并收到模型回复。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/mcp/code_asset.py:0
+msgid "The knowledge content already read has changed. Reopen the session."
+msgstr "已读知识正文发生变化,请重新打开会话."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/mcp/code_asset.py:0
+msgid ""
+"The knowledge content exceeds the session budget. Select fewer complete "
+"examples."
+msgstr "已读知识超过会话预算,请选择较少的完整案例."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid "The knowledge scope does not match the current entry point."
+msgstr "知识范围与当前入口不一致."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid ""
+"The native Wiki connection or content verification failed. Check the "
+"knowledge service."
+msgstr "原生 Wiki 连接或正文校验失败,请检查知识服务."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/blue_config_profile.py:0
+msgid ""
+"This AI code entry supports putaway policies and WCS /4. Other entries "
+"require contract and business validation first."
+msgstr "当前 AI 代码入口支持上架策略及WCS /4, 其他入口须先完成合同和业务验证."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/chat_completions.py:0
+msgid ""
+"This connection does not provide built-in model search or code execution. "
+"Use authorized business tools."
+msgstr "此连接不提供模型内置搜索或代码执行，请使用已授权的业务工具。"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid ""
+"This session is only for domain knowledge discussion. It is not linked to a "
+"code asset and cannot generate or submit executable drafts. Open executable "
+"changes for all five domains from their business asset pages. This session "
+"discusses requirements and capabilities only."
+msgstr ""
+"本会话仅用于本领域知识沟通,不绑定代码资产,不得生成或提交可执行草稿.五类入口的可执行修改均须从对应业务资产页打开,本知识会话只讨论需求和能力."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/mcp/code_asset.py:0
+msgid ""
+"Too many pages have been retrieved in this session. Narrow the request or "
+"reopen the session."
+msgstr "本会话检索页数过多,请缩小需求或重新打开会话."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_session.py:0
+msgid "Unknown BlueWMS AI business entry point."
+msgstr "未知宝蓝 AI 业务入口."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/models/muk_ai_provider.py:0
+msgid ""
+"Use a valid HTTPS service URL without passwords, query parameters or "
+"fragments."
+msgstr "请使用有效的 HTTPS 服务地址，不包含密码、查询参数或片段。"
+
+#. module: blue_ai_client
+#: model_terms:ir.ui.view,arch_db:blue_ai_client.view_res_config_settings_form
+msgid ""
+"Use the current user's cloud connection to read specifications and examples "
+"from the native Wiki."
+msgstr "使用当前用户的云端连接,从原生 Wiki 读取规范和案例."
+
+#. module: blue_ai_client
+#: model:ir.model.fields,help:blue_ai_client.field_blue_ai_connection__agent_name
+#: model:ir.model.fields,help:blue_ai_client.field_res_config_settings__blue_agent_name
+msgid "Use the exact cloud agent name, not the agent ID."
+msgstr "与云端名称完全一致，不填写 Agent ID。"
+
+#. module: blue_ai_client
+#: model:ir.actions.server,name:blue_ai_client.blue_ai_chat_wcs_creation
+#: model:ir.ui.menu,name:blue_ai_client.blue_ai_menu_wcs_creation
+#: model:ir.model.fields.selection,name:blue_ai_client.selection__muk_ai_session__blue_hook_code__wcs_creation
+msgid "WCS creation policies"
+msgstr "WCS生成策略"
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid ""
+"Wiki access was denied. Check user permissions, the contract and the "
+"approved knowledge version. The draft was not changed."
+msgstr "Wiki 读取被拒绝,请检查用户权限,合同和知识批准版本;草稿未修改."
+
+#. module: blue_ai_client
+#. odoo-python
+#: code:addons/blue_ai_client/providers/knowledge.py:0
+msgid "Wiki content or source digest verification failed."
+msgstr "Wiki 完整正文或来源摘要校验失败."
+
+#. module: blue_ai_client
+#: model:muk_ai.agent,description:blue_ai_client.agent_blue_code
+msgid ""
+"Open from the code asset page to generate a draft using cloud business "
+"knowledge and test it locally."
+msgstr "从代码资产页面打开，调用云端业务知识生成草稿并进行本地试算。"
+
+#. module: blue_ai_client
+#: model:muk_ai.agent,name:blue_ai_client.agent_blue_code
+msgid "BlueWMS code assistant"
+msgstr "宝蓝代码助手"

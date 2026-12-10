@@ -15,13 +15,13 @@ class BluePutawayApplication(models.Model):
     move_line_id = fields.Many2one('stock.move.line', check_company=True, ondelete='set null', index=True)
     release_id = fields.Many2one('blue.config.release', required=True, check_company=True, ondelete='restrict')
     location_id = fields.Many2one('stock.location', required=True, check_company=True, ondelete='restrict')
-    quantity = fields.Float('分配数量', required=True)
-    unit = fields.Selection([('loose', '散件（产品单位）'), ('package', '整包/托盘（个）')], default='loose', required=True)
-    package_id = fields.Many2one('stock.package', '包裹/托盘', check_company=True, ondelete='restrict')
-    binding_ids = fields.Many2many('blue.putaway.binding', 'blue_putaway_application_binding_rel', 'application_id', 'binding_id', string='原生规则与版本')
-    reason = fields.Char('选择原因')
-    input_json = fields.Text('输入快照', required=True)
-    output_json = fields.Text('输出快照', required=True)
+    quantity = fields.Float('Assigned quantity', required=True)
+    unit = fields.Selection([('loose', 'Loose goods (product units)'), ('package', 'Full packages / pallets (units)')], default='loose', required=True)
+    package_id = fields.Many2one('stock.package', 'Package / pallet', check_company=True, ondelete='restrict')
+    binding_ids = fields.Many2many('blue.putaway.binding', 'blue_putaway_application_binding_rel', 'application_id', 'binding_id', string='Native rules and versions')
+    reason = fields.Char('Selection reason')
+    input_json = fields.Text('Input snapshot', required=True)
+    output_json = fields.Text('Output snapshot', required=True)
 
     @api.model_create_multi
     def create(self, vals_list):

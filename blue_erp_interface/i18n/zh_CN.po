@@ -1,24 +1,32 @@
-# Translation of Odoo Server.
-# Chinese translation for blue_erp_interface.
-# Reuses BlueWMS19 translations and completes the installed catalog.
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 00:00+0800\n"
-"PO-Revision-Date: 2026-10-23 00:00+0800\n"
-"Last-Translator: BlueWMS\n"
-"Language-Team: Chinese (Simplified)\n"
+"Project-Id-Version: BlueWMS 20.0\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "AI 生成 / 修改"
-msgstr "AI 生成 / 修改"
+#: model:ir.model,name:blue_erp_interface.model_blue_erp_operation
+msgid "Allowed ERP external operations"
+msgstr "ERP 允许的外部操作"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__operation_ids
+msgid "Allowed ERP operations"
+msgstr "允许的 ERP 操作"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__location_dest_id
+msgid "Allowed destination locations"
+msgstr "允许目的位置"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__location_src_id
+msgid "Allowed source locations"
+msgstr "允许来源位置"
 
 #. module: blue_erp_interface
 #: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_connection__app_key
@@ -31,673 +39,985 @@ msgid "App Secret (appSecret)"
 msgstr "App 密钥 (appSecret)"
 
 #. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_connection__auth_mode_0
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid "Archive interfaces with history instead of deleting them."
+msgstr "已有历史的接口请归档保留."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__audit_ids
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid "Audit log"
+msgstr "审计记录"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_delivery__state__unknown
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_event__state__unknown
+msgid "Awaiting review"
+msgstr "待核对"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_connection__auth_mode__bearer
 msgid "Bearer Token"
 msgstr "Bearer 令牌"
 
 #. module: blue_erp_interface
-#: model:ir.model.fields,help:blue_erp_interface.field_blue_erp_interface__inbound_lines_key
-msgid "ERP JSON 对象中用于提供 candidates 的顶层数组字段. 其他单头字段由代码解析."
-msgstr "ERP JSON 对象中用于提供 candidates 的顶层数组字段. 其他单头字段由代码解析."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_event.py:41
-msgid "ERP 事件快照不可修改."
-msgstr "ERP 事件快照不可修改."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_event.py:46
-msgid "ERP 事件须保留追溯."
-msgstr "ERP 事件须保留追溯."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:107
-msgid "ERP 仍有关联单据未结束,请先处理后修改配置."
-msgstr "ERP 仍有关联单据未结束,请先处理后修改配置."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_connection.py:44
-msgid "ERP 仍有关联单据未结束,请先处理后再修改连接."
-msgstr "ERP 仍有关联单据未结束,请先处理后再修改连接."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/stock_picking.py:42
-msgid "ERP 公司及作业类型关联已变化."
-msgstr "ERP 公司及作业类型关联已变化."
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_document__number
-msgid "ERP 单号"
-msgstr "ERP 单号"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_document__external_id
-msgid "ERP 单据 ID"
-msgstr "ERP 单据 ID"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/stock_picking.py:19
-msgid "ERP 单据关联由接口生成."
-msgstr "ERP 单据关联由接口生成."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:153
-msgid "ERP 单据内容已变化,请人工核对后处理."
-msgstr "ERP 单据内容已变化,请人工核对后处理."
-
-#. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.stock_picking_view_form
-msgid "ERP 同步"
-msgstr "ERP 同步"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/stock_picking.py:54
-msgid "ERP 商品及行关联不一致."
-msgstr "ERP 商品及行关联不一致."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:139
-msgid "ERP 报文必须包含配置的明细数组."
-msgstr "ERP 报文必须包含配置的明细数组."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:34
-msgid "ERP 接口、资产公司及合同必须一致."
-msgstr "ERP 接口、资产公司及合同必须一致."
-
-#. module: blue_erp_interface
-#: model:ir.ui.menu,name:blue_erp_interface.menu_erp_root
-msgid "ERP 接口管理"
-msgstr "ERP 接口管理"
-
-#. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "ERP 操作"
-msgstr "ERP 操作"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__inbound_lines_key
-msgid "ERP 明细数组字段"
-msgstr "ERP 明细数组字段"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_connection__base_url
-msgid "ERP 服务地址"
-msgstr "ERP 服务地址"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_connection.py:31
-msgid "ERP 服务地址只能包含 HTTP(S) 协议、主机和端口."
-msgstr "ERP 服务地址只能包含 HTTP(S) 协议、主机和端口."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/stock_picking.py:24
-msgid "ERP 来源关联不能直接修改."
-msgstr "ERP 来源关联不能直接修改."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_document.py:34
-msgid "ERP 来源单据须保留追溯."
-msgstr "ERP 来源单据须保留追溯."
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_stock_move__blue_erp_line_id
-msgid "ERP 行 ID"
-msgstr "ERP 行 ID"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/stock_move.py:21
-msgid "ERP 行关联不能直接修改."
-msgstr "ERP 行关联不能直接修改."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/stock_move.py:16
-msgid "ERP 行关联由接口生成."
-msgstr "ERP 行关联由接口生成."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:58
-msgid "ERP 试算必须是 JSON 数组."
-msgstr "ERP 试算必须是 JSON 数组."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:20
-msgid "ERP 资产只能从接口页面创建."
-msgstr "ERP 资产只能从接口页面创建."
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__external_number
-msgid "ERP 返回单号"
-msgstr "ERP 返回单号"
-
-#. module: blue_erp_interface
-#: model:ir.actions.act_window,name:blue_erp_interface.action_erp_connections
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_list
-msgid "ERP 连接"
-msgstr "ERP 连接"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:61
-msgid "ERP 连接或批准范围已改变."
-msgstr "ERP 连接或批准范围已改变."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:25
-msgid "不能更换 ERP 资产所属接口."
-msgstr "不能更换 ERP 资产所属接口."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_operation.py:42
-msgid "不能更换操作所属接口."
-msgstr "不能更换操作所属接口."
+#: model:ir.module.module,shortdesc:base.module_blue_erp_interface
+msgid "BlueWMS ERP Interfaces"
+msgstr "BlueWMS ERP 接口管理"
 
 #. module: blue_erp_interface
 #: model:ir.actions.act_window,name:blue_erp_interface.action_erp_interfaces
-msgid "业务接口"
+msgid "Business interfaces"
 msgstr "业务接口"
 
 #. module: blue_erp_interface
 #: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "业务范围"
+msgid "Business scope"
 msgstr "业务范围"
 
 #. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_event__event_key
-msgid "事件 ID"
-msgstr "事件 ID"
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__profile_id
+msgid "Code assets"
+msgstr "代码资产"
 
 #. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__reconciliation_note
-msgid "人工核对说明"
-msgstr "人工核对说明"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,help:blue_erp_interface.field_blue_erp_interface__inventory_location_ids
-msgid "仅同步所选内部库位,不自动包含子库位. 同公司同库位只配置一个启用接口."
-msgstr "仅同步所选内部库位,不自动包含子库位. 同公司同库位只配置一个启用接口."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/guard.py:13
-msgid "仅库存管理员可以管理 ERP 接口."
-msgstr "仅库存管理员可以管理 ERP 接口."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_event.py:91
-msgid "仅未生成外部操作的失败事件可重新准备. 已发送操作请逐步核对."
-msgstr "仅未生成外部操作的失败事件可重新准备. 已发送操作请逐步核对."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_connection.py:41
-msgid "仅系统管理员可以修改 ERP 连接."
-msgstr "仅系统管理员可以修改 ERP 连接."
-
-#. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "从正式版本新建草稿"
-msgstr "从正式版本新建草稿"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_event.py:74
-msgid "代码引用了未批准的 ERP 操作."
-msgstr "代码引用了未批准的 ERP 操作."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:73
-msgid "代码引用了未配置的 ERP 操作."
-msgstr "代码引用了未配置的 ERP 操作."
-
-#. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "代码版本"
-msgstr "代码版本"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:47
-msgid "代码资产由接口自动创建."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid "Code assets are created automatically by the interface."
 msgstr "代码资产由接口自动创建."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:84
-msgid "作业类型须与接口类别相符,并配置来源与目的位置."
-msgstr "作业类型须与接口类别相符,并配置来源与目的位置."
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__version_ids
+msgid "Code history"
+msgstr "代码历史"
 
 #. module: blue_erp_interface
 #: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "保存后先试算,人工发布生效. 库存单验证完成后按实际数量反馈;外部操作由同步队列处理."
-msgstr "保存后先试算,人工发布生效. 库存单验证完成后按实际数量反馈;外部操作由同步队列处理."
+msgid "Code versions"
+msgstr "代码版本"
 
 #. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_interface__kind_0
-msgid "入库"
-msgstr "入库"
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_connection__company_id
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__company_id
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_document__company_id
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_event__company_id
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__company_id
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_operation__company_id
+msgid "Company"
+msgstr "公司"
 
 #. module: blue_erp_interface
-#: model:ir.actions.act_window,name:blue_erp_interface.action_erp_documents
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid ""
+"Complete pending synchronization records before changing the interface "
+"configuration."
+msgstr "存在未结束同步记录,请先处理后修改接口配置."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid "Complete the linked ERP documents before changing the configuration."
+msgstr "ERP 仍有关联单据未结束,请先处理后修改配置."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_connection.py:0
+msgid "Complete the linked ERP documents before changing the connection."
+msgstr "ERP 仍有关联单据未结束,请先处理后再修改连接."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_connection.py:0
+msgid "Complete the pending ERP events before changing the connection."
+msgstr "存在未结束 ERP 事件,请先处理后再更改连接."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_document__event_ids
+msgid "Completion feedback"
+msgstr "完成反馈"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "Configure allowed ERP operations first."
+msgstr "请先配置允许调用的 ERP 操作."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:0
+msgid ""
+"Confirm ERP has not processed the request, enter review notes, then requeue."
+msgstr "请先确认 ERP 未处理,填写核对说明后重新排队."
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_delivery_view_form
+msgid ""
+"Confirm that ERP has verified success. This step will not be sent again."
+msgstr "确认已向 ERP 核实成功,本步骤将不再发送."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_delivery__state__failed
+msgid "Confirmed failure"
+msgstr "明确失败"
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_delivery_view_form
+msgid "Confirmed not processed; requeue"
+msgstr "已核实未处理,重新排队"
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_connection_view_form
+msgid "Connection and permissions"
+msgstr "连接与权限"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_connection__name
+msgid "Connection name"
+msgstr "连接名称"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_interface__kind__inventory
+msgid "Count differences"
+msgstr "盘点差异"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__inventory_location_ids
+msgid "Count synchronization locations"
+msgstr "盘点同步库位"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "Create assets from the ERP interface page."
+msgstr "请从 ERP 接口页面创建资产."
+
+#. module: blue_erp_interface
 #: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid "Create draft from published version"
+msgstr "从正式版本新建草稿"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_connection__create_date
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__create_date
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_document__create_date
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_event__create_date
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__create_date
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_operation__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_connection__auth_mode
+msgid "Default dispatch authentication"
+msgstr "默认下发认证"
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid ""
+"Describe ERP payload fields, document creation, partial completion feedback "
+"and success criteria"
+msgstr "说明 ERP 报文字段、单据生成方式、部分完成反馈及成功判断规则"
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_delivery_view_form
+msgid "Dispatch payload"
+msgstr "发送报文"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__sent_at
+msgid "Dispatched on"
+msgstr "发送时间"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_delivery__state__sending
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_event__state__sending
+msgid "Dispatching"
+msgstr "发送中"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "ERP assets can only be created from the interface page."
+msgstr "ERP 资产只能从接口页面创建."
+
+#. module: blue_erp_interface
+#: model:ir.model,name:blue_erp_interface.model_blue_erp_interface
+msgid "ERP business interfaces"
+msgstr "ERP 业务接口"
+
+#. module: blue_erp_interface
+#: model:ir.actions.act_window,name:blue_erp_interface.action_erp_connections
+#: model:ir.model,name:blue_erp_interface.model_blue_erp_connection
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__connection_id
 #: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_list
-msgid "关联单据"
-msgstr "关联单据"
+msgid "ERP connections"
+msgstr "ERP 连接"
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:91
-msgid "内部位置须属于作业仓库."
-msgstr "内部位置须属于作业仓库."
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_document__external_id
+msgid "ERP document ID"
+msgstr "ERP 单据 ID"
 
 #. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_interface__kind_0
-msgid "内部调拨"
-msgstr "内部调拨"
+#. odoo-python
+#: code:addons/blue_erp_interface/models/stock_picking.py:0
+msgid "ERP document links are generated by the interface."
+msgstr "ERP 单据关联由接口生成."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_document__number
+msgid "ERP document number"
+msgstr "ERP 单号"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_event.py:0
+msgid "ERP event snapshots cannot be modified."
+msgstr "ERP 事件快照不可修改."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_event.py:0
+msgid "ERP events must be retained for traceability."
+msgstr "ERP 事件须保留追溯."
+
+#. module: blue_erp_interface
+#: model:ir.model,name:blue_erp_interface.model_blue_erp_delivery
+msgid "ERP external operation records"
+msgstr "ERP 外部操作记录"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_config_profile__erp_interface_id
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_scene_template__hook_code__erp_mapping
+#: model:ir.ui.menu,name:blue_erp_interface.menu_erp_root
+msgid "ERP interfaces"
+msgstr "ERP 接口"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_stock_move__blue_erp_line_id
+msgid "ERP line ID"
+msgstr "ERP 行 ID"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__inbound_lines_key
+msgid "ERP line array field"
+msgstr "ERP 明细数组字段"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/stock_move.py:0
+msgid "ERP line links are generated by the interface."
+msgstr "ERP 行关联由接口生成."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/stock_move.py:0
+msgid "ERP line links cannot be modified directly."
+msgstr "ERP 行关联不能直接修改."
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid "ERP operations"
+msgstr "ERP 操作"
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_delivery_view_form
+msgid "ERP processing confirmed successful"
+msgstr "已核实 ERP 处理成功"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__external_number
+msgid "ERP response document number"
+msgstr "ERP 返回单号"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_connection__base_url
+msgid "ERP service URL"
+msgstr "ERP 服务地址"
+
+#. module: blue_erp_interface
+#: model:ir.model,name:blue_erp_interface.model_blue_erp_document
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_event__document_id
+#: model:ir.model.fields,field_description:blue_erp_interface.field_stock_picking__blue_erp_document_id
+msgid "ERP source documents"
+msgstr "ERP 来源单据"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_document.py:0
+msgid "ERP source documents must be retained for traceability."
+msgstr "ERP 来源单据须保留追溯."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/stock_picking.py:0
+msgid "ERP source links cannot be modified directly."
+msgstr "ERP 来源关联不能直接修改."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_stock_move__blue_erp_lot_id
+msgid "ERP specified lot"
+msgstr "ERP 指定批次"
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.stock_picking_view_form
+msgid "ERP synchronization"
+msgstr "ERP 同步"
+
+#. module: blue_erp_interface
+#: model:ir.model,name:blue_erp_interface.model_blue_erp_event
+msgid "ERP synchronization events"
+msgstr "ERP 同步事件"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_stock_picking__blue_erp_event_ids
+msgid "ERP synchronization records"
+msgstr "ERP 同步记录"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "ERP test cases must be a JSON array."
+msgstr "ERP 试算必须是 JSON 数组."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_extension_contract.py:0
+msgid "ERP test failed: %s"
+msgstr "ERP 试算失败: %s"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "ERP test result mismatch: %s"
+msgstr "ERP 试算结果不符: %s"
+
+#. module: blue_erp_interface
+#: model:ir.actions.server,name:blue_erp_interface.cron_erp_dispatch_ir_actions_server
+msgid "ERP: Persistent completion event dispatch"
+msgstr "ERP: 完成事件持久发送"
+
+#. module: blue_erp_interface
+#: model:ir.model.constraint,message:blue_erp_interface.constraint_blue_config_profile_unique_erp_interface
+msgid "Each ERP interface maintains only one code asset."
+msgstr "每个 ERP 接口仅维护一份代码资产."
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid "Editable code"
+msgstr "可编辑代码"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__code
+msgid "Editable policy code"
+msgstr "可编辑策略代码"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid ""
+"Enable the connection and interface, then validate and publish the interface"
+" code first."
+msgstr "请先启用连接及接口,并验证发布接口代码."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:0
+msgid ""
+"Enter review notes confirming that ERP processed this operation awaiting "
+"review."
+msgstr "请先填写核对说明,确认 ERP 已处理此待核对操作."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_event__event_key
+msgid "Event ID"
+msgstr "事件 ID"
+
+#. module: blue_erp_interface
+#: model:ir.model.constraint,message:blue_erp_interface.constraint_blue_erp_event_unique_event
+msgid "Event IDs must be unique."
+msgstr "事件 ID 必须唯一."
 
 #. module: blue_erp_interface
 #: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__body
-msgid "准确发送报文"
+msgid "Exact dispatch payload"
 msgstr "准确发送报文"
 
 #. module: blue_erp_interface
 #: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_event__input_snapshot
-msgid "准确输入快照"
+msgid "Exact input snapshot"
 msgstr "准确输入快照"
 
 #. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_interface__kind_0
-msgid "出库"
-msgstr "出库"
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_event__delivery_ids
+msgid "External operation records"
+msgstr "外部操作记录"
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:92
-msgid "历史版本的接口配置不同,请先核对."
-msgstr "历史版本的接口配置不同,请先核对."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:0
+msgid "External operation records must be retained."
+msgstr "外部操作记录须保留."
 
 #. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "发布历史"
-msgstr "发布历史"
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:0
+msgid "External operation request snapshots cannot be modified."
+msgstr "外部操作的请求快照不可修改."
 
 #. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "发布后新单据使用本版代码,已有单据和事件保持原版本."
-msgstr "发布后新单据使用本版代码,已有单据和事件保持原版本."
-
-#. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "发布生效"
-msgstr "发布生效"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_delivery__state_0
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_event__state_0
-msgid "发送中"
-msgstr "发送中"
-
-#. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_delivery_view_form
-msgid "发送报文"
-msgstr "发送报文"
-
-#. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "可编辑代码"
-msgstr "可编辑代码"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:99
-msgid "同一库位只能启用一个盘点同步接口."
-msgstr "同一库位只能启用一个盘点同步接口."
-
-#. module: blue_erp_interface
-#: model:ir.actions.act_window,name:blue_erp_interface.action_erp_events
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+#: model:ir.actions.act_window,name:blue_erp_interface.action_erp_deliveries
 #: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_list
-msgid "同步记录"
-msgstr "同步记录"
+msgid "External operations"
+msgstr "外部操作"
 
 #. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "回滚上一版"
-msgstr "回滚上一版"
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_event__state__failed
+msgid "Failed"
+msgstr "失败"
 
 #. module: blue_erp_interface
 #: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__path
-msgid "固定请求路径"
+msgid "Fixed request path"
 msgstr "固定请求路径"
 
 #. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid "Generate / Edit with AI"
+msgstr "AI 生成 / 修改"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__headers
+msgid "Header credential reference"
+msgstr "请求头凭据引用"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_connection__auth_mode__none
+msgid "Headers specified by code"
+msgstr "由代码指定请求头"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_interface__kind__incoming
+msgid "Inbound"
+msgstr "入库"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__kind
+msgid "Interface category"
+msgstr "接口类别"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid ""
+"Interface locations must be active and belong to the interface company or be"
+" shared."
+msgstr "接口位置必须有效且属于接口公司或共享位置."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__name
+msgid "Interface name"
+msgstr "接口名称"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid "Internal locations must belong to the operation warehouse."
+msgstr "内部位置须属于作业仓库."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_interface__kind__internal
+msgid "Internal transfer"
+msgstr "内部调拨"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_extension_contract.py:0
+msgid "Invalid ERP code: %s"
+msgstr "ERP 代码无效: %s"
+
+#. module: blue_erp_interface
+#: model:ir.actions.act_window,name:blue_erp_interface.action_erp_documents
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__document_ids
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_list
+msgid "Linked documents"
+msgstr "关联单据"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_document.py:0
+msgid ""
+"Location code is unknown, duplicated or outside the interface's allowed "
+"scope: %s"
+msgstr "库位编码未知、重复或超出接口允许范围: %s"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/guard.py:0
+msgid "Manage records through the ERP interface business workflow."
+msgstr "请通过 ERP 接口业务流程操作记录."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__reconciliation_note
+msgid "Manual review notes"
+msgstr "人工核对说明"
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid ""
+"New documents use this code after publication. Existing documents and events"
+" retain their original version."
+msgstr "发布后新单据使用本版代码,已有单据和事件保持原版本."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_document__normalized
+msgid "Normalized source document"
+msgstr "标准化原始单据"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_event.py:0
+msgid ""
+"Only failed events without external operations can be prepared again. Review"
+" dispatched operations step by step."
+msgstr "仅未生成外部操作的失败事件可重新准备. 已发送操作请逐步核对."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/guard.py:0
+msgid "Only inventory managers can manage ERP interfaces."
+msgstr "仅库存管理员可以管理 ERP 接口."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid ""
+"Only one inventory synchronization interface can be active per location."
+msgstr "同一库位只能启用一个盘点同步接口."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_connection.py:0
+msgid "Only system administrators can change ERP connections."
+msgstr "仅系统管理员可以修改 ERP 连接."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__operation
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_operation__code
+msgid "Operation code"
+msgstr "操作代码"
+
+#. module: blue_erp_interface
+#: model:ir.model.constraint,message:blue_erp_interface.constraint_blue_erp_operation_unique_code
+msgid "Operation codes must be unique within an interface."
+msgstr "同一接口的操作代码必须唯一."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_operation.py:0
+msgid ""
+"Operation codes must use lowercase letters and underscores. Paths must be "
+"relative to this service."
+msgstr "操作代码使用小写字母和下划线,路径须为本服务内的相对路径."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__history
+msgid "Operation history"
+msgstr "操作历史"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_operation__name
+msgid "Operation name"
+msgstr "操作名称"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_interface__kind__outgoing
+msgid "Outbound"
+msgstr "出库"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_delivery__state__pending
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_event__state__queued
+msgid "Pending dispatch"
+msgstr "待发送"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_document__release_id
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_event__release_id
+msgid "Pinned code version"
+msgstr "固定代码版本"
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_event_view_form
+msgid "Prepare again"
+msgstr "重新准备"
+
+#. module: blue_erp_interface
 #: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_delivery_view_form
-msgid "处理历史"
+msgid "Processing history"
 msgstr "处理历史"
 
 #. module: blue_erp_interface
 #: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__result
 #: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_event__result
-msgid "处理结果"
+msgid "Processing result"
 msgstr "处理结果"
 
 #. module: blue_erp_interface
-#: model:ir.actions.act_window,name:blue_erp_interface.action_erp_deliveries
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_list
-msgid "外部操作"
-msgstr "外部操作"
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "Provide 3 to 20 exact test cases."
+msgstr "请提供 3 至 20 个准确试算."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:41
-msgid "外部操作的请求快照不可修改."
-msgstr "外部操作的请求快照不可修改."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid "Provide a valid line array field."
+msgstr "请提供有效的明细数组字段."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:48
-msgid "外部操作记录须保留."
-msgstr "外部操作记录须保留."
-
-#. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_event__state_0
-msgid "失败"
-msgstr "失败"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_connection.py:47
-msgid "存在未结束 ERP 事件,请先处理后再更改连接."
-msgstr "存在未结束 ERP 事件,请先处理后再更改连接."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:109
-msgid "存在未结束同步记录,请先处理后修改接口配置."
-msgstr "存在未结束同步记录,请先处理后修改接口配置."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/stock_picking.py:48
-msgid "实际作业位置超出 ERP 接口批准范围."
-msgstr "实际作业位置超出 ERP 接口批准范围."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/stock_picking.py:56
-msgid "实际批次与 ERP 指定批次不一致."
-msgstr "实际批次与 ERP 指定批次不一致."
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__release_ids
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid "Publication history"
+msgstr "发布历史"
 
 #. module: blue_erp_interface
 #: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "审计记录"
-msgstr "审计记录"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:70
-msgid "已有历史的接口请归档保留."
-msgstr "已有历史的接口请归档保留."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:65
-msgid "已有发布历史,请新建接口以更改公司或类别."
-msgstr "已有发布历史,请新建接口以更改公司或类别."
-
-#. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_delivery_view_form
-msgid "已核实 ERP 处理成功"
-msgstr "已核实 ERP 处理成功"
-
-#. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_delivery_view_form
-msgid "已核实未处理,重新排队"
-msgstr "已核实未处理,重新排队"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_connection.py:35
-msgid "建单执行用户必须有效,具有本公司权限及库存权限."
-msgstr "建单执行用户必须有效,具有本公司权限及库存权限."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_document.py:55
-msgid "往来单位编码不存在或不唯一."
-msgstr "往来单位编码不存在或不唯一."
-
-#. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_delivery__state_0
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_event__state_0
-msgid "待发送"
-msgstr "待发送"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_delivery__state_0
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_event__state_0
-msgid "待核对"
-msgstr "待核对"
-
-#. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "恢复上一正式版本,不撤销已完成的库存或 ERP 操作."
-msgstr "恢复上一正式版本,不撤销已完成的库存或 ERP 操作."
-
-#. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_delivery__state_0
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_event__state_0
-msgid "成功"
-msgstr "成功"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_document.py:67
-msgid "批次不存在或不唯一."
-msgstr "批次不存在或不唯一."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:59
-msgid "接口代码资产不能直接更换."
-msgstr "接口代码资产不能直接更换."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:87
-msgid "接口位置必须有效且属于接口公司或共享位置."
-msgstr "接口位置必须有效且属于接口公司或共享位置."
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__name
-msgid "接口名称"
-msgstr "接口名称"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__kind
-msgid "接口类别"
-msgstr "接口类别"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_event.py:69
-msgid "接口连接或业务范围已变化,事件尚未发送."
-msgstr "接口连接或业务范围已变化,事件尚未发送."
+msgid "Publish changes"
+msgstr "发布生效"
 
 #. module: blue_erp_interface
 #: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__inbound_token
-msgid "接收凭据"
+msgid "Receiving credentials"
 msgstr "接收凭据"
 
 #. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__operation
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_operation__code
-msgid "操作代码"
-msgstr "操作代码"
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_connection__service_user_id
+msgid "Receiving document creation user"
+msgstr "接收建单执行用户"
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_operation.py:31
-msgid "操作代码使用小写字母和下划线,路径须为本服务内的相对路径."
-msgstr "操作代码使用小写字母和下划线,路径须为本服务内的相对路径."
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__history
-msgid "操作历史"
-msgstr "操作历史"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_operation__name
-msgid "操作名称"
-msgstr "操作名称"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_delivery__state_0
-msgid "明确失败"
-msgstr "明确失败"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_document.py:30
-msgid "来源单据及固定版本不可修改."
-msgstr "来源单据及固定版本不可修改."
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_document__normalized
-msgid "标准化原始单据"
-msgstr "标准化原始单据"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__sequence
-msgid "步骤"
-msgstr "步骤"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_connection__auth_mode_0
-msgid "由代码指定请求头"
-msgstr "由代码指定请求头"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__inventory_location_ids
-msgid "盘点同步库位"
-msgstr "盘点同步库位"
-
-#. module: blue_erp_interface
-#: model:ir.model.fields.selection,name:blue_erp_interface.selection_blue_erp_interface__kind_0
-msgid "盘点差异"
-msgstr "盘点差异"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:136
-msgid "盘点接口只发送 WMS 已确认的差异."
-msgstr "盘点接口只发送 WMS 已确认的差异."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:95
-msgid "盘点接口请选择当前公司的内部库位."
-msgstr "盘点接口请选择当前公司的内部库位."
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_operation__path
+msgid "Request path"
+msgstr "请求路径"
 
 #. module: blue_erp_interface
 #: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_delivery_view_form
-msgid "确认 ERP 未处理此请求后重新排队,保留相同幂等键."
+msgid ""
+"Requeue only after confirming that ERP has not processed this request. "
+"Retain the same idempotency key."
 msgstr "确认 ERP 未处理此请求后重新排队,保留相同幂等键."
 
 #. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_delivery_view_form
-msgid "确认已向 ERP 核实成功,本步骤将不再发送."
-msgstr "确认已向 ERP 核实成功,本步骤将不再发送."
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid "Requirements"
+msgstr "需求"
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/stock_picking.py:61
-msgid "累计完成数量超过 ERP 计划量."
-msgstr "累计完成数量超过 ERP 计划量."
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__requirements
+msgid "Requirements description"
+msgstr "需求说明"
 
 #. module: blue_erp_interface
 #: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "试算"
+msgid ""
+"Restore the previous published version without reversing completed stock or "
+"ERP operations."
+msgstr "恢复上一正式版本,不撤销已完成的库存或 ERP 操作."
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid "Roll back to previous version"
+msgstr "回滚上一版"
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid ""
+"Select internal locations in the current company for the count interface."
+msgstr "盘点接口请选择当前公司的内部库位."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_document.py:0
+msgid "Source documents and pinned versions cannot be modified."
+msgstr "来源单据及固定版本不可修改."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__sequence
+msgid "Step"
+msgstr "步骤"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_delivery__state__done
+#: model:ir.model.fields.selection,name:blue_erp_interface.selection__blue_erp_event__state__done
+msgid "Successful"
+msgstr "成功"
+
+#. module: blue_erp_interface
+#: model:ir.actions.act_window,name:blue_erp_interface.action_erp_events
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__event_ids
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_list
+msgid "Synchronization records"
+msgstr "同步记录"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,help:blue_erp_interface.field_blue_erp_interface__inventory_location_ids
+msgid ""
+"Synchronize only the selected internal locations, excluding child locations."
+" Only one active interface is allowed per company and location."
+msgstr "仅同步所选内部库位,不自动包含子库位. 同公司同库位只配置一个启用接口."
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid "Test"
 msgstr "试算"
 
 #. module: blue_erp_interface
 #: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "试算与验证"
+msgid ""
+"Test after saving, then publish manually. Report actual quantities after "
+"stock validation. The synchronization queue handles external operations."
+msgstr "保存后先试算,人工发布生效. 库存单验证完成后按实际数量反馈;外部操作由同步队列处理."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__tests
+msgid "Test case JSON"
+msgstr "试算样例 JSON"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__test_result
+msgid "Test result"
+msgstr "试算结果"
+
+#. module: blue_erp_interface
+#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
+msgid "Testing and validation"
 msgstr "试算与验证"
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:67
-msgid "试算类别须与当前 ERP 接口一致."
-msgstr "试算类别须与当前 ERP 接口一致."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:65
-msgid "试算需要 name、input、expected_result."
-msgstr "试算需要 name、input、expected_result."
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:77
-msgid "试算须覆盖接收或盘点、完成及响应的适用阶段."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid ""
+"Tests must cover the applicable receiving or counting, completion and "
+"response stages."
 msgstr "试算须覆盖接收或盘点、完成及响应的适用阶段."
 
 #. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "说明 ERP 报文字段、单据生成方式、部分完成反馈及成功判断规则"
-msgstr "说明 ERP 报文字段、单据生成方式、部分完成反馈及成功判断规则"
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "Tests require name, input and expected_result."
+msgstr "试算需要 name、input、expected_result."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:32
-msgid "请从 ERP 接口页面创建资产."
-msgstr "请从 ERP 接口页面创建资产."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/stock_picking.py:0
+msgid "The ERP company or operation type link has changed."
+msgstr "ERP 公司及作业类型关联已变化."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:123
-msgid "请先启用连接及接口,并验证发布接口代码."
-msgstr "请先启用连接及接口,并验证发布接口代码."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:0
+msgid "The ERP connection or approved scope has changed."
+msgstr "ERP 连接或批准范围已改变."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:83
-msgid "请先填写核对说明,确认 ERP 已处理此待核对操作."
-msgstr "请先填写核对说明,确认 ERP 已处理此待核对操作."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid ""
+"The ERP document content has changed. Review it manually before continuing."
+msgstr "ERP 单据内容已变化,请人工核对后处理."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:91
-msgid "请先确认 ERP 未处理,填写核对说明后重新排队."
-msgstr "请先确认 ERP 未处理,填写核对说明后重新排队."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "The ERP interface, asset company and contract must match."
+msgstr "ERP 接口、资产公司及合同必须一致."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:85
-msgid "请先配置允许调用的 ERP 操作."
-msgstr "请先配置允许调用的 ERP 操作."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid "The ERP payload must contain the configured line array."
+msgstr "ERP 报文必须包含配置的明细数组."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_config_profile.py:60
-msgid "请提供 3 至 20 个准确试算."
-msgstr "请提供 3 至 20 个准确试算."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/stock_picking.py:0
+msgid "The ERP product and line links do not match."
+msgstr "ERP 商品及行关联不一致."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:80
-msgid "请提供有效的明细数组字段."
-msgstr "请提供有效的明细数组字段."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_connection.py:0
+msgid "The ERP service URL may contain only an HTTP(S) scheme, host and port."
+msgstr "ERP 服务地址只能包含 HTTP(S) 协议、主机和端口."
 
 #. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_delivery__headers
-msgid "请求头凭据引用"
-msgstr "请求头凭据引用"
+#: model:ir.model.constraint,message:blue_erp_interface.constraint_blue_erp_document_unique_source
+msgid "The ERP source document already exists."
+msgstr "ERP 来源单据已存在."
 
 #. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_operation__path
-msgid "请求路径"
-msgstr "请求路径"
+#. odoo-python
+#: code:addons/blue_erp_interface/models/stock_picking.py:0
+msgid "The actual lot does not match the lot specified by ERP."
+msgstr "实际批次与 ERP 指定批次不一致."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/guard.py:8
-msgid "请通过 ERP 接口业务流程操作记录."
-msgstr "请通过 ERP 接口业务流程操作记录."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/stock_picking.py:0
+msgid ""
+"The actual operation location is outside the ERP interface's approved scope."
+msgstr "实际作业位置超出 ERP 接口批准范围."
 
 #. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:43
-msgid "请通过 ERP 核对按钮操作发送状态."
-msgstr "请通过 ERP 核对按钮操作发送状态."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_event.py:0
+msgid "The code references an unapproved ERP operation."
+msgstr "代码引用了未批准的 ERP 操作."
 
 #. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_connection_view_form
-msgid "连接与权限"
-msgstr "连接与权限"
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "The code references an unconfigured ERP operation."
+msgstr "代码引用了未配置的 ERP 操作."
 
 #. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_connection__name
-msgid "连接名称"
-msgstr "连接名称"
-
-#. module: blue_erp_interface
-#: code:addons/blue_erp_interface/models/blue_erp_interface.py:125
-msgid "连接或接口配置已变化,请重新验证并发布代码."
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid ""
+"The connection or interface configuration has changed. Validate and publish "
+"the code again."
 msgstr "连接或接口配置已变化,请重新验证并发布代码."
 
 #. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_event_view_form
-msgid "重新准备"
-msgstr "重新准备"
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid "The count interface only sends differences confirmed by WMS."
+msgstr "盘点接口只发送 WMS 已确认的差异."
 
 #. module: blue_erp_interface
-#: model_terms:ir.ui.view,arch_db:blue_erp_interface.blue_erp_interface_view_form
-msgid "需求"
-msgstr "需求"
+#. odoo-python
+#: code:addons/blue_erp_interface/models/stock_picking.py:0
+msgid "The cumulative completed quantity exceeds the ERP planned quantity."
+msgstr "累计完成数量超过 ERP 计划量."
 
 #. module: blue_erp_interface
-#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_connection__auth_mode
-msgid "默认下发认证"
-msgstr "默认下发认证"
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_connection.py:0
+msgid ""
+"The document creation user must be active and have access to this company "
+"and inventory operations."
+msgstr "建单执行用户必须有效,具有本公司权限及库存权限."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "The historical interface configuration differs. Review it first."
+msgstr "历史版本的接口配置不同,请先核对."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid "The interface code asset cannot be replaced directly."
+msgstr "接口代码资产不能直接更换."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_event.py:0
+msgid ""
+"The interface connection or business scope has changed. The event has not "
+"been dispatched."
+msgstr "接口连接或业务范围已变化,事件尚未发送."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "The interface of an ERP asset cannot be changed."
+msgstr "不能更换 ERP 资产所属接口."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_operation.py:0
+msgid "The interface of an operation cannot be changed."
+msgstr "不能更换操作所属接口."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_document.py:0
+msgid "The lot does not exist or is not unique."
+msgstr "批次不存在或不唯一."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid ""
+"The operation type must match the interface category and have source and "
+"destination locations configured."
+msgstr "作业类型须与接口类别相符,并配置来源与目的位置."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_document.py:0
+msgid "The partner code does not exist or is not unique."
+msgstr "往来单位编码不存在或不唯一."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_document.py:0
+msgid ""
+"The product is missing, not unique or has a unit different from its stock "
+"unit: %s"
+msgstr "物料不存在、不唯一或单位与库存单位不符: %s"
+
+#. module: blue_erp_interface
+#: model:ir.model.constraint,message:blue_erp_interface.constraint_blue_erp_delivery_unique_step
+msgid "The same event step cannot be repeated."
+msgstr "同一事件步骤不能重复."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_config_profile.py:0
+msgid "The test category must match the current ERP interface."
+msgstr "试算类别须与当前 ERP 接口一致."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,help:blue_erp_interface.field_blue_erp_interface__inbound_lines_key
+msgid ""
+"The top-level array field providing candidates in the ERP JSON object. Code "
+"parses the other document header fields."
+msgstr "ERP JSON 对象中用于提供 candidates 的顶层数组字段. 其他单头字段由代码解析."
+
+#. module: blue_erp_interface
+#: model:ir.model.constraint,message:blue_erp_interface.constraint_blue_erp_event_unique_source
+msgid "This completion event is already queued."
+msgstr "此完成事件已经入队."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_interface.py:0
+msgid ""
+"This interface has publication history. Create a new interface to change the"
+" company or category."
+msgstr "已有发布历史,请新建接口以更改公司或类别."
+
+#. module: blue_erp_interface
+#. odoo-python
+#: code:addons/blue_erp_interface/models/blue_erp_delivery.py:0
+msgid "Use ERP review buttons to change dispatch status."
+msgstr "请通过 ERP 核对按钮操作发送状态."
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_document__picking_ids
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_event__picking_id
+msgid "WMS document"
+msgstr "WMS 单据"
+
+#. module: blue_erp_interface
+#: model:ir.model.fields,field_description:blue_erp_interface.field_blue_erp_interface__picking_type_id
+msgid "WMS operation type"
+msgstr "WMS 作业类型"

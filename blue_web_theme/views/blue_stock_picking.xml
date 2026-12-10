@@ -12,7 +12,7 @@
                 <attribute name="groups">stock.group_stock_manager</attribute>
             </xpath>
             <xpath expr="//button[@name='action_cancel']" position="attributes">
-                <attribute name="confirm">确认取消？</attribute>
+                <attribute name="confirm">Confirm cancellation?</attribute>
             </xpath>
         </field>
     </record>

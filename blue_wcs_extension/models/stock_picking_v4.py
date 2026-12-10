@@ -12,7 +12,7 @@ from .creation_v4 import BASIC_V4_CODE
 class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
-    blue_wcs_decision_snapshot = fields.Json('WCS逐行决策', readonly=True, copy=False)
+    blue_wcs_decision_snapshot = fields.Json('WCS line-by-line decisions', readonly=True, copy=False)
 
     def write(self, vals):
         if 'blue_wcs_decision_snapshot' in vals and self.env.context.get('blue_wcs_token') is not WCS_TOKEN:
@@ -104,13 +104,13 @@ class StockPicking(models.Model):
             if line.company_id != self.company_id:
                 raise UserError(self.env._('WCS goods must belong to the operation company.'))
             if line.state != 'assigned':
-                return '等待库存明细分配'
+                return self.env._('Waiting for stock line assignment')
             if not line.product_id.is_storable:
                 raise UserError(self.env._('Every WCS product must be inventory tracked.'))
             if (self.picking_type_id.code == 'incoming' or decision['quantity_basis'] == 'confirmed') and not line.picked:
-                return '等待实际数量确认'
+                return self.env._('Waiting for actual quantity confirmation')
             if line.product_id.tracking and not line.lot_id:
-                return '等待批次确认'
+                return self.env._('Waiting for lot confirmation')
             if line.location_id._blue_stock_blocking_location() or line.location_dest_id._blue_stock_blocking_location(receiving=True):
                 raise UserError(self.env._('WCS cannot use blocked locations.'))
         carrier = self._wcs_carrier(lines)
@@ -124,7 +124,7 @@ class StockPicking(models.Model):
             if set(siblings.ids) != set(lines.ids):
                 if not self._wcs_strategy(profile):
                     raise UserError(self.env._('One carrier contains several product lines. Use an AI container grouping policy or separate the physical carriers before line-by-line creation.'))
-                return '等待同载具全部有效货物纳入计划, 不能随载具移动未计划货物'
+                return self.env._('Waiting for all valid goods on the carrier to be planned. Unplanned goods cannot move with the carrier.')
             if any(line.uom_id.compare(decisions[line.id]['quantity'], line.quantity) != 0 for line in lines):
                 raise UserError(self.env._('Plan the complete carrier quantities; do not split a physical carrier.'))
         dimensions = defaultdict(float)
@@ -226,7 +226,7 @@ class StockPicking(models.Model):
                 continue
             decision = decisions[line.id]
             if decision['action'] != 'create' or line.uom_id.compare(decision['quantity'], 0) <= 0:
-                output.append({'unit': 'line:%s' % line.id, 'line_decisions': [decision], 'waiting': decision['reason'] if decision['action'] != 'create' else '数量已由WCS计划覆盖', 'excluded': decision['action'] == 'exclude'})
+                output.append({'unit': 'line:%s' % line.id, 'line_decisions': [decision], 'waiting': decision['reason'] if decision['action'] != 'create' else self.env._('Quantity already covered by WCS plans'), 'excluded': decision['action'] == 'exclude'})
             else:
                 groups[decision['group_key']] |= line
         for key, lines in sorted(groups.items()):
@@ -237,7 +237,7 @@ class StockPicking(models.Model):
                 task_input = self._wcs4_task_input(lines, decisions, payload)
                 tasks = self._wcs4_run(task_input, profile)
                 row.update(tasks=self._wcs4_steps(tasks, lines), input=task_input,
-                           waiting='' if tasks else '创建条件尚未满足')
+                           waiting='' if tasks else self.env._('Creation conditions are not yet met'))
             output.append(row)
         return output
 
@@ -288,7 +288,7 @@ class StockPicking(models.Model):
         self.with_context(blue_wcs_token=WCS_TOKEN).write({'blue_wcs_decision_snapshot': {
             'release_id': self.blue_wcs_release_id.id or False,
             'lines': {str(item['line_id']): {'decision': item, 'fingerprint': self._wcs4_fingerprint(self.env['stock.move.line'].browse(item['line_id']))} for item in decisions}}})
-        return {'type': 'ir.actions.act_window', 'name': self.env._('WCS任务'), 'res_model': 'wcs.request',
+        return {'type': 'ir.actions.act_window', 'name': self.env._('WCS tasks'), 'res_model': 'wcs.request',
                 'view_mode': 'kanban,list,form', 'domain': [('picking_id', '=', self.id)]}
 
     def _wcs4_excluded_lines(self):
@@ -313,7 +313,7 @@ class StockPicking(models.Model):
             and self._wcs4_scope_contains(route.destination_id, destination)
             and (route.mode == 'single' or route.second_equipment_id == operation.wcs_secondary_equipment_id))
         if not routes:
-            raise UserError(self.env._('旧/1配置没有符合当前人工设备、模式和库存位置的线路. 请人工选择匹配设置或新建/4配置试算后改绑.'))
+            raise UserError(self.env._('No legacy /1 route matches the selected device, mode and stock locations. Select matching settings or test a new /4 configuration before rebinding.'))
         candidates = [{'route_id': route.id, 'priority': route.sequence, 'mode': route.mode} for route in routes]
         selected = self.env['blue.extension.contract']._run(code, {'request': request, 'candidates': candidates}, 'wcs_creation/1')
         if not selected:

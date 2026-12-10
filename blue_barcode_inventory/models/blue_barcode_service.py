@@ -16,9 +16,9 @@ class BlueBarcodeService(models.AbstractModel):
         inventory.ensure_one()
         inventory._counter()
         if inventory.company_id != self.env.company:
-            raise AccessError(self.env._('请切换至盘库单所属公司.'))
+            raise AccessError(self.env._("Switch to the count document's company."))
         if inventory.state != 'in_progress':
-            raise UserError(self.env._('请先开始盘库单. 已完成或取消的单据不能扫码.'))
+            raise UserError(self.env._('Start the count first. Completed or cancelled documents cannot be scanned.'))
         return inventory, self.env['stock.picking']
 
     @api.model
@@ -52,4 +52,4 @@ class BlueBarcodeService(models.AbstractModel):
             domain &= fields.Domain('name', 'ilike', term)
         inventories = self.env['stock.inventory'].search(domain, offset=offset, limit=51)
         return {'items': [{'id': i.id, 'kind': 'inventory', 'name': i.name} for i in inventories[:50]],
-                'more': len(inventories) > 50, 'message': self.env._('先建立并开始盘库单,再选择单据扫描.')}
+                'more': len(inventories) > 50, 'message': self.env._('Create and start an inventory count, then select it for scanning.')}

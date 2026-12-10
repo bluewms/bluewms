@@ -10,13 +10,13 @@ from odoo.exceptions import AccessError
 
 def _check_policy_permission(env, values):
     if 'allow_negative_stock' in values and not env.user.has_group('stock.group_stock_manager'):
-        raise AccessError(env._('仅库存管理员可以修改负库存例外配置.'))
+        raise AccessError(env._('Only inventory managers can change negative-stock exceptions.'))
 
 
 class ProductCategory(models.Model):
     _inherit = 'product.category'
 
-    allow_negative_stock = fields.Boolean('允许负库存', help='允许此类别直接关联的库存产品出现负库存，不自动继承到子类别。')
+    allow_negative_stock = fields.Boolean('Allow negative stock', help='Allow negative stock for storable products directly in this category. Child categories do not inherit this setting.')
 
     @api.model_create_multi
     def create(self, values_list):
@@ -33,7 +33,7 @@ class ProductCategory(models.Model):
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
 
-    allow_negative_stock = fields.Boolean('允许负库存', help='默认禁止库存产品在内部／中转位置出现负库存。只有明确允许的产品、类别或位置可以例外。')
+    allow_negative_stock = fields.Boolean('Allow negative stock', help='Negative stock is blocked by default for storable products in internal and transit locations. Only explicitly permitted products, categories or locations are exceptions.')
 
     @api.model_create_multi
     def create(self, values_list):

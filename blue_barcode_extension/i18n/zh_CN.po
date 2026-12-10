@@ -1,0 +1,144 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: BlueWMS 20.0\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: blue_barcode_extension
+#: model:ir.model.fields,field_description:blue_barcode_extension.field_stock_picking_type__blue_barcode_profile_id
+#: model_terms:ir.ui.view,arch_db:blue_barcode_extension.view_picking_type_form
+msgid "AI barcode configuration"
+msgstr "AI 扫描配置"
+
+#. module: blue_barcode_extension
+#: model:ir.model,name:blue_barcode_extension.model_blue_barcode_session
+msgid "Barcode operation session"
+msgstr "条码作业会话"
+
+#. module: blue_barcode_extension
+#: model:ir.model.fields.selection,name:blue_barcode_extension.selection__blue_scene_template__hook_code__barcode_policy
+msgid "Barcode policies"
+msgstr "条码扫描策略"
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/blue_config_profile.py:0
+msgid "Barcode policies must use barcode_policy/1."
+msgstr "条码策略必须使用 barcode_policy/1."
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/blue_extension_contract.py:0
+msgid "Barcode policy execution failed: %s"
+msgstr "条码规则执行失败: %s"
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/stock_picking_type.py:0
+msgid "Barcode: %s"
+msgstr "条码: %s"
+
+#. module: blue_barcode_extension
+#: model:ir.module.module,shortdesc:base.module_blue_barcode_extension
+msgid "BlueWMS AI Barcode Policies"
+msgstr "BlueWMS AI 条码扫描规则"
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/blue_config_profile.py:0
+msgid "Both parse and decide stages must be covered."
+msgstr "必须同时覆盖 parse 和 decide 两阶段."
+
+#. module: blue_barcode_extension
+#: model:ir.model,name:blue_barcode_extension.model_res_company
+msgid "Company"
+msgstr "公司"
+
+#. module: blue_barcode_extension
+#: model_terms:ir.ui.view,arch_db:blue_barcode_extension.view_picking_type_form
+msgid ""
+"Describe QR fields, scanning order and candidate selection rules in the code"
+" asset. Run exact tests and publish manually. Scanning executes the pinned "
+"version locally."
+msgstr "在代码资产中说明二维码字段、扫描顺序和候选选择规则,准确试算后人工发布. 扫描时在本地执行固定版本."
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/blue_config_profile.py:0
+msgid "Exact barcode test result mismatch: %s"
+msgstr "条码准确试算结果不符: %s"
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/blue_config_profile.py:0
+msgid "Exact barcode tests must be JSON."
+msgstr "条码准确试算必须为 JSON."
+
+#. module: blue_barcode_extension
+#: model:ir.model,name:blue_barcode_extension.model_blue_barcode_service
+msgid "Fixed barcode entry service"
+msgstr "固定条码入口服务"
+
+#. module: blue_barcode_extension
+#: model:ir.model.fields,field_description:blue_barcode_extension.field_res_company__blue_barcode_profile_id
+msgid "General barcode parsing configuration"
+msgstr "通用条码解析配置"
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/blue_extension_contract.py:0
+msgid "Invalid barcode code: %s"
+msgstr "条码代码无效: %s"
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/stock_picking_type.py:0
+msgid "Only inventory managers can configure barcode policies."
+msgstr "只有库存管理员可以配置扫描策略."
+
+#. module: blue_barcode_extension
+#: model_terms:ir.ui.view,arch_db:blue_barcode_extension.view_picking_type_form
+msgid "Open / Create AI barcode configuration"
+msgstr "打开 / 新建 AI 扫描配置"
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/blue_config_profile.py:0
+msgid "Provide 2 to 20 tests covering both parsing and action stages."
+msgstr "提供 2 至 20 个试算,覆盖解析和动作两个阶段."
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/stock_picking_type.py:0
+msgid "Select a barcode policy asset in the same company."
+msgstr "请选择同公司条码策略资产."
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/blue_config_profile.py:0
+msgid "Tests require name, input and expected_result."
+msgstr "试算需要 name、input 和 expected_result."
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/res_company.py:0
+msgid ""
+"The general barcode configuration must be a barcode policy asset in the same"
+" company."
+msgstr "通用条码配置必须是同公司条码策略资产."
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/blue_barcode_service.py:0
+msgid "The linked barcode policy is unpublished or inactive."
+msgstr "已绑定的条码策略尚未发布或已停用."
+
+#. module: blue_barcode_extension
+#. odoo-python
+#: code:addons/blue_barcode_extension/models/blue_barcode_service.py:0
+msgid "The published barcode version company or contract does not match."
+msgstr "条码正式版本公司或合同不符."

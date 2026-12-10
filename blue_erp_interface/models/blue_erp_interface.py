@@ -11,27 +11,27 @@ from .guard import ERP_TOKEN, manager
 
 class BlueErpInterface(models.Model):
     _name = 'blue.erp.interface'
-    _description = 'ERP 业务接口'
+    _description = 'ERP business interfaces'
     _check_company_auto = True
 
-    name = fields.Char('接口名称', required=True)
+    name = fields.Char('Interface name', required=True)
     active = fields.Boolean(default=True)
     company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company)
-    connection_id = fields.Many2one('blue.erp.connection', 'ERP 连接', required=True, check_company=True, ondelete='restrict')
-    kind = fields.Selection([('incoming', '入库'), ('outgoing', '出库'), ('internal', '内部调拨'), ('inventory', '盘点差异')],
-                            string='接口类别', required=True, default='incoming')
-    picking_type_id = fields.Many2one('stock.picking.type', 'WMS 作业类型', check_company=True, ondelete='restrict')
-    location_src_id = fields.Many2one('stock.location', '允许来源位置', check_company=True, ondelete='restrict')
-    location_dest_id = fields.Many2one('stock.location', '允许目的位置', check_company=True, ondelete='restrict')
-    inventory_location_ids = fields.Many2many('stock.location', string='盘点同步库位', check_company=True,
-        help='仅同步所选内部库位,不自动包含子库位. 同公司同库位只配置一个启用接口.')
-    inbound_lines_key = fields.Char('ERP 明细数组字段', default='lines', required=True,
-        help='ERP JSON 对象中用于提供 candidates 的顶层数组字段. 其他单头字段由代码解析.')
-    inbound_token = fields.Char('接收凭据', groups='base.group_system', copy=False)
-    profile_id = fields.Many2one('blue.config.profile', '代码资产', readonly=True, copy=False, check_company=True, ondelete='restrict')
-    operation_ids = fields.One2many('blue.erp.operation', 'interface_id', '允许的 ERP 操作')
-    document_ids = fields.One2many('blue.erp.document', 'interface_id', '关联单据')
-    event_ids = fields.One2many('blue.erp.event', 'interface_id', '同步记录')
+    connection_id = fields.Many2one('blue.erp.connection', 'ERP connections', required=True, check_company=True, ondelete='restrict')
+    kind = fields.Selection([('incoming', 'Inbound'), ('outgoing', 'Outbound'), ('internal', 'Internal transfer'), ('inventory', 'Count differences')],
+                            string='Interface category', required=True, default='incoming')
+    picking_type_id = fields.Many2one('stock.picking.type', 'WMS operation type', check_company=True, ondelete='restrict')
+    location_src_id = fields.Many2one('stock.location', 'Allowed source locations', check_company=True, ondelete='restrict')
+    location_dest_id = fields.Many2one('stock.location', 'Allowed destination locations', check_company=True, ondelete='restrict')
+    inventory_location_ids = fields.Many2many('stock.location', string='Count synchronization locations', check_company=True,
+        help='Synchronize only the selected internal locations, excluding child locations. Only one active interface is allowed per company and location.')
+    inbound_lines_key = fields.Char('ERP line array field', default='lines', required=True,
+        help='The top-level array field providing candidates in the ERP JSON object. Code parses the other document header fields.')
+    inbound_token = fields.Char('Receiving credentials', groups='base.group_system', copy=False)
+    profile_id = fields.Many2one('blue.config.profile', 'Code assets', readonly=True, copy=False, check_company=True, ondelete='restrict')
+    operation_ids = fields.One2many('blue.erp.operation', 'interface_id', 'Allowed ERP operations')
+    document_ids = fields.One2many('blue.erp.document', 'interface_id', 'Linked documents')
+    event_ids = fields.One2many('blue.erp.event', 'interface_id', 'Synchronization records')
     requirements = fields.Text(related='profile_id.requirements', readonly=False, related_sudo=False)
     code = fields.Text(related='profile_id.draft_code', readonly=False, related_sudo=False)
     tests = fields.Text(related='profile_id.draft_tests', readonly=False, related_sudo=False)
@@ -44,7 +44,7 @@ class BlueErpInterface(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         if any('profile_id' in vals for vals in vals_list):
-            raise AccessError(self.env._('代码资产由接口自动创建.'))
+            raise AccessError(self.env._('Code assets are created automatically by the interface.'))
         records = super().create(vals_list)
         for interface in records:
             profile = self.env['blue.config.profile'].with_context(blue_erp_token=ERP_TOKEN).create({
@@ -56,18 +56,18 @@ class BlueErpInterface(models.Model):
     def write(self, vals):
         self.check_access('write')
         if 'profile_id' in vals and self.env.context.get('blue_erp_token') is not ERP_TOKEN:
-            raise AccessError(self.env._('接口代码资产不能直接更换.'))
+            raise AccessError(self.env._('The interface code asset cannot be replaced directly.'))
         settings = {'company_id', 'connection_id', 'kind', 'picking_type_id', 'location_src_id', 'location_dest_id',
                     'inventory_location_ids', 'inbound_lines_key', 'active', 'inbound_token'}
         if settings.intersection(vals):
             self._lock_configuration()
             if {'company_id', 'kind'}.intersection(vals) and self.mapped('profile_id.release_ids'):
-                raise UserError(self.env._('已有发布历史,请新建接口以更改公司或类别.'))
+                raise UserError(self.env._('This interface has publication history. Create a new interface to change the company or category.'))
         return super().write(vals)
 
     def unlink(self):
         if self.mapped('profile_id.version_ids') or self.mapped('document_ids') or self.mapped('event_ids'):
-            raise UserError(self.env._('已有历史的接口请归档保留.'))
+            raise UserError(self.env._('Archive interfaces with history instead of deleting them.'))
         profiles = self.profile_id
         self.with_context(blue_erp_token=ERP_TOKEN).write({'profile_id': False})
         profiles.unlink()
@@ -77,26 +77,26 @@ class BlueErpInterface(models.Model):
     def _check_settings(self):
         for interface in self:
             if not interface.inbound_lines_key or len(interface.inbound_lines_key) > 128:
-                raise ValidationError(self.env._('请提供有效的明细数组字段.'))
+                raise ValidationError(self.env._('Provide a valid line array field.'))
             if interface.kind != 'inventory':
                 if (not interface.picking_type_id or interface.picking_type_id.code != interface.kind
                         or not interface.location_src_id or not interface.location_dest_id):
-                    raise ValidationError(self.env._('作业类型须与接口类别相符,并配置来源与目的位置.'))
+                    raise ValidationError(self.env._('The operation type must match the interface category and have source and destination locations configured.'))
                 for location in interface.location_src_id | interface.location_dest_id:
                     if not location.active or location.company_id not in (interface.company_id, self.env['res.company']):
-                        raise ValidationError(self.env._('接口位置必须有效且属于接口公司或共享位置.'))
+                        raise ValidationError(self.env._('Interface locations must be active and belong to the interface company or be shared.'))
                 warehouse = interface.picking_type_id.warehouse_id
                 for location in (interface.location_src_id | interface.location_dest_id).filtered(lambda l: l.usage == 'internal'):
                     if warehouse and not self.env['stock.location'].search_count([('id', '=', location.id), ('id', 'child_of', warehouse.view_location_id.id)]):
-                        raise ValidationError(self.env._('内部位置须属于作业仓库.'))
+                        raise ValidationError(self.env._('Internal locations must belong to the operation warehouse.'))
             elif interface.active:
                 self.env.cr.execute('SELECT id FROM res_company WHERE id=%s FOR UPDATE', [interface.company_id.id])
                 if not interface.inventory_location_ids or any(l.usage != 'internal' or l.company_id != interface.company_id for l in interface.inventory_location_ids):
-                    raise ValidationError(self.env._('盘点接口请选择当前公司的内部库位.'))
+                    raise ValidationError(self.env._('Select internal locations in the current company for the count interface.'))
                 # Explicit overlap check across only this company's count interfaces.
                 if self.sudo().search_count([('id', '!=', interface.id), ('active', '=', True), ('kind', '=', 'inventory'),
                         ('company_id', '=', interface.company_id.id), ('inventory_location_ids', 'in', interface.inventory_location_ids.ids)]):
-                    raise ValidationError(self.env._('同一库位只能启用一个盘点同步接口.'))
+                    raise ValidationError(self.env._('Only one inventory synchronization interface can be active per location.'))
 
     def _lock_configuration(self):
         self.check_access('write')
@@ -104,9 +104,9 @@ class BlueErpInterface(models.Model):
             interface.flush_recordset()
             self.env.cr.execute('SELECT id FROM blue_erp_interface WHERE id = %s FOR UPDATE', [interface.id])
             if self.env['stock.picking'].search_count([('blue_erp_document_id.interface_id', '=', interface.id), ('state', 'not in', ['done', 'cancel'])]):
-                raise UserError(self.env._('ERP 仍有关联单据未结束,请先处理后修改配置.'))
+                raise UserError(self.env._('Complete the linked ERP documents before changing the configuration.'))
             if self.env['blue.erp.event'].search_count([('interface_id', '=', interface.id), ('state', 'not in', ['done', 'failed'])]):
-                raise UserError(self.env._('存在未结束同步记录,请先处理后修改接口配置.'))
+                raise UserError(self.env._('Complete pending synchronization records before changing the interface configuration.'))
 
     def _scope(self):
         self.ensure_one()
@@ -120,9 +120,9 @@ class BlueErpInterface(models.Model):
         self.ensure_one()
         release = self.profile_id.active_release_id
         if not self.active or not self.connection_id.active or not release:
-            raise UserError(self.env._('请先启用连接及接口,并验证发布接口代码.'))
+            raise UserError(self.env._('Enable the connection and interface, then validate and publish the interface code first.'))
         if json.loads(release.snapshot)['scope']['erp_scope'] != self._scope():
-            raise UserError(self.env._('连接或接口配置已变化,请重新验证并发布代码.'))
+            raise UserError(self.env._('The connection or interface configuration has changed. Validate and publish the code again.'))
         return release
 
     def _payload(self, phase, message=None, candidates=None, **request):
@@ -133,10 +133,10 @@ class BlueErpInterface(models.Model):
     def _receive(self, message):
         self.ensure_one()
         if self.kind == 'inventory':
-            raise UserError(self.env._('盘点接口只发送 WMS 已确认的差异.'))
+            raise UserError(self.env._('The count interface only sends differences confirmed by WMS.'))
         bounded(message)
         if type(message) is not dict or type(message.get(self.inbound_lines_key)) is not list:
-            raise ValidationError(self.env._('ERP 报文必须包含配置的明细数组.'))
+            raise ValidationError(self.env._('The ERP payload must contain the configured line array.'))
         # Touch the gate row without changing metadata. Under repeatable-read a
         # concurrent receiver gets a serialization retry and a fresh document snapshot.
         self.env.cr.execute('UPDATE blue_erp_interface SET write_date=write_date WHERE id=%s RETURNING id', [self.id])
@@ -150,7 +150,7 @@ class BlueErpInterface(models.Model):
             existing = documents.search([('interface_id', '=', self.id), ('external_id', '=', data['external_id'])], limit=1)
             if existing:
                 if existing.content_hash != digest(data):
-                    raise ValidationError(self.env._('ERP 单据内容已变化,请人工核对后处理.'))
+                    raise ValidationError(self.env._('The ERP document content has changed. Review it manually before continuing.'))
                 documents |= existing
             else:
                 document = documents.with_context(blue_erp_token=ERP_TOKEN).create({

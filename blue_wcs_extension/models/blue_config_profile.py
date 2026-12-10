@@ -7,12 +7,12 @@ from odoo.exceptions import ValidationError
 class BlueConfigProfile(models.Model):
     _inherit = 'blue.config.profile'
 
-    wcs_upgrade_notice = fields.Char('配置说明', compute='_compute_wcs_upgrade_notice')
+    wcs_upgrade_notice = fields.Char('Configuration notes', compute='_compute_wcs_upgrade_notice')
 
     @api.depends('hook_code', 'contract')
     def _compute_wcs_upgrade_notice(self):
         for profile in self:
-            profile.wcs_upgrade_notice = ('旧发布版本及固定任务保留. /1保留线路过滤且复核人工设备与模式, /2兼容人工授权的旧编排; /3继续原合同. 完整逐行增强和同数据多任务请新建/4版AI创建配置, 试算后人工发布.'
+            profile.wcs_upgrade_notice = (self.env._('Existing published versions and pinned tasks are retained. /1 keeps route filtering and checks manually selected devices and modes; /2 supports legacy manually authorized orchestration; /3 retains its original contract. For full line-by-line enhancement and multiple tasks using the same data, create a /4 AI configuration, test it and publish manually.')
                 if profile.hook_code == 'wcs_creation' and profile.contract != 'wcs_creation/4' else False)
 
     def _run_tests(self):
@@ -46,5 +46,5 @@ class BlueConfigProfile(models.Model):
         self._check_manager()
         if self.hook_code != 'wcs_creation':
             raise ValidationError(self.env._('Choose a WCS strategy.'))
-        return {'type': 'ir.actions.act_window', 'name': self.env._('WCS真实作业试算'),
+        return {'type': 'ir.actions.act_window', 'name': self.env._('WCS live-operation test'),
                 'res_model': 'wcs.preview', 'view_mode': 'form', 'target': 'new', 'context': {'default_profile_id': self.id}}

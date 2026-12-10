@@ -5,7 +5,7 @@ class StockStorageCategory(models.Model):
     _inherit = 'stock.storage.category'
 
     capacity_qty = fields.Float(
-        string='单一包裹类型数量', compute='_compute_capacity_qty', store=True,
+        string='Quantity per package type', compute='_compute_capacity_qty', store=True,
     )
 
     @api.depends('capacity_ids', 'capacity_ids.quantity', 'capacity_ids.package_type_id')

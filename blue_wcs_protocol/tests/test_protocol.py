@@ -346,7 +346,7 @@ class TestDeviceProtocol(BaseCommon):
         view = self.env['wcs.equipment.category'].get_view(view_id=self.env.ref('blue_wcs_base.category_form').id)
         arch = etree.fromstring(view['arch'])
         pages = arch.xpath('//notebook[@name="protocol_notebook"]/page')
-        self.assertEqual([page.get('string') for page in pages], ['需求', '可编辑代码', '试算', '代码版本', '发布历史', '审计记录'])
+        self.assertEqual([page.get('string') for page in pages], ['Requirements', 'Editable code', 'Test', 'Code versions', 'Publication history', 'Audit log'])
         self.assertEqual(arch.xpath('//field[@name="adapter_code"]')[0].get('invisible'), '1')
         for name in ['equipment_ids', 'equipment_count', 'protocol_auth_mode', 'protocol_callback_mode',
                      'protocol_task_key', 'protocol_allow_subposition', 'protocol_allow_destination', 'protocol_parameters']:

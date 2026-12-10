@@ -7,19 +7,19 @@ from odoo.addons.blue_stock_inventory.models.guard import trusted
 class BlueErpEvent(models.Model):
     _inherit = 'blue.erp.event'
 
-    inventory_id = fields.Many2one('stock.inventory', '盘点单', readonly=True, copy=False, check_company=True, ondelete='restrict')
+    inventory_id = fields.Many2one('stock.inventory', 'Inventory count', readonly=True, copy=False, check_company=True, ondelete='restrict')
 
     @api.model_create_multi
     def create(self, vals_list):
         inventory_id = self.env.context.get('blue_stock_inventory_id') if trusted(self) else False
         for values in vals_list:
             if 'inventory_id' in values:
-                raise AccessError(self.env._('盘点同步关联只能由盘点流程建立.'))
+                raise AccessError(self.env._('Inventory synchronization links can only be created by the count workflow.'))
             values['inventory_id'] = False
             if inventory_id:
                 inventory = self.env['stock.inventory'].browse(inventory_id).exists()
                 if not inventory or inventory.company_id.id != values.get('company_id') or inventory.state != 'in_progress':
-                    raise AccessError(self.env._('盘点同步的公司或状态不一致.'))
+                    raise AccessError(self.env._('The inventory synchronization company or status does not match.'))
                 values['inventory_id'] = inventory.id
                 snapshot = values['input_snapshot']
                 snapshot['request'] = {**snapshot['request'], 'number': inventory.name, 'external_id': inventory.name}

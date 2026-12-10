@@ -6,34 +6,34 @@
     <field name="arch" type="xml">
       <xpath expr="//form/sheet" position="before">
         <header>
-          <button name="action_protocol_ai" type="object" string="AI 生成 / 修改" class="oe_highlight" invisible="adapter_code != 'protocol' or not protocol_profile_id" groups="stock.group_stock_manager"/>
-          <button name="action_protocol_validate" type="object" string="试算与验证" invisible="adapter_code != 'protocol' or not protocol_profile_id" groups="stock.group_stock_manager"/>
-          <button name="action_protocol_publish" type="object" string="发布生效" invisible="adapter_code != 'protocol' or not protocol_profile_id or protocol_state != 'validated'" groups="stock.group_stock_manager" confirm="发布后, 新作业使用此版本, 已分配作业保留原版本."/>
-          <button name="action_protocol_new_draft" type="object" string="从正式版本新建草稿" invisible="adapter_code != 'protocol' or not protocol_profile_id" groups="stock.group_stock_manager"/>
-          <button name="action_protocol_rollback" type="object" string="回滚上一版" invisible="adapter_code != 'protocol' or not protocol_release_id" groups="stock.group_stock_manager" confirm="恢复上一正式版本, 已有作业保持原版本."/>
+          <button name="action_protocol_ai" type="object" string="Generate / Edit with AI" class="oe_highlight" invisible="adapter_code != 'protocol' or not protocol_profile_id" groups="stock.group_stock_manager"/>
+          <button name="action_protocol_validate" type="object" string="Testing and validation" invisible="adapter_code != 'protocol' or not protocol_profile_id" groups="stock.group_stock_manager"/>
+          <button name="action_protocol_publish" type="object" string="Publish changes" invisible="adapter_code != 'protocol' or not protocol_profile_id or protocol_state != 'validated'" groups="stock.group_stock_manager" confirm="After publication, new operations use this version. Assigned operations retain their original version."/>
+          <button name="action_protocol_new_draft" type="object" string="Create draft from published version" invisible="adapter_code != 'protocol' or not protocol_profile_id" groups="stock.group_stock_manager"/>
+          <button name="action_protocol_rollback" type="object" string="Roll back to previous version" invisible="adapter_code != 'protocol' or not protocol_release_id" groups="stock.group_stock_manager" confirm="Restore the previous published version. Existing operations retain their original version."/>
           <field name="protocol_state" widget="statusbar" invisible="adapter_code != 'protocol'"/>
         </header>
       </xpath>
       <field name="equipment_ids" position="replace">
         <field name="protocol_profile_id" invisible="1"/><!-- 协议配置绑定：被头部按钮与协议页签的可见条件引用，不直接展示 -->
         <notebook name="protocol_notebook" invisible="adapter_code != 'protocol' or not protocol_profile_id">
-          <page name="requirements" string="需求">
-            <field name="protocol_requirements" placeholder="描述厂家接口及文档版本、报文、接受条件和完成位置如何处理"/>
+          <page name="requirements" string="Requirements">
+            <field name="protocol_requirements" placeholder="Describe the vendor interface, documentation version, payloads, acceptance criteria and completion location handling"/>
             <group>
               <field name="protocol_draft_source"/>
               <field name="protocol_conversation_ref"/>
             </group>
             <field name="protocol_knowledge_references" invisible="not protocol_knowledge_references"/>
           </page>
-          <page name="code" string="可编辑代码">
-            <p>代码处理 HTTP / JSON 下发、响应和最终完成回调. 通过 subposition 或 destination_code 决定位置回写, 系统校验后执行. 保存草稿不会自动生效.</p>
+          <page name="code" string="Editable code">
+            <p>Code handles HTTP / JSON dispatch, responses and final completion callbacks. It specifies location updates through subposition or destination_code, subject to system validation. Saving a draft does not activate it.</p>
             <field name="protocol_code" widget="ace" options="{'mode': 'python'}"/>
           </page>
-          <page name="trials" string="试算">
+          <page name="trials" string="Test">
             <field name="protocol_tests" widget="ace" options="{'mode': 'json'}"/>
             <field name="protocol_result"/>
           </page>
-          <page name="versions" string="代码版本">
+          <page name="versions" string="Code versions">
             <field name="protocol_version_ids" readonly="1">
               <list create="0" delete="0">
                 <field name="name"/>
@@ -55,7 +55,7 @@
               </form>
             </field>
           </page>
-          <page name="releases" string="发布历史">
+          <page name="releases" string="Publication history">
             <field name="protocol_release_ids" readonly="1">
               <list create="0" delete="0">
                 <field name="name"/>
@@ -76,7 +76,7 @@
               </form>
             </field>
           </page>
-          <page name="events" string="审计记录">
+          <page name="events" string="Audit log">
             <field name="protocol_event_ids" readonly="1">
               <list create="0" delete="0">
                 <field name="create_date"/>
@@ -114,7 +114,7 @@
         <attribute name="invisible" add="contract == 'device_protocol/1'" separator=" or "/>
       </xpath>
       <xpath expr="//page[@name='code']" position="inside">
-        <p invisible="contract != 'device_protocol/1'">设备协议处理 HTTP / JSON 下发、响应和最终完成回调. 连接参数由人工维护, 代码决定子位置或库存目的库位映射, 固定服务复核后执行.</p>
+        <p invisible="contract != 'device_protocol/1'">Device protocols handle HTTP / JSON dispatch, responses and final completion callbacks. Connection parameters are maintained manually. Code determines sublocation or stock destination mapping, which the fixed service validates before execution.</p>
       </xpath>
       <field name="contract" position="after">
         <field name="device_category_id" readonly="1" invisible="contract != 'device_protocol/1'"/>

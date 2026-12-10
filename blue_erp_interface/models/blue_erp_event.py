@@ -10,25 +10,25 @@ from .guard import ERP_TOKEN, internal, manager
 
 class BlueErpEvent(models.Model):
     _name = 'blue.erp.event'
-    _description = 'ERP 同步事件'
+    _description = 'ERP synchronization events'
     _order = 'id desc'
     _check_company_auto = True
     _rec_name = 'event_key'
 
     interface_id = fields.Many2one('blue.erp.interface', required=True, check_company=True, ondelete='restrict')
     company_id = fields.Many2one('res.company', required=True, index=True)
-    document_id = fields.Many2one('blue.erp.document', 'ERP 来源单据', check_company=True, ondelete='restrict')
-    picking_id = fields.Many2one('stock.picking', 'WMS 单据', check_company=True, ondelete='restrict')
-    event_key = fields.Char('事件 ID', required=True, default=lambda self: str(uuid.uuid4()), copy=False, index=True)
+    document_id = fields.Many2one('blue.erp.document', 'ERP source documents', check_company=True, ondelete='restrict')
+    picking_id = fields.Many2one('stock.picking', 'WMS document', check_company=True, ondelete='restrict')
+    event_key = fields.Char('Event ID', required=True, default=lambda self: str(uuid.uuid4()), copy=False, index=True)
     source_key = fields.Char(required=True)
-    release_id = fields.Many2one('blue.config.release', '固定代码版本', required=True, check_company=True, ondelete='restrict')
-    input_snapshot = fields.Json('准确输入快照', required=True)
-    state = fields.Selection([('queued', '待发送'), ('sending', '发送中'), ('failed', '失败'), ('unknown', '待核对'), ('done', '成功')],
+    release_id = fields.Many2one('blue.config.release', 'Pinned code version', required=True, check_company=True, ondelete='restrict')
+    input_snapshot = fields.Json('Exact input snapshot', required=True)
+    state = fields.Selection([('queued', 'Pending dispatch'), ('sending', 'Dispatching'), ('failed', 'Failed'), ('unknown', 'Awaiting review'), ('done', 'Successful')],
                               default='queued', required=True)
-    result = fields.Char('处理结果')
-    delivery_ids = fields.One2many('blue.erp.delivery', 'event_id', '外部操作记录')
-    _unique_source = models.Constraint('UNIQUE(interface_id, source_key)', '此完成事件已经入队.')
-    _unique_event = models.Constraint('UNIQUE(event_key)', '事件 ID 必须唯一.')
+    result = fields.Char('Processing result')
+    delivery_ids = fields.One2many('blue.erp.delivery', 'event_id', 'External operation records')
+    _unique_source = models.Constraint('UNIQUE(interface_id, source_key)', 'This completion event is already queued.')
+    _unique_event = models.Constraint('UNIQUE(event_key)', 'Event IDs must be unique.')
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -38,12 +38,12 @@ class BlueErpEvent(models.Model):
     def write(self, vals):
         internal(self)
         if set(vals) - {'state', 'result'}:
-            raise AccessError(self.env._('ERP 事件快照不可修改.'))
+            raise AccessError(self.env._('ERP event snapshots cannot be modified.'))
         return super().write(vals)
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_history(self):
-        raise AccessError(self.env._('ERP 事件须保留追溯.'))
+        raise AccessError(self.env._('ERP events must be retained for traceability.'))
 
     @api.model
     def _enqueue(self, interface, release, phase, rows, source_key, document=None, picking=None):
@@ -66,12 +66,12 @@ class BlueErpEvent(models.Model):
         interface = self.interface_id
         scope = json.loads(self.release_id.snapshot)['scope']['erp_scope']
         if not interface.active or not interface.connection_id.active or scope != interface._scope():
-            raise UserError(self.env._('接口连接或业务范围已变化,事件尚未发送.'))
+            raise UserError(self.env._('The interface connection or business scope has changed. The event has not been dispatched.'))
         actions = run_mapping(self.release_id.version_id.code_text, self.input_snapshot)['actions']
         values = []
         for index, action in enumerate(actions, 1):
             if action['operation'] not in scope['operations']:
-                raise ValidationError(self.env._('代码引用了未批准的 ERP 操作.'))
+                raise ValidationError(self.env._('The code references an unapproved ERP operation.'))
             values.append({'event_id': self.id, 'company_id': self.company_id.id, 'sequence': index,
                 'operation': action['operation'], 'path': scope['operations'][action['operation']],
                 'body': action['body'], 'headers': action.get('headers', {})})
@@ -88,7 +88,7 @@ class BlueErpEvent(models.Model):
         manager(self)
         for event in self:
             if event.state != 'failed' or event.delivery_ids:
-                raise UserError(self.env._('仅未生成外部操作的失败事件可重新准备. 已发送操作请逐步核对.'))
+                raise UserError(self.env._('Only failed events without external operations can be prepared again. Review dispatched operations step by step.'))
             event.with_context(blue_erp_token=ERP_TOKEN).write({'state': 'queued', 'result': False})
 
     @api.model

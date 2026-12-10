@@ -5,29 +5,29 @@ from odoo.exceptions import AccessError, UserError
 class StockLocation(models.Model):
     _inherit = 'stock.location'
 
-    child_count = fields.Integer('下级库位数', compute='_compute_child_count', store=True, recursive=True)
-    child_none_count = fields.Integer('可用库位数', compute='_compute_child_count', store=True, recursive=True)
+    child_count = fields.Integer('Child location count', compute='_compute_child_count', store=True, recursive=True)
+    child_none_count = fields.Integer('Available location count', compute='_compute_child_count', store=True, recursive=True)
     state = fields.Selection(
-        [('none', '空位'), ('full', '有货')], string='状态', compute='_compute_state', store=True, recursive=True,
+        [('none', 'Empty'), ('full', 'Occupied')], string='Status', compute='_compute_state', store=True, recursive=True,
     )
-    is_locking = fields.Boolean('是否锁定', default=False)
+    is_locking = fields.Boolean('Frozen', default=False)
     location_rank = fields.Selection(
-        [('location', '库位'), ('list', '列'), ('passageway', '通道'), ('area', '库区')],
-        string='位置等级', default='location',
+        [('location', 'Location'), ('list', 'Column'), ('passageway', 'Aisle'), ('area', 'Zone')],
+        string='Location level', default='location',
     )
-    storey = fields.Char('楼层/库区')
-    passageway = fields.Char('通道')
-    list = fields.Char('列')
-    layer = fields.Char('层')
-    position = fields.Char('库位')
-    location_destination_value = fields.Char('地图ID')
-    color = fields.Integer('颜色', compute='_compute_package_name', store=True)
-    package_name = fields.Char('包裹', compute='_compute_package_name', store=True)
-    single_product_id = fields.Many2one('product.product', string='单一产品', compute='_compute_package_name', store=True)
-    single_uom_id = fields.Many2one('uom.uom', string='单位', compute='_compute_package_name', store=True)
-    single_product_qty = fields.Float('数量', compute='_compute_package_name', store=True)
-    is_mixed_product = fields.Boolean('混放产品', compute='_compute_package_name', store=True)
-    coordinate_ids = fields.One2many('stock.location.coordinate', 'location_id', string='库位容量')
+    storey = fields.Char('Floor / zone')
+    passageway = fields.Char('Aisle')
+    list = fields.Char('Column')
+    layer = fields.Char('Level')
+    position = fields.Char('Location')
+    location_destination_value = fields.Char('Map ID')
+    color = fields.Integer('Color', compute='_compute_package_name', store=True)
+    package_name = fields.Char('Packages', compute='_compute_package_name', store=True)
+    single_product_id = fields.Many2one('product.product', string='Single product', compute='_compute_package_name', store=True)
+    single_uom_id = fields.Many2one('uom.uom', string='Unit', compute='_compute_package_name', store=True)
+    single_product_qty = fields.Float('Quantity', compute='_compute_package_name', store=True)
+    is_mixed_product = fields.Boolean('Mixed products', compute='_compute_package_name', store=True)
+    coordinate_ids = fields.One2many('stock.location.coordinate', 'location_id', string='Location capacity')
 
     @api.depends(
         'quant_ids', 'quant_ids.quantity', 'quant_ids.product_id',
