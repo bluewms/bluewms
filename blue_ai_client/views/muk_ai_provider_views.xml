@@ -7,7 +7,7 @@
             <field name="api_key" position="attributes"><attribute name="invisible">name == 'blue_cloud'</attribute></field>
             <field name="api_key" position="after">
                 <div invisible="name != 'blue_cloud'" groups="base.group_system">
-                    <p>业务用户 Key 在“宝蓝用户连接”中按用户保存。此处共用服务地址、模型与请求限制。</p>
+                    <p>Business user keys are stored per user in BlueWMS User Connections. The service URL, model and request limits are shared here.</p>
                 </div>
             </field>
         </field>

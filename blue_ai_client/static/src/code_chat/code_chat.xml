@@ -13,11 +13,11 @@
             <span t-if="this.codeWindow()"
                   class="mk_window_btn d-inline-flex align-items-center justify-content-center rounded-3"
                   t-on-click.stop="() => this.toggleCodeWindowSize()">
-                <span t-if="this.codeWindow().blueExpanded" title="恢复窗口大小"
+                <span t-if="this.codeWindow().blueExpanded" title="Restore window size"
                       class="d-inline-flex align-items-center justify-content-center w-100 h-100">
                     <i class="oi" data-icon="fullscreen_exit"/>
                 </span>
-                <span t-else="" title="放大聊天窗口"
+                <span t-else="" title="Expand chat window"
                       class="d-inline-flex align-items-center justify-content-center w-100 h-100">
                     <i class="oi" data-icon="fullscreen"/>
                 </span>

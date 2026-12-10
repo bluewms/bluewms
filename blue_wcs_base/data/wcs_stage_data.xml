@@ -24,7 +24,7 @@
     <field name="is_in_progres" eval="True" />
   </record>
   <record id="stage_accepted" model="wcs.stage">
-    <field name="name">进行中</field>
+    <field name="name">In progress</field>
     <field name="code">accepted</field>
     <field name="sequence">40</field>
     <field name="done" eval="False" />
@@ -32,7 +32,7 @@
     <field name="is_in_progres" eval="True" />
   </record>
   <record id="stage_running" model="wcs.stage">
-    <field name="name">执行中</field>
+    <field name="name">Executing</field>
     <field name="code">running</field>
     <field name="sequence">50</field>
     <field name="done" eval="False" />
@@ -40,7 +40,7 @@
     <field name="is_in_progres" eval="True" />
   </record>
   <record id="stage_completed" model="wcs.stage">
-    <field name="name">已完成</field>
+    <field name="name">Completed</field>
     <field name="code">completed</field>
     <field name="sequence">60</field>
     <field name="done" eval="True" />
@@ -48,7 +48,7 @@
     <field name="is_in_progres" eval="False" />
   </record>
   <record id="stage_cancelled" model="wcs.stage">
-    <field name="name">已取消</field>
+    <field name="name">Cancelled</field>
     <field name="code">cancelled</field>
     <field name="sequence">70</field>
     <field name="done" eval="True" />
@@ -56,7 +56,7 @@
     <field name="is_in_progres" eval="False" />
   </record>
   <record id="stage_unknown" model="wcs.stage">
-    <field name="name">待核对</field>
+    <field name="name">Awaiting review</field>
     <field name="code">unknown</field>
     <field name="sequence">80</field>
     <field name="done" eval="False" />

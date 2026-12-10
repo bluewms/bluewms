@@ -7,7 +7,7 @@ from odoo.addons.blue_barcode_base.models.guard import digest, quantity
 class BlueBarcodeSession(models.Model):
     _inherit = 'blue.barcode.session'
 
-    kind = fields.Selection(selection_add=[('inventory', '盘库')], ondelete={'inventory': 'cascade'})
+    kind = fields.Selection(selection_add=[('inventory', 'Inventory counts')], ondelete={'inventory': 'cascade'})
     inventory_id = fields.Many2one('stock.inventory', check_company=True, ondelete='restrict')
 
     def _check_target(self):
@@ -15,7 +15,7 @@ class BlueBarcodeSession(models.Model):
             return super()._check_target()
         self.inventory_id._counter()
         if self.inventory_id.company_id != self.company_id or self.inventory_id.state != 'in_progress':
-            raise UserError(self.env._('盘库单已结束或公司不符.'))
+            raise UserError(self.env._('The count document is closed or belongs to another company.'))
         return self.env['stock.picking']
 
     def _rows(self):
@@ -66,17 +66,17 @@ class BlueBarcodeSession(models.Model):
         inventory._counter()
         line = inventory.line_ids.filtered(lambda l: l.id == row['line_id'])
         if len(line) != 1 or line.applied or inventory.state != 'in_progress':
-            raise UserError(self.env._('只能录入本单未记账的实盘明细.'))
+            raise UserError(self.env._('Only unposted count lines in this document can be entered.'))
         if line.product_uom_id != line.product_id.uom_id:
-            raise UserError(self.env._('库存单位已变化,请重新核对盘库明细.'))
+            raise UserError(self.env._('The stock unit has changed. Review the count line again.'))
         if parsed.get('lot') and parsed['lot'] != line.prod_lot_id.name:
-            raise ValidationError(self.env._('二维码批次与盘库明细不同.'))
+            raise ValidationError(self.env._('The QR lot does not match the count line.'))
         amount = self._quantity_in_product_uom(line.product_id, parsed, total)
         old = line.product_qty if line.counted else 0
         stored_old = line.product_qty
         new_quantity = amount if total else old + amount
         quantity(new_quantity, zero=True)
         if line.product_uom_id.compare(line.product_uom_id.round(new_quantity), new_quantity):
-            raise ValidationError(self.env._('实盘数量不符合库存单位精度.'))
+            raise ValidationError(self.env._('The counted quantity does not match the stock unit precision.'))
         line.write({'product_qty': new_quantity})
         return {'key': row['key'], 'group': row['group'], 'old': old, 'stored_old': stored_old, 'quantity': new_quantity}

@@ -13,16 +13,16 @@ from .guard import PROTOCOL_TOKEN
 class WcsRequest(models.Model):
     _inherit = 'wcs.request'
 
-    protocol_release_id = fields.Many2one('blue.config.release', '固定设备协议版本', readonly=True,
+    protocol_release_id = fields.Many2one('blue.config.release', 'Pinned device protocol version', readonly=True,
                                           copy=False, check_company=True, ondelete='restrict')
-    protocol_category_id = fields.Many2one('wcs.equipment.category', '固定协议类别', readonly=True,
+    protocol_category_id = fields.Many2one('wcs.equipment.category', 'Pinned protocol category', readonly=True,
                                            copy=False, check_company=True, ondelete='restrict')
-    protocol_task_snapshot = fields.Json('固定设备报文输入', readonly=True, copy=False)
-    protocol_planned_location_id = fields.Many2one('stock.location', '原计划目的位置', readonly=True, check_company=True)
-    protocol_actual_location_id = fields.Many2one('stock.location', '实际完成库位', readonly=True, check_company=True)
-    protocol_reported_point = fields.Char('设备回报点位', readonly=True)
-    protocol_subposition = fields.Char('回写包裹子位置', readonly=True)
-    protocol_last_callback = fields.Json('完成回调原文', readonly=True)
+    protocol_task_snapshot = fields.Json('Pinned device payload input', readonly=True, copy=False)
+    protocol_planned_location_id = fields.Many2one('stock.location', 'Original planned destination', readonly=True, check_company=True)
+    protocol_actual_location_id = fields.Many2one('stock.location', 'Actual completion location', readonly=True, check_company=True)
+    protocol_reported_point = fields.Char('Reported device point', readonly=True)
+    protocol_subposition = fields.Char('Update package sublocation', readonly=True)
+    protocol_last_callback = fields.Json('Raw completion callback', readonly=True)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -87,10 +87,10 @@ class WcsRequest(models.Model):
     def _preflight(self):
         if self.protocol_release_id:
             if self.protocol_category_id != self.equipment_id.category_id or self.equipment_id.adapter_code != 'protocol':
-                raise UserError(self.env._('设备类别或协议已改变,请先核对固定任务.'))
+                raise UserError(self.env._('The device category or protocol has changed. Review the pinned tasks first.'))
             self.protocol_category_id._protocol_check_configuration()
             if not self.protocol_category_id._protocol_scope_matches(self._protocol_scope()):
-                raise UserError(self.env._('人工接口配置已改变,请先核对固定任务.'))
+                raise UserError(self.env._('The manual interface configuration has changed. Review the pinned tasks first.'))
         return super()._preflight()
 
     def _dispatch_connection(self):
@@ -103,7 +103,7 @@ class WcsRequest(models.Model):
 
     def _receive_event(self, event_id, event, point='', actual_destination=''):
         if self.protocol_release_id and self.env.context.get('blue_protocol_token') is not PROTOCOL_TOKEN:
-            raise UserError(self.env._('此任务必须通过固定版本的设备协议回调完成,不能使用普通设备回执.'))
+            raise UserError(self.env._('This task must complete through its pinned device protocol callback, not a generic device receipt.'))
         return super()._receive_event(event_id, event, point, actual_destination)
 
     def _protocol_location(self, code):
@@ -111,53 +111,53 @@ class WcsRequest(models.Model):
         if scope.get('interface_mode') == 'http_json':
             warehouse = self.picking_type_id.warehouse_id
             if not warehouse or warehouse.company_id != self.company_id:
-                raise ValidationError(self.env._('无法确定当前作业仓库,不能回写库存目的库位.'))
+                raise ValidationError(self.env._('The operation warehouse cannot be determined. The stock destination cannot be updated.'))
             root_id = warehouse.view_location_id.id
         else:
             root_id = scope['destination_root_id']
             if not scope['allow_destination'] or not root_id:
-                raise ValidationError(self.env._('历史协议未允许库存目的库位回写.'))
+                raise ValidationError(self.env._('The historical protocol does not allow stock destination updates.'))
         base = fields.Domain('company_id', '=', self.company_id.id) & fields.Domain('usage', '=', 'internal')
         base &= fields.Domain('id', 'child_of', root_id)
         base &= fields.Domain('barcode', '=', code) | fields.Domain('agv_map_point', '=', code)
         locations = self.env['stock.location'].search(base, limit=2)
         if len(locations) != 1:
-            raise ValidationError(self.env._('完成库位编码必须在批准库区内唯一匹配既有库位.'))
+            raise ValidationError(self.env._('The completion location code must uniquely match an existing location in the approved zone.'))
         location = locations
         if location._blue_stock_blocking_location(receiving=True):
-            raise ValidationError(self.env._('实际目的库位已冻结或禁止入库.'))
+            raise ValidationError(self.env._('The actual destination is frozen or blocks inbound stock.'))
         return location
 
     def _protocol_check_final_goods(self):
         if self.role != 'goods' or not self.plan_id.line_ids:
-            raise ValidationError(self.env._('位置回写必须关联明确的货物明细.'))
+            raise ValidationError(self.env._('Location updates must reference a specific goods line.'))
         if self.search_count([('plan_id', '=', self.plan_id.id), ('role', '=', 'goods'),
                               ('step', '>', self.step), ('state', '!=', 'cancelled')], limit=1):
-            raise ValidationError(self.env._('中间搬运步骤不能回写最终库存位置或包裹子位置.'))
+            raise ValidationError(self.env._('Intermediate transport steps cannot update the final stock location or package sublocation.'))
         if self.picking_id.state in ('done', 'cancel'):
-            raise ValidationError(self.env._('已完成或取消的库存单据不能回写历史位置.'))
+            raise ValidationError(self.env._('Historical locations cannot be updated on completed or cancelled stock documents.'))
 
     def _protocol_apply_location(self, location):
         self._protocol_check_final_goods()
         if location != self.protocol_planned_location_id and self.search_count([
                 ('plan_id', '=', self.plan_id.id), ('step', '>', self.step),
                 ('state', '!=', 'cancelled')], limit=1):
-            raise ValidationError(self.env._('计划还有后续固定设备程序,请先核对新落点与后续路线,不能自动改派.'))
+            raise ValidationError(self.env._('This plan has subsequent pinned device programs. Review the new destination and subsequent route before reassignment.'))
         rows = self.plan_id.line_ids
         lines = rows.move_line_id
         if len(lines) != len(rows) or any(line.state in ('done', 'cancel') for line in lines):
-            raise ValidationError(self.env._('库存明细已变化,请核对实际完成库位.'))
+            raise ValidationError(self.env._('The stock line has changed. Review the actual completion location.'))
         if self.env['wcs.plan.line'].search_count([
                 ('move_line_id', 'in', lines.ids), ('plan_id', '!=', self.plan_id.id),
                 ('plan_id.request_ids.state', '!=', 'cancelled')], limit=1):
-            raise ValidationError(self.env._('同一库存明细有多个搬运计划,请人工核对实际库位.'))
+            raise ValidationError(self.env._('This stock line has multiple transport plans. Review the actual location manually.'))
         for row in rows:
             line = row.move_line_id
             if (line.product_id != row.product_id or line.lot_id != row.lot_id or line.uom_id != row.uom_id
                     or line.uom_id.compare(line.quantity, row.quantity) != 0):
-                raise ValidationError(self.env._('部分数量或货物已变化,不能将整条库存明细改到回报库位.'))
+                raise ValidationError(self.env._('The quantity is partial or the goods have changed. The entire stock line cannot be moved to the reported location.'))
             if line.location_id == location:
-                raise ValidationError(self.env._('实际目的库位不能等于原库存起点.'))
+                raise ValidationError(self.env._('The actual destination cannot be the original stock source.'))
         # Serialize capacity and package-slot decisions for this exact approved location.
         self.env.cr.execute('SELECT id FROM stock_location WHERE id = %s FOR UPDATE', [location.id])
         location.invalidate_recordset()
@@ -172,7 +172,7 @@ class WcsRequest(models.Model):
                 ('id', 'not in', lines.ids)]).result_package_id.outermost_package_id
             count = len((packages | pending).filtered(lambda item: item != carrier and item.package_type_id == carrier.package_type_id))
             if not check._check_can_be_used(products, package=carrier, location_qty=count):
-                raise ValidationError(self.env._('实际目的库位不满足原生包裹容量、重量或混放条件.'))
+                raise ValidationError(self.env._('The actual destination does not meet native package capacity, weight or mixing conditions.'))
         else:
             for product in products:
                 quantity = sum(row.uom_id._compute_quantity(row.quantity, product.uom_id, round=False)
@@ -184,7 +184,7 @@ class WcsRequest(models.Model):
                     ('state', 'not in', ['done', 'cancel']), ('id', 'not in', lines.ids)])
                 forecast = sum(existing) + sum(incoming.mapped('quantity_product_uom'))
                 if not check._check_can_be_used(product, quantity=quantity, location_qty=forecast):
-                    raise ValidationError(self.env._('实际目的库位不满足原生容量、重量或混放条件.'))
+                    raise ValidationError(self.env._('The actual destination does not meet native capacity, weight or mixing conditions.'))
         lines.with_context(blue_wcs_token=WCS_TOKEN).write({'location_dest_id': location.id})
         self.with_context(blue_wcs_token=WCS_TOKEN, blue_protocol_token=PROTOCOL_TOKEN).write({
             'location_dest_id': location.id, 'protocol_actual_location_id': location.id})
@@ -196,7 +196,7 @@ class WcsRequest(models.Model):
     def _protocol_write_subposition(self, value):
         locations = self.plan_id.line_ids.move_line_id.location_dest_id
         if len(locations) != 1:
-            raise ValidationError(self.env._('子位置必须归属唯一的实际库存库位.'))
+            raise ValidationError(self.env._('A sublocation must belong to one unique actual stock location.'))
         location = locations
         # Coordinate occupancy also includes completed device events awaiting stock posting.
         self.env.cr.execute('SELECT id FROM stock_location WHERE id = %s FOR UPDATE', [location.id])
@@ -204,7 +204,7 @@ class WcsRequest(models.Model):
         if location.coordinate_ids:
             coordinates = location.coordinate_ids.filtered(lambda item: value in (item.name, item.location_code))
             if len(coordinates) != 1:
-                raise ValidationError(self.env._('回报子位置未唯一匹配该库位已配置的容量位置.'))
+                raise ValidationError(self.env._('The reported sublocation does not uniquely match a configured capacity position in this location.'))
             aliases = list({item for item in (coordinates.name, coordinates.location_code) if item})
             own = self._protocol_packages().outermost_package_id
             quants = self.env['stock.quant'].search(fields.Domain('location_id', '=', location.id)
@@ -215,7 +215,7 @@ class WcsRequest(models.Model):
                 ('picking_id.state', 'not in', ['done', 'cancel']),
                 ('plan_id.line_ids.move_line_id.location_dest_id', '=', location.id)], limit=1)
             if occupied or pending:
-                raise ValidationError(self.env._('回报子位置已被其他包裹或待入账任务占用.'))
+                raise ValidationError(self.env._('The reported sublocation is occupied by another package or a pending posting task.'))
         self._protocol_packages().write({'package_removal_priority': value})
 
     def _protocol_receive(self, message):
@@ -223,25 +223,25 @@ class WcsRequest(models.Model):
         self._lock()
         result = self._protocol_run('callback', message)
         if self.equipment_id.protocol_device_code and message.get('deviceId') != self.equipment_id.protocol_device_code:
-            raise ValidationError(self.env._('回调设备编码与任务设备不一致.'))
+            raise ValidationError(self.env._('The callback device code does not match the task device.'))
         intent = {key: value for key, value in result.items() if key != 'response'}
         event_id = hashlib.sha256(json.dumps(intent, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         event = self.env['wcs.event'].search([('request_id', '=', self.id), ('external_id', '=', event_id)], limit=1)
         if event:
             return result['response']
         if self.state not in ('sending', 'accepted', 'running', 'unknown') or self.picking_id.state in ('done', 'cancel'):
-            raise ValidationError(self.env._('此任务当前不接受新的完成回报.'))
+            raise ValidationError(self.env._('This task is not accepting new completion reports.'))
         if self.equipment_id.category_id != self.protocol_category_id or not self.equipment_id.active:
-            raise ValidationError(self.env._('回调任务设备或类别已变化.'))
+            raise ValidationError(self.env._('The callback task device or category has changed.'))
         scope = self._protocol_scope()
         if result['destination_code']:
             self._protocol_apply_location(self._protocol_location(result['destination_code']))
         elif result['point'] and not result['subposition'] and result['point'] != self.destination_point:
-            raise ValidationError(self.env._('回报点与计划终点不同,请在协议中明确子位置或库存库位映射.'))
+            raise ValidationError(self.env._('The reported point differs from the planned destination. Define the sublocation or stock location mapping in the protocol.'))
         if result['subposition']:
             self._protocol_check_final_goods()
             if (scope.get('interface_mode') != 'http_json' and not scope['allow_subposition']) or not self._protocol_packages():
-                raise ValidationError(self.env._('此任务或类别未允许包裹子位置回写.'))
+                raise ValidationError(self.env._('This task or category does not allow package sublocation updates.'))
             self._protocol_write_subposition(result['subposition'])
         controlled = self.with_context(blue_wcs_token=WCS_TOKEN, blue_protocol_token=PROTOCOL_TOKEN,
                                       blue_protocol_report=message)

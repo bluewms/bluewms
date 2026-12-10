@@ -5,8 +5,8 @@ from odoo.exceptions import UserError
 class WcsEquipment(models.Model):
     _inherit = 'wcs.equipment'
 
-    adapter_code = fields.Selection(selection_add=[('protocol', '可编辑 HTTP 接口')], ondelete={'protocol': 'set default'})
-    protocol_device_code = fields.Char('厂商设备编码', help='回调提供 deviceId 时用于核对,不作为连接地址或认证信息.')
+    adapter_code = fields.Selection(selection_add=[('protocol', 'Editable HTTP interface')], ondelete={'protocol': 'set default'})
+    protocol_device_code = fields.Char('Vendor device code', help='A callback deviceId is used for verification, not as a connection address or credential.')
 
     def _supports_wcs_loose_goods(self):
         return self.supports_loose_goods if self.adapter_code == 'protocol' else super()._supports_wcs_loose_goods()
@@ -20,7 +20,7 @@ class WcsEquipment(models.Model):
             if self.env['wcs.request'].sudo().search([
                     ('equipment_id', 'in', self.ids), ('protocol_release_id', '!=', False),
                     ('state', 'not in', ['completed', 'cancelled'])], limit=1):
-                raise UserError(self.env._('设备存在未结束协议任务,不能更换类别、编码或停用.'))
+                raise UserError(self.env._('This device has pending protocol tasks. Its category and code cannot change, and it cannot be deactivated.'))
         return super().write(vals)
 
     def _connection_snapshot(self):
@@ -30,7 +30,7 @@ class WcsEquipment(models.Model):
         # Private sender only; new protocols never fall back to historical device credentials.
         category = self.category_id.sudo()
         if not category or category.adapter_code != 'protocol':
-            raise UserError(self.env._('可编辑接口必须关联同公司设备类别.'))
+            raise UserError(self.env._('Editable interfaces must reference a device category in the same company.'))
         return {'adapter_code': 'protocol', 'endpoint': (category.ip_post or '').rstrip('/') + (category.submit_path or ''),
                 'api_key': category.app_key or '', 'api_secret': category.app_secret or '',
                 'auth_mode': ('headers' if category.protocol_auth_mode == 'headers' and category.app_key

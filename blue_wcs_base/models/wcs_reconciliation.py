@@ -10,10 +10,10 @@ class WcsReconciliation(models.TransientModel):
     _name = 'wcs.reconciliation'
     _description = 'Explicit device outcome reconciliation'
 
-    request_id = fields.Many2one('wcs.request', '任务', required=True)
-    outcome = fields.Selection([('accepted', '设备已接受'), ('completed', '设备已完成且目的地已核对'),
-                                ('not_accepted', '设备确认未接受，可按原任务号发送')], required=True)
-    evidence = fields.Text('设备查询结果 / 现场核对依据', required=True)
+    request_id = fields.Many2one('wcs.request', 'Tasks', required=True)
+    outcome = fields.Selection([('accepted', 'Device accepted'), ('completed', 'Device completed and destination verified'),
+                                ('not_accepted', 'Device confirmed not accepted; dispatch using original task number')], required=True)
+    evidence = fields.Text('Device query result / on-site review evidence', required=True)
 
     def action_apply(self):
         self.ensure_one()

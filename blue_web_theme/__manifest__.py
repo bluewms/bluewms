@@ -1,7 +1,7 @@
 {
-    'name': 'BlueWMS 产品界面',
-    'summary': '产品、包裹、位置主菜单及库存界面布局',
-    'version': '20.0.1.0.0',
+    'name': 'BlueWMS Product Interface',
+    'summary': 'Product, package and location menus and inventory layout',
+    'version': '20.0.1.0.1',
     'category': 'BlueWMS/Web',
     'author': '宁波宝蓝物流科技有限公司',
     'website': 'https://www.bluewms.com',

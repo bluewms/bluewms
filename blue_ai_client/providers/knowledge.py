@@ -23,7 +23,7 @@ class NativeWiki:
         self.pinned = pinned
         if pinned and (pinned.get('source') != 'tencent_wiki'
                        or pinned.get('hook_code') != hook_code or pinned.get('contract') != self.contract):
-            raise UserError(client.env._('知识引用方式已升级,请从业务页面重新打开 AI 会话.'))
+            raise UserError(client.env._('Knowledge references have been upgraded. Reopen the AI session from the business page.'))
 
     def _post(self, operation, **values):
         parts = urlsplit(self.client.api_url)
@@ -39,13 +39,13 @@ class NativeWiki:
             )
             if not 200 <= response.status_code < 300:
                 if operation == 'identity':
-                    raise UserError(self.client.env._('业务身份或知识校验失败(HTTP %s),请检查有效团队成员,本人 Agent,业务 Task 和知识权限.', response.status_code))
-                raise UserError(self.client.env._('Wiki 读取被拒绝,请检查用户权限,合同和知识批准版本;草稿未修改.'))
+                    raise UserError(self.client.env._('Business identity or knowledge validation failed (HTTP %s). Check active team membership, your agent, business task and knowledge permissions.', response.status_code))
+                raise UserError(self.client.env._('Wiki access was denied. Check user permissions, the contract and the approved knowledge version. The draft was not changed.'))
             chunks, size = [], 0
             for chunk in response.iter_content(8192):
                 size += len(chunk)
                 if size > MAX_RESPONSE or time.monotonic() > deadline:
-                    raise UserError(self.client.env._('Wiki 响应过大或超时,请缩小检索范围.'))
+                    raise UserError(self.client.env._('The Wiki response is too large or timed out. Narrow the search scope.'))
                 chunks.append(chunk)
             result = json.loads(b''.join(chunks))
             if type(result) is not dict or result.get('code') != 0 or type(result.get('data')) is not dict:
@@ -57,10 +57,10 @@ class NativeWiki:
             if not isinstance(catalog, list) or len(catalog) != 2:
                 raise ValueError('Invalid Wiki catalog')
             if self.pinned and catalog != self.pinned.get('catalog'):
-                raise UserError(self.client.env._('云端知识版本或批准状态已改变,请重新打开 AI 会话.'))
+                raise UserError(self.client.env._('The cloud knowledge version or approval status has changed. Reopen the AI session.'))
             return data
         except (requests.RequestException, ValueError, KeyError, RecursionError) as error:
-            raise UserError(self.client.env._('原生 Wiki 连接或正文校验失败,请检查知识服务.')) from error
+            raise UserError(self.client.env._('The native Wiki connection or content verification failed. Check the knowledge service.')) from error
         finally:
             if response is not None:
                 response.close()
@@ -72,15 +72,15 @@ class NativeWiki:
         data = self._post('context')
         if (data.get('source') != 'tencent_wiki' or data.get('hook_code') != self.hook_code
                 or data.get('contract') != self.contract):
-            raise UserError(self.client.env._('知识范围与当前入口不一致.'))
+            raise UserError(self.client.env._('The knowledge scope does not match the current entry point.'))
         return self.pinned or {**data, 'pages': []}
 
     def search(self, query):
         if not isinstance(query, str) or not 1 <= len(query.strip()) <= 256:
-            raise UserError(self.client.env._('请输入 1-256 字符的知识检索词.'))
+            raise UserError(self.client.env._('Enter a knowledge search query of 1 to 256 characters.'))
         data = self._post('search', query=query)
         if not isinstance(data.get('results'), list) or len(data['results']) > 16:
-            raise UserError(self.client.env._('Wiki 搜索结果格式无效.'))
+            raise UserError(self.client.env._('Invalid Wiki search result format.'))
         return data['results']
 
     def read(self, page):
@@ -89,21 +89,21 @@ class NativeWiki:
         if (not isinstance(body, str) or type(reference) is not dict
                 or reference.get('scope') != page['scope'] or reference.get('ref') != page['ref']
                 or reference.get('sha256') != hashlib.sha256(body.encode()).hexdigest()):
-            raise UserError(self.client.env._('Wiki 完整正文或来源摘要校验失败.'))
+            raise UserError(self.client.env._('Wiki content or source digest verification failed.'))
         return body, reference
 
     def verify(self):
         pages = (self.pinned or {}).get('pages')
         if not isinstance(pages, list) or not 1 <= len(pages) <= MAX_PAGES:
-            raise UserError(self.client.env._('请先搜索并完整读取通用规则,本领域规范及匹配案例.'))
+            raise UserError(self.client.env._('Search and read the complete general rules, domain specifications and matching examples first.'))
         domains = [book['scope'] for book in self.pinned['catalog'] if book['scope'] != 'common']
         roles = {(page.get('scope'), page.get('role')) for page in pages}
         read_pages = {(page.get('scope'), page.get('ref')) for page in pages}
         if not {('common', ref) for ref in REQUIRED_GUIDANCE}.issubset(read_pages):
-            raise UserError(self.client.env._('请先搜索并完整读取通用生成步骤和五类入口需求澄清规则,再提交草稿.'))
+            raise UserError(self.client.env._('Search and read the complete general generation steps and requirements clarification rules for the five entry points before submitting a draft.'))
         if len(domains) != 1 or not {('common', 'guidance'), (domains[0], 'specification'),
                                     (domains[0], 'example')}.issubset(roles):
-            raise UserError(self.client.env._('请完整读取通用生成规则,本领域规范及至少一个匹配案例,再提交草稿.'))
+            raise UserError(self.client.env._('Read the complete general generation rules, domain specifications and at least one matching example before submitting a draft.'))
         references = [{k: v for k, v in page.items() if k != 'bytes'} for page in pages]
         if self._post('verify', references=references).get('valid') is not True:
-            raise UserError(self.client.env._('知识来源复核失败,草稿未修改.'))
+            raise UserError(self.client.env._('Knowledge source verification failed. The draft was not changed.'))

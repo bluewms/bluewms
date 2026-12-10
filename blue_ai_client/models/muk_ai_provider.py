@@ -14,4 +14,4 @@ class AIProvider(models.Model):
                 normalize_url(provider.api_url if provider.api_region == 'custom'
                               else provider._get_client().default_url)
             except ValueError as error:
-                raise ValidationError(self.env._('请使用有效的 HTTPS 服务地址，不包含密码、查询参数或片段。')) from error
+                raise ValidationError(self.env._('Use a valid HTTPS service URL without passwords, query parameters or fragments.')) from error

@@ -12,7 +12,7 @@ class WcsPlanLine(models.Model):
     plan_id = fields.Many2one('wcs.plan', required=True, ondelete='restrict', check_company=True)
     company_id = fields.Many2one(related='plan_id.company_id', store=True)
     move_line_id = fields.Many2one('stock.move.line', ondelete='set null', check_company=True, index=True)
-    source_line_ref = fields.Integer('原库存明细编号', required=True)
+    source_line_ref = fields.Integer('Original stock line ID', required=True)
     product_id = fields.Many2one('product.product', required=True)
     uom_id = fields.Many2one('uom.uom', required=True)
     quantity = fields.Float(required=True)

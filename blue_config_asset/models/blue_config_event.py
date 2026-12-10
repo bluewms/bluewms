@@ -13,8 +13,8 @@ class BlueConfigEvent(models.Model):
     profile_id = fields.Many2one('blue.config.profile', required=True, check_company=True, ondelete='restrict', index=True)
     company_id = fields.Many2one('res.company', required=True, ondelete='restrict', index=True)
     release_id = fields.Many2one('blue.config.release', check_company=True, ondelete='restrict')
-    event_type = fields.Selection([('validated', '验证'), ('published', '发布'), ('rollback', '回滚')], required=True)
-    details = fields.Text('记录')
+    event_type = fields.Selection([('validated', 'Validate'), ('published', 'Publish'), ('rollback', 'Roll back')], required=True)
+    details = fields.Text('Records')
 
     @api.model_create_multi
     def create(self, vals_list):

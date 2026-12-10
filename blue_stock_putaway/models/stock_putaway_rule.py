@@ -5,16 +5,16 @@ from odoo.exceptions import ValidationError
 class StockPutawayRule(models.Model):
     _inherit = 'stock.putaway.rule'
 
-    blue_profile_id = fields.Many2one('blue.config.profile', '增强策略', check_company=True, ondelete='set null',
+    blue_profile_id = fields.Many2one('blue.config.profile', 'Enhancement policies', check_company=True, ondelete='set null',
         domain="[('company_id', '=', company_id), ('hook_code', '=', 'putaway_policy')]",
-        help='选择可复用的场景名称. 系统范围和容量先检查, 场景代码只继续筛选. 未发布时不执行草稿.')
-    blue_active_release_id = fields.Many2one(related='blue_profile_id.active_release_id', string='当前增强版本')
+        help='Choose a reusable scenario name. System scope and capacity are checked first; scenario code only filters further. Unpublished drafts are not executed.')
+    blue_active_release_id = fields.Many2one(related='blue_profile_id.active_release_id', string='Current enhancement version')
 
     @api.constrains('blue_profile_id', 'company_id')
     def _check_blue_profile(self):
         for rule in self:
             if rule.blue_profile_id and (rule.blue_profile_id.company_id != rule.company_id or rule.blue_profile_id.hook_code != 'putaway_policy'):
-                raise ValidationError(self.env._('请选择同一公司的上架增强策略.'))
+                raise ValidationError(self.env._('Select a putaway enhancement policy in the same company.'))
 
     def _blue_locations(self, product):
         self.ensure_one()

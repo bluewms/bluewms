@@ -21,13 +21,13 @@ class StockQuant(models.Model):
             return
         frozen = location._blue_stock_blocking_location()
         if frozen:
-            raise ValidationError(self.env._('库位 %(location)s 已冻结, 本次库存变更已阻止.', location=frozen.display_name))
+            raise ValidationError(self.env._('Location %(location)s is frozen. This stock change was blocked.', location=frozen.display_name))
         blocked = location._blue_stock_blocking_location(receiving=True) if quantity > 0 else self.env['stock.location']
         if blocked:
             trusted = self.env.context.get('blue_stock_same_location_token') is _SAME_LOCATION_MOVE_TOKEN
             line = self.env['stock.move.line'].browse(self.env.context.get('blue_stock_move_line_id')).exists() if trusted else self.env['stock.move.line']
             if not (line and line.location_id == location and line.location_dest_id == location):
-                raise ValidationError(self.env._('库位 %(location)s 禁止入库, 本次库存增加已阻止.', location=blocked.display_name))
+                raise ValidationError(self.env._('Location %(location)s blocks inbound stock. This stock increase was blocked.', location=blocked.display_name))
 
     @api.model_create_multi
     def create(self, values_list):
@@ -62,7 +62,7 @@ class StockQuant(models.Model):
     def _unlink_if_frozen_stock(self):
         for quant in self:
             if (quant.quantity or quant.reserved_quantity) and quant.location_id._blue_stock_blocking_location():
-                raise ValidationError(self.env._('冻结库位中的库存不能删除.'))
+                raise ValidationError(self.env._('Stock in frozen locations cannot be deleted.'))
 
     @api.constrains('quantity', 'product_id', 'location_id', 'lot_id', 'package_id', 'owner_id')
     def _check_blue_negative_stock(self):
@@ -75,6 +75,6 @@ class StockQuant(models.Model):
                     and not product.categ_id.allow_negative_stock
                     and not quant.location_id.allow_negative_stock):
                 raise ValidationError(self.env._(
-                    '产品 %(product)s 在库位 %(location)s 的库存将变为 %(quantity)s, 批次 %(lot)s. 此产品和位置未配置负库存例外, 本次操作已阻止.',
+                    'Stock for %(product)s at %(location)s would become %(quantity)s, lot %(lot)s. No negative-stock exception is configured for this product and location. The operation was blocked.',
                     product=product.display_name, quantity=quant.quantity,
                     location=quant.location_id.display_name, lot=quant.lot_id.display_name or '-'))

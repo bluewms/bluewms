@@ -3,7 +3,7 @@
     <field name="name">stock.inventory.form.inherit.erp</field><field name="model">stock.inventory</field>
     <field name="inherit_id" ref="blue_stock_inventory.stock_inventory_view_form"/>
     <field name="arch" type="xml"><xpath expr="//page[@name='notes']" position="before">
-      <page name="erp_events" string="ERP 同步"><field name="erp_event_ids" readonly="1">
+      <page name="erp_events" string="ERP synchronization"><field name="erp_event_ids" readonly="1">
         <list create="0" delete="0"><field name="event_key"/><field name="interface_id"/><field name="state"/><field name="result"/></list>
       </field></page>
     </xpath></field>

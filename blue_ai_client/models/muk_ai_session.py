@@ -21,32 +21,38 @@ class AISession(models.Model):
     _inherit = 'muk_ai.session'
 
     blue_session_uuid = fields.Char(default=lambda self: str(uuid.uuid4()), readonly=True, copy=False)
-    blue_profile_id = fields.Many2one('blue.config.profile', string='代码资产', readonly=True,
+    blue_profile_id = fields.Many2one('blue.config.profile', string='Code assets', readonly=True,
                                     ondelete='set null', copy=False)
     blue_draft_hash = fields.Char(readonly=True, copy=False)
     blue_base_release_id = fields.Many2one('blue.config.release', readonly=True, copy=False, ondelete='restrict')
-    blue_task_name = fields.Char('云端业务任务', readonly=True, copy=False)
+    blue_task_name = fields.Char('Cloud business tasks', readonly=True, copy=False)
     blue_contract = fields.Char(readonly=True, copy=False)
     blue_company_id = fields.Many2one('res.company', readonly=True, copy=False, ondelete='restrict')
     blue_identity_scope = fields.Char(readonly=True, copy=False)
-    blue_knowledge_reference = fields.Json('云端知识版本', readonly=True, copy=False)
-    blue_hook_code = fields.Selection(list(HOOK_TASKS.items()), string='业务入口', readonly=True, copy=False)
+    blue_knowledge_reference = fields.Json('Cloud knowledge version', readonly=True, copy=False)
+    blue_hook_code = fields.Selection([
+        ('putaway_policy', 'Putaway policies'),
+        ('erp_mapping', 'ERP interfaces'),
+        ('wcs_creation', 'WCS creation policies'),
+        ('device_protocol', 'Device interfaces'),
+        ('barcode_policy', 'Barcode policies'),
+    ], string='Business entry point', readonly=True, copy=False)
     blue_knowledge_search_results = fields.Json(readonly=True, copy=False)
     blue_asset_read = fields.Boolean(readonly=True, copy=False)
-    blue_cloud_identity = fields.Json('实际云端 Task 绑定', readonly=True, copy=False)
-    blue_requirements_review = fields.Json('本次需求确认', readonly=True, copy=False)
+    blue_cloud_identity = fields.Json('Actual cloud task binding', readonly=True, copy=False)
+    blue_requirements_review = fields.Json('Confirm current requirements', readonly=True, copy=False)
 
     @api.model_create_multi
     def create(self, vals_list):
         if self.env.context.get('blue_ai_binding_token') is not BINDING_TOKEN:
             if any(BINDING_FIELDS.intersection(vals) for vals in vals_list):
-                raise AccessError(self.env._('代码资产关联只能通过业务页面创建。'))
+                raise AccessError(self.env._('Code asset links can only be created through the business page.'))
         return super().create(vals_list)
 
     def write(self, vals):
         if (BINDING_FIELDS.intersection(vals)
                 and self.env.context.get('blue_ai_binding_token') is not BINDING_TOKEN):
-            raise AccessError(self.env._('不能直接修改云端会话与代码资产关联。'))
+            raise AccessError(self.env._('Cloud session and code asset links cannot be modified directly.'))
         return super().write(vals)
 
     def _get_filtered_catalog(self):
@@ -73,11 +79,11 @@ class AISession(models.Model):
             scopes = [book['scope'] for book in references.get('catalog', []) if book['scope'] != 'common']
             roles = {(p.get('scope'), p.get('role')) for p in references.get('pages', [])}
             if not self.blue_asset_read or not {('common', ref) for ref in REQUIRED_GUIDANCE}.issubset(pages):
-                raise UserError(self.env._('请先读资产和两份通用必读页,再提交需求确认.'))
+                raise UserError(self.env._('Read the asset and both mandatory general pages before submitting requirements for confirmation.'))
             if len(scopes) != 1 or not {(scopes[0], 'specification'), (scopes[0], 'example')}.issubset(roles):
-                raise UserError(self.env._('请先完整读取本领域规范和匹配案例,再提交需求确认.'))
+                raise UserError(self.env._('Read the complete domain specifications and matching examples before submitting requirements for confirmation.'))
             if not 20 <= len(requirements) <= 8192 or '```' in requirements:
-                raise UserError(self.env._('需求确认请提供20至8192字符的具体业务摘要,不要附带代码.'))
+                raise UserError(self.env._('Provide a specific business summary of 20 to 8192 characters for requirements confirmation, without code.'))
             self.with_context(blue_ai_binding_token=BINDING_TOKEN).write({'blue_requirements_review': {
                 'status': 'pending', 'question': question, 'requirements': requirements,
                 'draft_hash': self.blue_draft_hash, 'call_id': call['call_id'],
@@ -106,18 +112,18 @@ class AISession(models.Model):
     def _dispatch_tool_call(self, name, arguments, call_id):
         allowed = KNOWLEDGE_TOOLS | (CODE_TOOLS if self.blue_profile_id else set()) | {'tool_load'}
         if (self.blue_profile_id or self.blue_hook_code) and name not in allowed:
-            return {'error': self.env._('代码会话只允许专用草稿工具。')}, False
+            return {'error': self.env._('Code sessions only allow dedicated draft tools.')}, False
         return super()._dispatch_tool_call(name, arguments, call_id)
 
     def _resolve_provider(self):
         provider = super()._resolve_provider()
         if (self.blue_profile_id or self.blue_hook_code) and provider.name != 'blue_cloud':
-            raise UserError(self.env._('业务会话必须使用宝蓝云端,请从原业务入口重新打开.'))
+            raise UserError(self.env._('Business sessions must use BlueWMS Cloud. Reopen the session from its business entry point.'))
         if provider.name == 'blue_cloud':
             if self.blue_profile_id and not self.blue_hook_code:
-                raise UserError(self.env._('旧代码会话保留为历史,请从资产页面重新打开 AI,使用对应业务 Task 与原生 Wiki.'))
+                raise UserError(self.env._('Legacy code sessions are retained as history. Reopen AI from the asset page using the relevant business task and native Wiki.'))
             if self.blue_hook_code and self.blue_task_name != HOOK_TASKS[self.blue_hook_code]:
-                raise UserError(self.env._('业务入口与云端 Task 不匹配,请重新打开会话.'))
+                raise UserError(self.env._('The business entry point does not match the cloud task. Reopen the session.'))
             provider = provider.with_context(
                 blue_ai_session_uuid=self.blue_session_uuid,
                 blue_ai_task_name=self.blue_task_name or TASK_NAME,
@@ -125,37 +131,37 @@ class AISession(models.Model):
                 allowed_company_ids=[self.blue_company_id.id] if self.blue_company_id else self.env.companies.ids,
             )
             if self.blue_identity_scope and provider._get_client().identity_scope() != self.blue_identity_scope:
-                raise UserError(self.env._('云端身份已改变，请从代码资产页面重新打开 AI 修改。'))
+                raise UserError(self.env._('The cloud identity has changed. Reopen AI editing from the code asset page.'))
         return provider
 
     def _blue_check_binding(self):
         self.ensure_one()
         self.check_access('write')
         if self.user_id != self.env.user:
-            raise AccessError(self.env._('只有会话所有者可以使用业务知识和草稿工具.'))
+            raise AccessError(self.env._('Only the session owner can use business knowledge and draft tools.'))
         profile = self.blue_profile_id
         if profile:
             profile._check_manager()
         if profile and (profile.contract != self.blue_contract or profile.company_id != self.blue_company_id
                         or profile.hook_code != self.blue_hook_code):
-            raise UserError(self.env._('资产接口或公司已改变，请重新打开 AI 修改。'))
+            raise UserError(self.env._('The asset interface or company has changed. Reopen AI editing.'))
         reference = self.blue_knowledge_reference
         if reference and (reference.get('source') != 'tencent_wiki'
                           or reference.get('hook_code') != self.blue_hook_code
                           or reference.get('contract') != (self.blue_contract or '')):
-            raise UserError(self.env._('知识引用方式已升级,请从业务页面重新打开AI会话.'))
+            raise UserError(self.env._('Knowledge references have been upgraded. Reopen the AI session from the business page.'))
         provider = self._resolve_provider()
         if provider.name != 'blue_cloud' or not provider.active:
-            raise UserError(self.env._('代码会话必须使用宝蓝云端连接。'))
+            raise UserError(self.env._('Code sessions must use a BlueWMS Cloud connection.'))
         return provider._get_client()
 
     def _blue_pin_cloud_identity(self, identity):
         self.ensure_one()
         self.check_access('write')
         if self.user_id != self.env.user or identity.get('task_name') != self.blue_task_name:
-            raise AccessError(self.env._('云端 Task 身份与本会话不一致.'))
+            raise AccessError(self.env._('The cloud task identity does not match this session.'))
         if self.blue_cloud_identity and self.blue_cloud_identity != identity:
-            raise UserError(self.env._('云端用户,Agent 或 Task 已变化,请重新打开会话.'))
+            raise UserError(self.env._('The cloud user, agent or task has changed. Reopen the session.'))
         self.with_context(blue_ai_binding_token=BINDING_TOKEN).write({'blue_cloud_identity': identity})
 
     def _system_prompt_addenda(self):
@@ -180,8 +186,7 @@ class AISession(models.Model):
                 HOOK_TASKS[self.blue_hook_code], self.blue_task_name)
             if not self.blue_profile_id:
                 return [instructions, self.env._(
-                    '本会话仅用于本领域知识沟通,不绑定代码资产,不得生成或提交可执行草稿.'
-                    '五类入口的可执行修改均须从对应业务资产页打开,本知识会话只讨论需求和能力.')]
+                    'This session is only for domain knowledge discussion. It is not linked to a code asset and cannot generate or submit executable drafts. Open executable changes for all five domains from their business asset pages. This session discusses requirements and capabilities only.')]
             return [instructions, self.env._(
                 '本会话仅可修改绑定资产 ID %s.必须先 blue_read_code_asset 读取真实代码,完整 contract_schema,'
                 '测试与 draft_hash;该工具只返回知识范围,正文须另外搜索,读取.'
@@ -190,7 +195,7 @@ class AISession(models.Model):
                 'repeat/relay 后续 goods 等上一 goods end,计划数量与库存只记一次;人工设备和任务类型不改.'
                 '代码无 ORM,网络,文件,设备执行或发布权限.', self.blue_profile_id.id)]
         if self.blue_profile_id:
-            return [self.env._('旧代码会话仅保留历史,请从资产页面重新打开原生 Wiki 会话.')]
+            return [self.env._('Legacy code sessions are retained as history. Open a new native Wiki session from the asset page.')]
         return super()._system_prompt_addenda()
 
     def _system_message(self):
@@ -204,13 +209,13 @@ class AISession(models.Model):
     @api.model
     def action_blue_business_chat(self, hook_code):
         if not isinstance(hook_code, str) or hook_code not in HOOK_TASKS:
-            raise UserError(self.env._('未知宝蓝 AI 业务入口.'))
+            raise UserError(self.env._('Unknown BlueWMS AI business entry point.'))
         provider = self.env.ref('blue_ai_client.provider_blue_cloud')
         if not provider.active or not provider._can_serve():
-            raise UserError(self.env._('请先启用宝蓝云端服务并配置当前用户连接.'))
+            raise UserError(self.env._("Enable BlueWMS Cloud and configure the current user's connection first."))
         provider = provider.with_context(blue_ai_task_name=HOOK_TASKS[hook_code], blue_ai_contract='')
         session = self.with_context(blue_ai_binding_token=BINDING_TOKEN).create({
-            'name': self.env._('AI 知识:%s', HOOK_TASKS[hook_code]),
+            'name': self.env._('AI knowledge: %s', HOOK_TASKS[hook_code]),
             'agent_id': self.env.ref('blue_ai_client.agent_blue_code').id,
             'blue_hook_code': hook_code, 'blue_task_name': HOOK_TASKS[hook_code],
             'blue_company_id': self.env.company.id,

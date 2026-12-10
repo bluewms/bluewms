@@ -6,4 +6,4 @@ from odoo import fields, models
 class ResCompany(models.Model):
     _inherit = 'res.company'
 
-    stock_inventory_auto_complete = fields.Boolean('盘点全部记账后自动完成', default=False)
+    stock_inventory_auto_complete = fields.Boolean('Complete automatically when all count lines are posted', default=False)

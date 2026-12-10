@@ -5,22 +5,22 @@
         <field name="inherit_id" ref="muk_ai.view_res_config_settings_form"/>
         <field name="arch" type="xml">
             <xpath expr="//app[@name='muk_ai']/block[@name='muk_ai_settings_defaults']" position="before">
-                <block title="宝蓝云端服务" name="blue_ai_cloud_settings" groups="base.group_system">
+                <block title="BlueWMS Cloud service" name="blue_ai_cloud_settings" groups="base.group_system">
                     <field name="blue_provider_id" invisible="1"/><!-- 隐藏载体字段：随设置保存回写云端 Provider 绑定，不直接展示 --><field name="blue_connection_id" invisible="1"/><!-- 隐藏载体字段：取值驱动下方"云端身份"区块的显示 -->
-                    <setting string="启用宝蓝云端" help="使用当前用户的云端连接,从原生 Wiki 读取规范和案例.">
+                    <setting string="Enable BlueWMS Cloud" help="Use the current user&#x27;s cloud connection to read specifications and examples from the native Wiki.">
                         <field name="blue_cloud_enabled"/>
                     </setting>
-                    <setting string="连接与模型">
+                    <setting string="Connection and model">
                         <div class="content-group">
-                            <div class="row mb-2"><label for="blue_cloud_url" string="服务地址" class="col-4 col-form-label"/>
+                            <div class="row mb-2"><label for="blue_cloud_url" string="Service URL" class="col-4 col-form-label"/>
                                 <div class="col-8"><field name="blue_cloud_url" placeholder="https://odooapi.royalblue56.com/codebuddy/default" class="w-100"/></div>
                             </div>
-                            <div class="row"><label for="blue_cloud_model" string="模型名称" class="col-4 col-form-label"/>
+                            <div class="row"><label for="blue_cloud_model" string="Model name" class="col-4 col-form-label"/>
                                 <div class="col-8"><field name="blue_cloud_model" class="w-100"/></div>
                             </div>
                         </div>
                     </setting>
-                    <setting string="当前用户的云端身份" help="五类业务各自绑定对应 Task；日常任务只用于普通聊天。Agent 与 Key 按用户配置。">
+                    <setting string="Current user&#x27;s cloud identity" help="Each of the five business domains uses its own task. The general task is for ordinary chat only. Agents and keys are configured per user.">
                         <div class="content-group" invisible="not blue_connection_id">
                             <div class="row mb-2"><label for="blue_team_name" class="col-4 col-form-label"/>
                                 <div class="col-8"><field name="blue_team_name" class="w-100"/></div>
@@ -28,22 +28,22 @@
                             <div class="row mb-2"><label for="blue_agent_name" class="col-4 col-form-label"/>
                                 <div class="col-8"><field name="blue_agent_name" placeholder="default-agent-Lang" class="w-100"/></div>
                             </div>
-                            <div class="row mb-2"><label for="blue_task_name" string="普通聊天任务" class="col-4 col-form-label"/>
+                            <div class="row mb-2"><label for="blue_task_name" string="General chat task" class="col-4 col-form-label"/>
                                 <div class="col-8"><field name="blue_task_name" class="w-100"/></div>
                             </div>
-                            <div class="row mb-2"><label for="blue_user_key" string="业务用户 API Key" class="col-4 col-form-label"/>
+                            <div class="row mb-2"><label for="blue_user_key" string="Business user API key" class="col-4 col-form-label"/>
                                 <div class="col-8"><field name="blue_user_key" password="True" class="w-100"/></div>
                             </div>
-                            <button name="action_blue_test_connection" type="object" string="保存并测试连接" class="btn-primary mt-2"
-                                    confirm="将保存设置，并调用模型生成一条简短测试回复。"/>
+                            <button name="action_blue_test_connection" type="object" string="Save and test connection" class="btn-primary mt-2"
+                                    confirm="Save settings and ask the model for a short test response."/>
                         </div>
-                        <div invisible="blue_connection_id">请先在用户连接中为当前用户新建配置。</div>
-                        <button name="action_blue_manage_connections" type="object" string="管理各用户连接" class="btn-link"/>
+                        <div invisible="blue_connection_id">Create a configuration for the current user in User Connections first.</div>
+                        <button name="action_blue_manage_connections" type="object" string="Manage user connections" class="btn-link"/>
                     </setting>
-                    <setting string="业务入口与云端 Task" help="从对应入口创建新会话，旧会话保留历史任务。代码生成从绑定资产页进入。">
-                        <div>上架策略 → 上架策略；WCS生成策略 → WCS生成策略</div>
-                        <div>ERP接口 → ERP接口；设备连接接口 → 设备连接接口；条码扫描策略 → 条码扫描策略</div>
-                        <div>五类知识入口位于 MuK AI → 宝蓝业务知识；ERP、设备、条码目前仅知识沟通。</div>
+                    <setting string="Business entry point and cloud task" help="Create a new session from the relevant entry point. Existing sessions retain their historical tasks. Open code generation from the linked asset page.">
+                        <div>Putaway policies → Putaway policies; WCS creation policies → WCS creation policies</div>
+                        <div>ERP interfaces → ERP interfaces; Device interfaces → Device interfaces; Barcode policies → Barcode policies</div>
+                        <div>The five knowledge entry points are under MuK AI → BlueWMS Business Knowledge. ERP, equipment and barcode entries here are for knowledge discussion only.</div>
                     </setting>
                 </block>
             </xpath>

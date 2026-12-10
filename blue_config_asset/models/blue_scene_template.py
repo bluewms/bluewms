@@ -5,11 +5,11 @@ class BlueSceneTemplate(models.Model):
     _name = 'blue.scene.template'
     _description = 'Blue policy runtime definition and legacy example compatibility'
 
-    name = fields.Char('策略接口名称', required=True)
+    name = fields.Char('Policy interface name', required=True)
     active = fields.Boolean(default=True)
-    hook_code = fields.Selection([('putaway_policy', '上架策略')], required=True, default='putaway_policy')
-    contract = fields.Char('接口版本', required=True, default='putaway_policy/1')
-    cloud_managed = fields.Boolean('示例由云端维护', default=False)
-    requirements = fields.Text('旧版本示例说明')
-    code_text = fields.Text('旧版本示例代码')
-    test_cases = fields.Text('旧版本示例试算数据')
+    hook_code = fields.Selection([('putaway_policy', 'Putaway policies')], required=True, default='putaway_policy')
+    contract = fields.Char('Interface version', required=True, default='putaway_policy/1')
+    cloud_managed = fields.Boolean('Examples maintained in the cloud', default=False)
+    requirements = fields.Text('Legacy example notes')
+    code_text = fields.Text('Legacy example code')
+    test_cases = fields.Text('Legacy example test data')

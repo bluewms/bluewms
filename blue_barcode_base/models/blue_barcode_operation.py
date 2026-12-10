@@ -31,8 +31,8 @@ class BlueBarcodeSession(models.Model):
                 unstarted.append(picking.name)
         pending = bool((self.scan_context or {}).get('pending'))
         started = any(row['counted'] and row['quantity'] > 0 for row in rows)
-        reason = (self.env._('请先补扫批次/序列号或取消待补扫产品.') if pending
-            else self.env._('尚未录入有效作业数量,不能将预留量作为已扫描量验证.') if not started else '')
+        reason = (self.env._('Scan the lot / serial number or cancel the pending product first.') if pending
+            else self.env._('No valid operation quantity has been entered. Reserved quantities cannot be validated as scanned quantities.') if not started else '')
         active = self.state == 'active' and not self._is_ended()
         return {'validate': active and not reason, 'validate_reason': reason,
                 'complete': bool(lines) and all(line['complete'] for line in lines),
@@ -46,16 +46,16 @@ class BlueBarcodeSession(models.Model):
         if self.kind not in ('picking', 'batch'):
             return []
         options = [
-            {'key': 'document', 'name': self.env._('查看单据'), 'icon': 'description'},
-            {'key': 'print_operations', 'name': self.env._('打印批次作业单') if self.kind == 'batch'
-                else self.env._('打印拣货作业单'), 'icon': 'print'},
-            {'key': 'print_delivery', 'name': self.env._('打印送货单'), 'icon': 'local_shipping'},
-            {'key': 'labels', 'name': self.env._('打印产品/批次标签'), 'icon': 'barcode'},
+            {'key': 'document', 'name': self.env._('View document'), 'icon': 'description'},
+            {'key': 'print_operations', 'name': self.env._('Print batch operation') if self.kind == 'batch'
+                else self.env._('Print picking operation'), 'icon': 'print'},
+            {'key': 'print_delivery', 'name': self.env._('Print delivery slip'), 'icon': 'local_shipping'},
+            {'key': 'labels', 'name': self.env._('Print product / lot labels'), 'icon': 'barcode'},
         ]
         if self.env.user.has_group('stock.group_tracking_lot'):
-            options.append({'key': 'print_packages', 'name': self.env._('打印包裹标签'), 'icon': 'inventory_2'})
+            options.append({'key': 'print_packages', 'name': self.env._('Print package label'), 'icon': 'inventory_2'})
         if self.kind == 'picking' and self.picking_id.state == 'done' and self.picking_id.show_return:
-            options.append({'key': 'return_document', 'name': self.env._('退货'), 'icon': 'assignment_return'})
+            options.append({'key': 'return_document', 'name': self.env._('Return'), 'icon': 'assignment_return'})
         return options
 
     def _outcome(self):
@@ -80,20 +80,20 @@ class BlueBarcodeSession(models.Model):
 
     def _check_operation(self, action, group_key=''):
         if (self.scan_context or {}).get('pending'):
-            raise UserError(self.env._('请先补扫批次/序列号或取消待补扫产品.'))
+            raise UserError(self.env._('Scan the lot / serial number or cancel the pending product first.'))
         status = self._operation_status(self._rows())
         if action == 'validate' and not status.get('validate'):
-            raise UserError(status.get('validate_reason') or self.env._('当前作业不能验证.'))
+            raise UserError(status.get('validate_reason') or self.env._('This operation cannot currently be validated.'))
         if action == 'pack' and not status.get('pack'):
-            raise UserError(self.env._('没有已扫描且未装箱的货物.'))
+            raise UserError(self.env._('There are no scanned, unpacked goods.'))
         if action == 'wcs' and not status.get('wcs'):
-            raise UserError(self.env._('请先录入有效作业数量再申请 WCS.'))
+            raise UserError(self.env._('Enter a valid operation quantity before requesting WCS.'))
 
     def action_validation_review(self, client_key, revision):
         self._check_client(client_key)
         self._check_target()
         if type(revision) is not int or revision != self.revision or self.fingerprint != self._fingerprint():
-            raise UserError(self.env._('作业已变化,请核对后再验证.'))
+            raise UserError(self.env._('The operation has changed. Review it before validation.'))
         self._check_operation('validate')
         return {'name': self.name, 'kind': self.kind, 'revision': self.revision,
                 **self._operation_status(self._rows())}
@@ -102,22 +102,22 @@ class BlueBarcodeSession(models.Model):
         self._check_client(client_key, active=False)
         self._read_target()
         if action not in {option['key'] for option in self._document_options()}:
-            raise AccessError(self.env._('不支持此单据操作.'))
+            raise AccessError(self.env._('This document action is not supported.'))
         if picking_id is not False and (type(picking_id) is not int or picking_id <= 0):
             raise ValidationError('Invalid picking identity.')
         target = self.picking_id if self.kind == 'picking' else self.batch_id
         if picking_id:
             allowed = self.picking_ids | self.picking_ids.backorder_ids
             if picking_id not in allowed.ids or action != 'document':
-                raise AccessError(self.env._('只能查看本次作业及其欠单.'))
+                raise AccessError(self.env._('Only this operation and its backorders can be viewed.'))
             target = self.env['stock.picking'].browse(picking_id)
         target.check_access('read')
         if target.company_id != self.env.company:
-            raise AccessError(self.env._('请切换至单据所属公司.'))
+            raise AccessError(self.env._("Switch to the document's company."))
         if action in ('document', 'return_document'):
             # Odoo 20 starts a return from the completed native form, where the
             # operator chooses return quantities. Merely opening it creates nothing.
-            title = self.env._('退货: %(name)s (更多 - 退回)', name=target.display_name) if action == 'return_document' else target.display_name
+            title = self.env._('Return: %(name)s (More - Return)', name=target.display_name) if action == 'return_document' else target.display_name
             return {'type': 'ir.actions.act_window', 'name': title,
                     'res_model': target._name, 'res_id': target.id, 'views': [(False, 'form')],
                     'target': 'new'}

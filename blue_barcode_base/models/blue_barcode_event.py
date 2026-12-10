@@ -5,7 +5,7 @@ from .guard import protect
 
 class BlueBarcodeEvent(models.Model):
     _name = 'blue.barcode.event'
-    _description = '已确认的条码事件'
+    _description = 'Confirmed barcode events'
     _order = 'id desc'
 
     session_id = fields.Many2one('blue.barcode.session', required=True, ondelete='restrict', index=True)
@@ -15,7 +15,7 @@ class BlueBarcodeEvent(models.Model):
     payload_hash = fields.Char(required=True)
     result = fields.Json(required=True)
 
-    _unique_event = models.Constraint('UNIQUE(session_id,event_key)', '此扫描事件已经处理.')
+    _unique_event = models.Constraint('UNIQUE(session_id,event_key)', 'This scan event has already been processed.')
 
     @api.model_create_multi
     def create(self, vals_list):

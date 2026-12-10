@@ -440,7 +440,7 @@ class TestWcs(TransactionCase):
         self.assertIn('name="wcs_app"', operation_view)
         self.assertIn('name="equipment_category_id"', operation_view)
         self.assertNotIn('name="wcs_request_mode"', operation_view)
-        self.assertEqual(self.env.ref('blue_wcs_extension.wcs_policy_menu').name, 'AI创建配置')
+        self.assertEqual(self.env.ref('blue_wcs_extension.wcs_policy_menu').name, 'AI creation configuration')
         self.assertFalse(self.env.ref('blue_wcs_base.route_menu').active)
 
     def _loose_incoming(self, confirmed=True):
@@ -519,7 +519,7 @@ class TestWcs(TransactionCase):
         picking, line, operation = self._picking(confirmed=False)
         self._publish_mode('single', basis='confirmed')
         operation.blue_wcs_ready_mode = 'reserved'
-        self.assertEqual(picking._wcs_preview()[0]['waiting'], '等待实际数量确认')
+        self.assertEqual(picking._wcs_preview()[0]['waiting'], 'Waiting for actual quantity confirmation')
         self._publish_mode('single', basis='reserved')
         operation.blue_wcs_ready_mode = 'confirmed'
         picking.action_create_wcs_request_from_button()
@@ -580,10 +580,10 @@ class TestWcs(TransactionCase):
     def test_loose_goods_adapter_capability_is_explicit(self):
         picking, line, operation = self._loose_incoming()
         self.device.adapter_code = 'hik'
-        with self.assertRaisesRegex(UserError, '未支持无容器'):
+        with self.assertRaisesRegex(UserError, 'does not support transport without containers'):
             picking._wcs_preview()
         self.device.adapter_code = 'json'
-        with self.assertRaisesRegex(UserError, '未支持无容器'):
+        with self.assertRaisesRegex(UserError, 'does not support transport without containers'):
             picking._wcs_preview()
         self.device.supports_loose_goods = True
         picking.with_user(self.worker).action_create_wcs_request_from_button()
@@ -620,7 +620,7 @@ class TestWcs(TransactionCase):
         picking, line, operation = self._loose_incoming()
         draft = self.env['blue.config.profile'].create({'name': 'Not released', 'template_id': self.env.ref('blue_wcs_extension.template_ready_v3').id})
         operation.blue_wcs_profile_id = draft
-        with self.assertRaisesRegex(UserError, '尚未发布'):
+        with self.assertRaisesRegex(UserError, 'not published'):
             picking.action_create_wcs_request_from_button()
         operation.blue_wcs_profile_id = False
         picking.action_create_wcs_request_from_button()
@@ -682,7 +682,7 @@ class TestWcs(TransactionCase):
         picking, line, operation = self._loose_incoming()
         wizard = self.env['wcs.preview'].create({'picking_id': picking.id})
         wizard.action_preview()
-        self.assertIn('1 张WCS作业', wizard.result)
+        self.assertIn('1 WCS operations', wizard.result)
         self.assertFalse(picking.wcs_request_ids)
         self.assertFalse(picking.blue_wcs_policy_fixed)
 
@@ -705,7 +705,7 @@ class TestWcs(TransactionCase):
         operation.blue_wcs_profile_id = False
         busy_line = line.copy({'quantity': 2, 'result_package_id': first_line.result_package_id.id})
         preview = picking._wcs_preview()
-        self.assertTrue(any('在途' in row.get('waiting', '') for row in preview))
+        self.assertTrue(any('active WCS plan' in row.get('waiting', '') for row in preview))
         picking.action_create_wcs_request_from_button()
         self.assertEqual(len(picking.wcs_request_ids), 1)
         self.assertEqual(picking.wcs_plan_ids.line_ids.move_line_id, line)

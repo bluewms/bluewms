@@ -1,83 +1,119 @@
-# Translation of Odoo Server.
-# Chinese translation for blue_stock_rules.
-# Reuses BlueWMS19 translations and completes the installed catalog.
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 00:00+0800\n"
-"PO-Revision-Date: 2026-10-23 00:00+0800\n"
-"Last-Translator: BlueWMS\n"
-"Language-Team: Chinese (Simplified)\n"
+"Project-Id-Version: BlueWMS 20.0\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: blue_stock_rules
-#: code:addons/blue_stock_rules/models/stock_quant.py:77
-msgid "产品 %(product)s 在库位 %(location)s 的库存将变为 %(quantity)s, 批次 %(lot)s. 此产品和位置未配置负库存例外, 本次操作已阻止."
-msgstr "产品 %(product)s 在库位 %(location)s 的库存将变为 %(quantity)s, 批次 %(lot)s. 此产品和位置未配置负库存例外, 本次操作已阻止."
-
-#. module: blue_stock_rules
-#: code:addons/blue_stock_rules/models/product.py:13
-msgid "仅库存管理员可以修改负库存例外配置."
-msgstr "仅库存管理员可以修改负库存例外配置."
+#: model:ir.model.fields,field_description:blue_stock_rules.field_product_category__allow_negative_stock
+#: model:ir.model.fields,field_description:blue_stock_rules.field_product_product__allow_negative_stock
+#: model:ir.model.fields,field_description:blue_stock_rules.field_product_template__allow_negative_stock
+#: model:ir.model.fields,field_description:blue_stock_rules.field_stock_location__allow_negative_stock
+msgid "Allow negative stock"
+msgstr "允许负库存"
 
 #. module: blue_stock_rules
 #: model:ir.model.fields,help:blue_stock_rules.field_stock_location__allow_negative_stock
-msgid "允许此位置的库存产品出现负库存。"
+msgid "Allow negative stock for storable products at this location."
 msgstr "允许此位置的库存产品出现负库存。"
 
 #. module: blue_stock_rules
 #: model:ir.model.fields,help:blue_stock_rules.field_product_category__allow_negative_stock
-msgid "允许此类别直接关联的库存产品出现负库存，不自动继承到子类别。"
+msgid ""
+"Allow negative stock for storable products directly in this category. Child "
+"categories do not inherit this setting."
 msgstr "允许此类别直接关联的库存产品出现负库存，不自动继承到子类别。"
 
 #. module: blue_stock_rules
-#: model:ir.model.fields,field_description:blue_stock_rules.field_product_category__allow_negative_stock
-#: model:ir.model.fields,field_description:blue_stock_rules.field_product_template__allow_negative_stock
-#: model:ir.model.fields,field_description:blue_stock_rules.field_stock_location__allow_negative_stock
-msgid "允许负库存"
-msgstr "允许负库存"
-
-#. module: blue_stock_rules
-#: code:addons/blue_stock_rules/models/stock_quant.py:65
-msgid "冻结库位中的库存不能删除."
-msgstr "冻结库位中的库存不能删除."
-
-#. module: blue_stock_rules
-#: model:ir.model.fields,help:blue_stock_rules.field_stock_location__is_locking
-msgid "冻结此位置及下级位置的库存进出和新增预留；可以释放已有预留或取消作业。"
-msgstr "冻结此位置及下级位置的库存进出和新增预留；可以释放已有预留或取消作业。"
-
-#. module: blue_stock_rules
-#: model:ir.model.fields,field_description:blue_stock_rules.field_stock_location__blue_policy_blocked
-msgid "受库位规则限制"
-msgstr "受库位规则限制"
-
-#. module: blue_stock_rules
-#: code:addons/blue_stock_rules/models/stock_quant.py:24
-msgid "库位 %(location)s 已冻结, 本次库存变更已阻止."
-msgstr "库位 %(location)s 已冻结, 本次库存变更已阻止."
-
-#. module: blue_stock_rules
-#: code:addons/blue_stock_rules/models/stock_quant.py:30
-msgid "库位 %(location)s 禁止入库, 本次库存增加已阻止."
-msgstr "库位 %(location)s 禁止入库, 本次库存增加已阻止."
-
-#. module: blue_stock_rules
 #: model:ir.model.fields,field_description:blue_stock_rules.field_stock_location__block_stock_entrance
-msgid "禁止入库"
+msgid "Block inbound stock"
 msgstr "禁止入库"
 
 #. module: blue_stock_rules
 #: model:ir.model.fields,help:blue_stock_rules.field_stock_location__block_stock_entrance
-msgid "阻止向此位置及下级位置增加库存；允许将现有库存移出。"
+msgid ""
+"Block stock increases at this location and its children. Existing stock can "
+"be moved out."
 msgstr "阻止向此位置及下级位置增加库存；允许将现有库存移出。"
 
 #. module: blue_stock_rules
+#: model:ir.module.module,shortdesc:base.module_blue_stock_rules
+msgid "BlueWMS Inventory Rules"
+msgstr "BlueWMS 库存规则"
+
+#. module: blue_stock_rules
+#: model:ir.model.fields,help:blue_stock_rules.field_stock_location__is_locking
+msgid ""
+"Freeze stock movements and new reservations at this location and its "
+"children. Existing reservations can be released and operations can be "
+"cancelled."
+msgstr "冻结此位置及下级位置的库存进出和新增预留；可以释放已有预留或取消作业。"
+
+#. module: blue_stock_rules
+#: model:ir.model.fields,field_description:blue_stock_rules.field_stock_location__is_locking
+msgid "Frozen"
+msgstr "是否锁定"
+
+#. module: blue_stock_rules
+#. odoo-python
+#: code:addons/blue_stock_rules/models/stock_quant.py:0
+msgid ""
+"Location %(location)s blocks inbound stock. This stock increase was blocked."
+msgstr "库位 %(location)s 禁止入库, 本次库存增加已阻止."
+
+#. module: blue_stock_rules
+#. odoo-python
+#: code:addons/blue_stock_rules/models/stock_quant.py:0
+msgid "Location %(location)s is frozen. This stock change was blocked."
+msgstr "库位 %(location)s 已冻结, 本次库存变更已阻止."
+
+#. module: blue_stock_rules
+#: model:ir.model.fields,help:blue_stock_rules.field_product_product__allow_negative_stock
 #: model:ir.model.fields,help:blue_stock_rules.field_product_template__allow_negative_stock
-msgid "默认禁止库存产品在内部／中转位置出现负库存。只有明确允许的产品、类别或位置可以例外。"
+msgid ""
+"Negative stock is blocked by default for storable products in internal and "
+"transit locations. Only explicitly permitted products, categories or "
+"locations are exceptions."
 msgstr "默认禁止库存产品在内部／中转位置出现负库存。只有明确允许的产品、类别或位置可以例外。"
+
+#. module: blue_stock_rules
+#: model:ir.module.module,summary:base.module_blue_stock_rules
+msgid "Negative stock protection, location freezing and inbound blocking"
+msgstr "负库存保护、库位冻结与禁止入库"
+
+#. module: blue_stock_rules
+#. odoo-python
+#: code:addons/blue_stock_rules/models/product.py:0
+msgid "Only inventory managers can change negative-stock exceptions."
+msgstr "仅库存管理员可以修改负库存例外配置."
+
+#. module: blue_stock_rules
+#: model:ir.model,name:blue_stock_rules.model_product_template
+msgid "Product"
+msgstr "商品"
+
+#. module: blue_stock_rules
+#: model:ir.model.fields,field_description:blue_stock_rules.field_stock_location__blue_policy_blocked
+msgid "Restricted by location rules"
+msgstr "受库位规则限制"
+
+#. module: blue_stock_rules
+#. odoo-python
+#: code:addons/blue_stock_rules/models/stock_quant.py:0
+msgid ""
+"Stock for %(product)s at %(location)s would become %(quantity)s, lot "
+"%(lot)s. No negative-stock exception is configured for this product and "
+"location. The operation was blocked."
+msgstr ""
+"产品 %(product)s 在库位 %(location)s 的库存将变为 %(quantity)s, 批次 %(lot)s. "
+"此产品和位置未配置负库存例外, 本次操作已阻止."
+
+#. module: blue_stock_rules
+#. odoo-python
+#: code:addons/blue_stock_rules/models/stock_quant.py:0
+msgid "Stock in frozen locations cannot be deleted."
+msgstr "冻结库位中的库存不能删除."

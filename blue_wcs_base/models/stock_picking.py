@@ -5,9 +5,9 @@ from odoo.exceptions import UserError
 class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
-    wsc_request_count = fields.Integer('WCS作业数量', compute='_compute_wcs_summary')
-    wcs_stage = fields.Selection([('in_progress', '进行中'), ('partial_done', '部分完成'), ('done', '完成')],
-                                 string='WCS状态', compute='_compute_wcs_summary')
+    wsc_request_count = fields.Integer('WCS operation quantity', compute='_compute_wcs_summary')
+    wcs_stage = fields.Selection([('in_progress', 'In progress'), ('partial_done', 'Partially completed'), ('done', 'Complete')],
+                                 string='WCS status', compute='_compute_wcs_summary')
 
     @api.depends('wcs_request_ids.state')
     def _compute_wcs_summary(self):
@@ -20,11 +20,11 @@ class StockPicking(models.Model):
     def action_to_blue_wcs_request(self):
         self.ensure_one()
         self.check_access('read')
-        return {'type': 'ir.actions.act_window', 'name': self.env._('WCS作业'), 'res_model': 'wcs.request',
+        return {'type': 'ir.actions.act_window', 'name': self.env._('WCS operations'), 'res_model': 'wcs.request',
                 'view_mode': 'kanban,list,form', 'domain': [('picking_id', '=', self.id)]}
 
-    wcs_plan_ids = fields.One2many('wcs.plan', 'picking_id', 'WCS计划')
-    wcs_request_ids = fields.One2many('wcs.request', 'picking_id', 'WCS任务')
+    wcs_plan_ids = fields.One2many('wcs.plan', 'picking_id', 'WCS plans')
+    wcs_request_ids = fields.One2many('wcs.request', 'picking_id', 'WCS tasks')
 
     def write(self, vals):
         if vals.get('state') == 'cancel' and any(task.state != 'cancelled' for task in self.wcs_request_ids):

@@ -4,15 +4,15 @@ from odoo.exceptions import UserError
 
 class CopyPackageWizard(models.TransientModel):
     _name = 'copy.package.wizard'
-    _description = '复制包裹'
+    _description = 'Duplicate package'
 
-    qty = fields.Integer('复制数量', default=1, required=True)
-    pack = fields.Many2one('stock.package', string='包裹', required=True)
+    qty = fields.Integer('Number of copies', default=1, required=True)
+    pack = fields.Many2one('stock.package', string='Packages', required=True)
 
     def action_copy(self):
         self.ensure_one()
         if not 1 <= self.qty <= 2000:
-            raise UserError(self.env._('复制数量必须在1到2000之间'))
+            raise UserError(self.env._('The number of copies must be between 1 and 2000.'))
         self.pack.check_access('r')
         Package = self.env['stock.package']
         values = self.pack.copy_data()[0]

@@ -5,7 +5,7 @@
         <field name="inherit_id" ref="blue_wcs_base.request_form"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='technical']" position="after">
-                <page name="protocol_completion" string="设备协议与实际位置" invisible="not protocol_release_id">
+                <page name="protocol_completion" string="Device protocols and actual locations" invisible="not protocol_release_id">
                     <group>
                         <field name="protocol_release_id"/>
                         <field name="protocol_category_id"/>

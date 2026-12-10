@@ -10,13 +10,13 @@ class BlueConfigRelease(models.Model):
     _order = 'id desc'
     _check_company_auto = True
 
-    name = fields.Char('发布版本', required=True)
+    name = fields.Char('Published version', required=True)
     profile_id = fields.Many2one('blue.config.profile', required=True, ondelete='restrict', check_company=True, index=True)
     company_id = fields.Many2one('res.company', required=True, ondelete='restrict', index=True)
     version_id = fields.Many2one('blue.customization.version', required=True, ondelete='restrict', check_company=True)
     previous_release_id = fields.Many2one('blue.config.release', ondelete='restrict', check_company=True)
-    snapshot = fields.Text('完整场景快照', required=True)
-    content_hash = fields.Char('场景校验值', required=True)
+    snapshot = fields.Text('Full scenario snapshot', required=True)
+    content_hash = fields.Char('Scenario checksum', required=True)
 
     @api.model_create_multi
     def create(self, vals_list):

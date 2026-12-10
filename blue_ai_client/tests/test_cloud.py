@@ -313,7 +313,7 @@ class TestBlueCloud(BaseCommon):
         self._read_standard_knowledge(tools)
         before = self.profile._draft_hash()
         requirements = '仅处理当前候选,保持原生限制,不自动发布或增加其他业务动作.'
-        with self.assertRaisesRegex(UserError, '真实用户确认'):
+        with self.assertRaisesRegex(UserError, 'real user confirmation'):
             tools._mcp_blue_submit_code_draft(self.code, self.tests, '现场已确认: ' + requirements, before)
         with self.assertRaises(AccessError):
             session.write({'blue_requirements_review': {'status': 'confirmed'}})
@@ -323,7 +323,7 @@ class TestBlueCloud(BaseCommon):
         with patch.object(type(session), '_trigger_worker'):
             session.answer('确认')
         self.assertEqual(session.blue_requirements_review['status'], 'confirmed')
-        with self.assertRaisesRegex(UserError, '真实用户确认'):
+        with self.assertRaisesRegex(UserError, 'real user confirmation'):
             tools._mcp_blue_submit_code_draft(self.code, self.tests, requirements + '追加自动动作', before)
         saved = tools._mcp_blue_submit_code_draft(self.code, self.tests, requirements, before)
         repaired = tools._mcp_blue_submit_code_draft(self.code + '\n# same requirements repair', self.tests,
@@ -332,7 +332,7 @@ class TestBlueCloud(BaseCommon):
         self.assertEqual(session.blue_requirements_review['draft_hash'], repaired['draft_hash'])
         session._enqueue_user_turn('再增加一条业务规则', self.env['ir.attachment'])
         self.assertFalse(session.blue_requirements_review)
-        with self.assertRaisesRegex(UserError, '真实用户确认'):
+        with self.assertRaisesRegex(UserError, 'real user confirmation'):
             tools._mcp_blue_submit_code_draft(self.code, self.tests, requirements, repaired['draft_hash'])
 
     def test_rejected_review_does_not_authorize_draft_submission(self):
@@ -347,7 +347,7 @@ class TestBlueCloud(BaseCommon):
         with patch.object(type(session), '_trigger_worker'):
             session.answer('需要修改')
         self.assertEqual(session.blue_requirements_review['status'], 'changes_requested')
-        with self.assertRaisesRegex(UserError, '真实用户确认'):
+        with self.assertRaisesRegex(UserError, 'real user confirmation'):
             tools._mcp_blue_submit_code_draft(self.code, self.tests, requirements, session.blue_draft_hash)
 
     def test_identity_and_scope_changes_require_a_new_session(self):
@@ -534,7 +534,7 @@ class TestBlueCloud(BaseCommon):
                 lambda: tools._mcp_blue_read_code_asset(),
                 lambda: self._confirmed_submit(tools, '', '', 'overwrite old session', before),
                 lambda: tools._mcp_blue_validate_code_draft(before)):
-            with self.assertRaisesRegex(UserError, '重新打开AI会话'):
+            with self.assertRaisesRegex(UserError, 'Reopen the AI session'):
                 operation()
         self.assertEqual(profile._draft_hash(), before)
         self.assertFalse(profile.validated_version_id)
@@ -585,5 +585,5 @@ class TestBlueCloud(BaseCommon):
         agent = self.env['muk_ai.agent'].with_user(administrator).create({'name': 'Other agent', 'provider_id': other.id, 'model_id': model.id})
         session = self._session()
         session.agent_id = agent
-        with self.assertRaisesRegex(UserError, '业务会话必须使用宝蓝云端'):
+        with self.assertRaisesRegex(UserError, 'Business sessions must use BlueWMS Cloud'):
             session._resolve_provider()

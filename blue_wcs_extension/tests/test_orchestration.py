@@ -170,7 +170,7 @@ class TestWcsOrchestration(TestWcs):
         line.copy({'product_id': manual.id, 'quantity': 2})
         picking.action_create_wcs_request_from_button()
         self.assertFalse(picking.wcs_request_ids)
-        self.assertTrue(any('同载具' in row['waiting'] for row in picking._wcs_preview()))
+        self.assertTrue(any('on the carrier' in row['waiting'] for row in picking._wcs_preview()))
 
     def test_scope_mapping_preserves_inventory_and_accepts_only_planned_exact_bin(self):
         picking, line, operation, profile = self._v4_picking('scope')

@@ -10,16 +10,16 @@ class WcsPlan(models.Model):
     _check_company_auto = True
     _order = 'id desc'
 
-    name = fields.Char('计划编号', required=True)
+    name = fields.Char('Plan reference', required=True)
     company_id = fields.Many2one('res.company', required=True)
     picking_id = fields.Many2one('stock.picking', required=True, check_company=True, ondelete='restrict')
-    carrier_id = fields.Many2one('stock.package', '载具', check_company=True, index=True)
+    carrier_id = fields.Many2one('stock.package', 'Carrier', check_company=True, index=True)
     unit_key = fields.Char(required=True)
     revision = fields.Integer(required=True)
-    route_id = fields.Many2one('wcs.route', '旧版线路引用', check_company=True, ondelete='restrict')
-    snapshot = fields.Text('固定路线及策略', required=True)
-    request_ids = fields.One2many('wcs.request', 'plan_id', 'WCS任务')
-    line_ids = fields.One2many('wcs.plan.line', 'plan_id', '货物明细')
+    route_id = fields.Many2one('wcs.route', 'Legacy route reference', check_company=True, ondelete='restrict')
+    snapshot = fields.Text('Fixed routes and policies', required=True)
+    request_ids = fields.One2many('wcs.request', 'plan_id', 'WCS tasks')
+    line_ids = fields.One2many('wcs.plan.line', 'plan_id', 'Goods lines')
     _unique_revision = models.Constraint('UNIQUE(picking_id, unit_key, revision)', 'Duplicate WCS unit revision.')
 
     @api.model_create_multi

@@ -23,7 +23,7 @@ class BlueBarcodeSession(models.Model):
                 completed = completed and bool(live) and all(task.state == 'completed' for task in live)
                 if ((picking.picking_type_id.is_wcs_required_for_validate and not live)
                         or any(task.state != 'completed' for task in live)):
-                    status.update(validate=False, validate_reason=self.env._('请先创建并完成 WCS 作业,再验证库存.'))
+                    status.update(validate=False, validate_reason=self.env._('Create and complete WCS operations before validating stock.'))
             status['primary'] = 'validate' if started and completed else 'wcs'
         return status
 
@@ -35,10 +35,10 @@ class BlueBarcodeSession(models.Model):
         self._check_target()
         if (type(revision) is not int or revision != self.revision
                 or self.fingerprint != self._fingerprint() or action not in self._actions()):
-            raise UserError(self.env._('请先核对并保存当前数量,确认作业已启用 WCS.'))
+            raise UserError(self.env._('Review and save the current quantities, and confirm that WCS is enabled for the operation.'))
         self._check_operation('wcs', group_key)
         for picking in self.picking_ids.filtered(lambda p: any(
                 line.picked and line.uom_id.compare(line.quantity, 0) > 0 for line in p.move_line_ids)):
             picking.action_create_wcs_request_from_button()
         self._internal().write({'revision': self.revision + 1, 'fingerprint': self._fingerprint()})
-        return {'action': False, 'view': self._view(), 'message': self.env._('已通过 WCS 正式入口处理请求,请核对任务状态.')}
+        return {'action': False, 'view': self._view(), 'message': self.env._('The request was processed through the WCS business entry point. Check the task status.')}

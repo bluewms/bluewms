@@ -10,4 +10,4 @@ def trusted(records):
 def manager(records):
     records.check_access('write')
     if not records.env.user.has_group('stock.group_stock_manager'):
-        raise AccessError(records.env._('仅库存管理员可以开始或应用盘点.'))
+        raise AccessError(records.env._('Only inventory managers can start or apply an inventory count.'))

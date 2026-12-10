@@ -1,0 +1,94 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: BlueWMS 20.0\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: blue_barcode_inventory
+#. odoo-python
+#: code:addons/blue_barcode_inventory/models/stock_inventory.py:0
+msgid "Barcode inventory count"
+msgstr "扫码盘库"
+
+#. module: blue_barcode_inventory
+#: model:ir.model,name:blue_barcode_inventory.model_blue_barcode_session
+msgid "Barcode operation session"
+msgstr "条码作业会话"
+
+#. module: blue_barcode_inventory
+#: model:ir.module.module,shortdesc:base.module_blue_barcode_inventory
+msgid "BlueWMS Barcode Inventory Counts"
+msgstr "BlueWMS 条码盘库"
+
+#. module: blue_barcode_inventory
+#. odoo-python
+#: code:addons/blue_barcode_inventory/models/blue_barcode_service.py:0
+msgid "Create and start an inventory count, then select it for scanning."
+msgstr "先建立并开始盘库单,再选择单据扫描."
+
+#. module: blue_barcode_inventory
+#: model:ir.model,name:blue_barcode_inventory.model_blue_barcode_service
+msgid "Fixed barcode entry service"
+msgstr "固定条码入口服务"
+
+#. module: blue_barcode_inventory
+#: model:ir.model,name:blue_barcode_inventory.model_stock_inventory
+msgid "Inventory count"
+msgstr "库存盘点单"
+
+#. module: blue_barcode_inventory
+#: model:ir.model.fields.selection,name:blue_barcode_inventory.selection__blue_barcode_session__kind__inventory
+msgid "Inventory counts"
+msgstr "盘库"
+
+#. module: blue_barcode_inventory
+#. odoo-python
+#: code:addons/blue_barcode_inventory/models/blue_barcode_session.py:0
+msgid "Only unposted count lines in this document can be entered."
+msgstr "只能录入本单未记账的实盘明细."
+
+#. module: blue_barcode_inventory
+#: model_terms:ir.ui.view,arch_db:blue_barcode_inventory.stock_inventory_view_form
+msgid "Open barcode inventory count"
+msgstr "进入扫码盘库"
+
+#. module: blue_barcode_inventory
+#. odoo-python
+#: code:addons/blue_barcode_inventory/models/blue_barcode_service.py:0
+msgid ""
+"Start the count first. Completed or cancelled documents cannot be scanned."
+msgstr "请先开始盘库单. 已完成或取消的单据不能扫码."
+
+#. module: blue_barcode_inventory
+#. odoo-python
+#: code:addons/blue_barcode_inventory/models/blue_barcode_service.py:0
+msgid "Switch to the count document's company."
+msgstr "请切换至盘库单所属公司."
+
+#. module: blue_barcode_inventory
+#. odoo-python
+#: code:addons/blue_barcode_inventory/models/blue_barcode_session.py:0
+msgid "The QR lot does not match the count line."
+msgstr "二维码批次与盘库明细不同."
+
+#. module: blue_barcode_inventory
+#. odoo-python
+#: code:addons/blue_barcode_inventory/models/blue_barcode_session.py:0
+msgid "The count document is closed or belongs to another company."
+msgstr "盘库单已结束或公司不符."
+
+#. module: blue_barcode_inventory
+#. odoo-python
+#: code:addons/blue_barcode_inventory/models/blue_barcode_session.py:0
+msgid "The counted quantity does not match the stock unit precision."
+msgstr "实盘数量不符合库存单位精度."
+
+#. module: blue_barcode_inventory
+#. odoo-python
+#: code:addons/blue_barcode_inventory/models/blue_barcode_session.py:0
+msgid "The stock unit has changed. Review the count line again."
+msgstr "库存单位已变化,请重新核对盘库明细."

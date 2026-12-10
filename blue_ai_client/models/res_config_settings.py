@@ -33,12 +33,12 @@ class ResConfigSettings(models.TransientModel):
     def action_blue_test_connection(self):
         self.ensure_one()
         if not self.env.user.has_group('base.group_system'):
-            raise AccessError(self.env._('只有管理员可以修改云端配置。'))
+            raise AccessError(self.env._('Only administrators can change cloud configuration.'))
         self.set_values()
         return self.blue_connection_id.action_test_connection()
 
     def action_blue_manage_connections(self):
         self.ensure_one()
         if not self.env.user.has_group('base.group_system'):
-            raise AccessError(self.env._('只有管理员可以管理用户连接。'))
+            raise AccessError(self.env._('Only administrators can manage user connections.'))
         return self.env['ir.actions.actions']._for_xml_id('blue_ai_client.blue_ai_connection_action')

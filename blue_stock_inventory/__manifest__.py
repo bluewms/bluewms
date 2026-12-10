@@ -1,7 +1,7 @@
 {
-    'name': 'BlueWMS 库存盘点',
-    'summary': '独立盘点单、实盘明细、差异与原生库存调整追溯',
-    'version': '20.0.1.0.0',
+    'name': 'BlueWMS Inventory Counts',
+    'summary': 'Standalone inventory counts, count lines, differences and native inventory adjustment traceability',
+    'version': '20.0.1.0.1',
     'author': '宁波宝蓝物流科技有限公司, ForgeFlow',
     'license': 'LGPL-3',
     'depends': ['stock', 'mail'],

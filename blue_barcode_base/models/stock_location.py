@@ -5,7 +5,7 @@ from odoo.tools import BinaryBytes
 class StockLocation(models.Model):
     _inherit = 'stock.location'
 
-    barcode_img = fields.Binary('条码预览', compute='_compute_barcode_img')
+    barcode_img = fields.Binary('Barcode preview', compute='_compute_barcode_img')
 
     @api.depends('barcode')
     def _compute_barcode_img(self):

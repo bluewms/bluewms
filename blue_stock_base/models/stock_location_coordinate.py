@@ -4,15 +4,15 @@ from odoo.exceptions import UserError
 
 class StockLocationCoordinate(models.Model):
     _name = 'stock.location.coordinate'
-    _description = '库位容量位置'
+    _description = 'Location capacity positions'
     _order = 'sequence, id'
     _check_company_auto = True
 
-    name = fields.Char('序号', required=True)
+    name = fields.Char('Sequence', required=True)
     sequence = fields.Integer(default=10)
-    location_name = fields.Char('名称')
-    location_code = fields.Char('编号')
-    location_id = fields.Many2one('stock.location', string='位置', required=True, ondelete='cascade', check_company=True)
+    location_name = fields.Char('Name')
+    location_code = fields.Char('Reference')
+    location_id = fields.Many2one('stock.location', string='Locations', required=True, ondelete='cascade', check_company=True)
     company_id = fields.Many2one(related='location_id.company_id', store=True, index=True)
 
     _unique_position = models.Constraint('UNIQUE(location_id, name)', 'Capacity position numbers must be unique within a location.')

@@ -8,9 +8,9 @@ from .policy_guard import POLICY_TOKEN
 class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
-    blue_putaway_release_id = fields.Many2one('blue.config.release', '上架策略版本', readonly=True, copy=False, check_company=True, ondelete='restrict')
-    blue_putaway_binding_ids = fields.One2many('blue.putaway.binding', 'picking_id', '按规则固定的增强版本', copy=False)
-    blue_putaway_application_ids = fields.One2many('blue.putaway.application', 'picking_id', '上架分配记录')
+    blue_putaway_release_id = fields.Many2one('blue.config.release', 'Putaway policy version', readonly=True, copy=False, check_company=True, ondelete='restrict')
+    blue_putaway_binding_ids = fields.One2many('blue.putaway.binding', 'picking_id', 'Enhancement version pinned by rule', copy=False)
+    blue_putaway_application_ids = fields.One2many('blue.putaway.application', 'picking_id', 'Putaway assignment records')
 
     @api.model_create_multi
     def create(self, vals_list):

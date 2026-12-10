@@ -1,7 +1,17 @@
+import { _t } from '@web/core/l10n/translation';
 import { Component, onMounted, proxy, signal, t, useProps } from '@odoo/owl';
 
 /** Dedicated terminal quantity screen, following the 16 app's keypad workflow. */
 export class QuantityEditor extends Component {
+    labels = {
+        "Backspace": _t("Backspace"),
+        "Book stock": _t("Book stock"),
+        "Clear": _t("Clear"),
+        "Counted total": _t("Counted total"),
+        "Required": _t("Required"),
+        "Scanned total": _t("Scanned total"),
+    };
+
     static template = 'blue_barcode_base.QuantityEditor';
     props = useProps({
         row: t.any(), inventory: t.boolean(),
@@ -48,7 +58,7 @@ export class QuantityEditor extends Component {
     confirm() {
         const value = Number(this.state.value);
         if (!/^\d+(?:\.\d+)?$/.test(this.state.value) || !Number.isFinite(value) || value > 1e9) {
-            this.state.error = '请输入有效的非负总数';
+            this.state.error = _t("Enter a valid nonnegative total");
             return;
         }
         this.props.onConfirm(value);

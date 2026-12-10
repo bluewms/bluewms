@@ -14,16 +14,16 @@ class BlueCodeAssetTools(models.AbstractModel):
     _inherit = 'muk_mcp.mixin'
 
     def _blue_asset_session(self):
-        session = self._resolve_mcp_session(self.env._('请从代码资产页面打开 AI 修改。'))
+        session = self._resolve_mcp_session(self.env._('Open AI editing from the code asset page.'))
         if not session.blue_profile_id:
-            raise UserError(self.env._('此会话没有绑定代码资产。'))
+            raise UserError(self.env._('No code asset is linked to this session.'))
         session._blue_check_binding()
         return session
 
     def _blue_knowledge_session(self):
-        session = self._resolve_mcp_session(self.env._('请从宝蓝业务入口打开 AI 会话.'))
+        session = self._resolve_mcp_session(self.env._('Open the AI session from a BlueWMS business entry point.'))
         if not session.blue_hook_code:
-            raise UserError(self.env._('请重新从业务入口打开原生 Wiki 会话.'))
+            raise UserError(self.env._('Reopen the native Wiki session from the business entry point.'))
         session._blue_check_binding()
         return session
 
@@ -42,7 +42,7 @@ class BlueCodeAssetTools(models.AbstractModel):
         if (not isinstance(expected_hash, str) or expected_hash != session.blue_draft_hash
                 or expected_hash != profile._draft_hash()
                 or session.blue_base_release_id != profile.active_release_id):
-            raise UserError(self.env._('草稿已变化，请回到业务页面重新打开 AI 修改，避免覆盖其他修改。'))
+            raise UserError(self.env._('The draft has changed. Reopen AI editing from the business page to avoid overwriting other changes.'))
         return profile
 
     @api.model
@@ -93,7 +93,7 @@ class BlueCodeAssetTools(models.AbstractModel):
             known[ref] = page
             results.append({'page_ref': ref, 'title': hit['title'], 'scope': hit['scope'], 'snippet': hit['snippet']})
         if len(known) > 80:
-            raise UserError(self.env._('本会话检索页数过多,请缩小需求或重新打开会话.'))
+            raise UserError(self.env._('Too many pages have been retrieved in this session. Narrow the request or reopen the session.'))
         session.with_context(blue_ai_binding_token=BINDING_TOKEN).write({'blue_knowledge_search_results': known})
         return {'results': results, 'task_name': session.blue_task_name,
                 'required_guidance': list(REQUIRED_GUIDANCE),
@@ -107,18 +107,18 @@ class BlueCodeAssetTools(models.AbstractModel):
         session = self._blue_knowledge_session()
         page = (session.blue_knowledge_search_results or {}).get(page_ref) if isinstance(page_ref, str) else None
         if not page:
-            raise UserError(self.env._('请先在本会话搜索知识,不能读取任意页面或其他会话的引用.'))
+            raise UserError(self.env._('Search knowledge in this session first. Arbitrary pages and references from other sessions cannot be read.'))
         body, reference = self._blue_wiki(session).read(page)
         reference = {**reference, 'bytes': len(body.encode())}
         frozen = dict(session.blue_knowledge_reference)
         pages = list(frozen['pages'])
         previous = next((p for p in pages if (p['scope'], p['ref']) == (reference['scope'], reference['ref'])), None)
         if previous and previous != reference:
-            raise UserError(self.env._('已读知识正文发生变化,请重新打开会话.'))
+            raise UserError(self.env._('The knowledge content already read has changed. Reopen the session.'))
         if not previous:
             pages.append(reference)
         if len(pages) > MAX_PAGES or sum(p['bytes'] for p in pages) > MAX_TOTAL:
-            raise UserError(self.env._('已读知识超过会话预算,请选择较少的完整案例.'))
+            raise UserError(self.env._('The knowledge content exceeds the session budget. Select fewer complete examples.'))
         frozen['pages'] = pages
         session.with_context(blue_ai_binding_token=BINDING_TOKEN).write({'blue_knowledge_reference': frozen})
         return {'content': body, 'reference': reference, 'published': False}
@@ -133,12 +133,12 @@ class BlueCodeAssetTools(models.AbstractModel):
         session = self._blue_asset_session()
         profile = self._blue_lock_draft(session, expected_hash)
         if not session.blue_asset_read:
-            raise UserError(self.env._('请先读取当前绑定资产与本地合同,再提交草稿.'))
+            raise UserError(self.env._('Read the linked asset and local contract before submitting a draft.'))
         self._blue_wiki(session).verify()
         review = session.blue_requirements_review or {}
         if (review.get('status') != 'confirmed' or review.get('confirmed_by') != self.env.uid
                 or review.get('requirements') != requirements or review.get('draft_hash') != expected_hash):
-            raise UserError(self.env._('保存前必须取得本次需求摘要的真实用户确认.请按读资产返回的 requirements_review 使用 ask_user,等待用户确认;不能以模型自述代替.'))
+            raise UserError(self.env._("Obtain real user confirmation of the current requirements summary before saving. Use ask_user according to the asset's requirements_review and wait for confirmation. A model assertion cannot replace user confirmation."))
         result = profile.action_submit_draft(
             code, tests, requirements, expected_release_id=profile.active_release_id.id or False,
             conversation_ref=f'muk_ai.session:{session.blue_session_uuid}',
