@@ -1872,3 +1872,15 @@ msgstr "重量"
 #: code:addons/blue_barcode_base/static/src/validation/validation_dialog.xml:0
 msgid "· Remaining"
 msgstr "· 剩余"
+
+#. module: blue_barcode_base
+#. odoo-python
+#: code:addons/blue_barcode_base/models/blue_barcode_session.py:0
+msgid "The location is outside this operation scope."
+msgstr "位置不在本次作业范围内."
+
+#. module: blue_barcode_base
+#. odoo-javascript
+#: code:addons/blue_barcode_base/static/src/workspace/workspace.js:0
+msgid ", Goods moved to page %s"
+msgstr "，货物已移到第 %s 页"

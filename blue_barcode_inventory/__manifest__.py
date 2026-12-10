@@ -1,6 +1,6 @@
 {
     'name': 'BlueWMS Barcode Inventory Counts',
-    'version': '20.0.1.1.1',
+    'version': '20.0.1.1.2',
     'author': '宁波宝蓝物流科技有限公司',
     'license': 'AGPL-3',
     'depends': ['blue_barcode_base', 'blue_stock_inventory'],
