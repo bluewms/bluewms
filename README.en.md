@@ -10,6 +10,14 @@ Describe rules for putaway, equipment tasks and ERP mapping in plain language. A
 
 The core modules and five AI extension contracts are implemented. Select modules for each deployment and validate customer ERP protocols, equipment and physical scanners separately. Production versions are identified by GitHub Releases.
 
+## BlueWMS and BlueDTS from planning to operations
+
+Ningbo Blue Logistics Technology Co., Ltd. develops both BlueWMS and [BlueDTS](https://github.com/BlueDTS). **BlueWMS manages warehouse operations. BlueDTS lets teams reuse the same 3D model for logistics planning, simulation and a live digital twin.**
+
+Consider a pallet delivery to an assembly line. Before installation, integrators use BlueDTS to compare routes and test whether materials can reach the line on time during peak shifts. Once production starts, BlueWMS tracks outbound orders, inventory and transport tasks. With equipment data connected, teams can replay a late delivery in BlueDTS, see where the vehicle waited and test a change in the original model.
+
+[Explore factory logistics simulation and digital twins with BlueDTS →](https://www.bluewms.com/en/blue-dts)
+
 ## Capabilities
 
 | Area | Scope |

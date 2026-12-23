@@ -10,6 +10,14 @@
 
 基础业务模块及五类 AI 扩展入口已实现。按实际场景选择模块部署，客户 ERP、设备协议和实机 PDA 另做适配与验收；正式产品版本以 GitHub Release 为准。
 
+## BlueWMS 与 BlueDTS，从方案验证到仓库运营
+
+BlueWMS 和 [BlueDTS](https://github.com/BlueDTS) 是宁波宝蓝物流科技有限公司旗下的两款核心产品。**BlueWMS 管理仓储作业，BlueDTS 让规划阶段的三维模型在投产后继续用作工厂的数字孪生。**
+
+以产线送料为例，集成商可以在建设前用 BlueDTS 模拟不同配送路线，验证高峰时段物料能否按时到达。投产后，BlueWMS 管理出库单、库存和搬运任务。接入现场设备数据后，团队可以在 BlueDTS 里回放一次延迟配送，查清车辆在哪个环节等待，再用原模型验证改进方案。
+
+[了解 BlueDTS 整厂物流仿真与数字孪生 →](https://www.bluewms.com/blue-dts)
+
 ## 核心能力
 
 | 业务 | 能力 |
